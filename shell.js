@@ -9,9 +9,9 @@ search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
 play:'<path d="M8 5l11 7-11 7z"/>',
 check:'<path d="M5 12l5 5 9-10"/>',
 heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'});
-const NAV=[['','home','الرئيسية'],['acad','subj','المواد'],['lib','lib','مكتبتي'],['tools','tools2','الأدوات'],['me','user','حسابي']];
-function navRender(k){const act=k===''?'':(['acad','lib','tools','me'].includes(k)?k:(k==='train'||k==='terms'?'':'tools'));
- const cur=(k==='acad'||k==='lib'||k==='tools'||k==='me'||k==='')?k:(['sheet','plan','review','field','match','noeq','aid','water'].includes(k)?'tools':'');
+const NAV=[['','home','الرئيسية'],['acad','subj','المواد'],['terms','terms','المصطلحات'],['lib','lib','مكتبتي'],['tools','tools2','الأدوات'],['me','user','حسابي']];
+function navRender(k){const cur=(['acad','lib','tools','me','terms',''].includes(k))?k:(['sheet','plan','review','field','match','noeq','aid','water'].includes(k)?'tools':'');
+ const act=cur;
  T.innerHTML=NAV.map(n=>`<button class="${n[0]===cur?'on':''}" onclick="location.hash='#/${n[0]}'" aria-label="${n[2]}">${ico(n[1],24)}<span>${n[2]}</span></button>`).join('')}
 function ring(p,sz){const r=sz/2-6,c=2*Math.PI*r;return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" class="ring"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#ffffff30" stroke-width="7"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#e8c766" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text style="direction:ltr;unicode-bidi:isolate" x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Cairo" font-weight="800" font-size="${sz/4.2}">${AR(p)}٪</text></svg>`}
 function stats(){const st=AS.get(),subs=Object.values(window.ACAD||{});let tot=0,done=0;subs.forEach(S=>{const L=allLessons(S);tot+=L.length;done+=L.filter(l=>st.done[l.id]).length});return{st,subs,tot,done,p:tot?Math.round(done*100/tot):0,saved:Object.keys(st.save).filter(k=>st.save[k]).length}}
@@ -158,3 +158,51 @@ const _r=route;route=function(){_r();[0,150,500,1200].forEach(t=>setTimeout(post
 removeEventListener('hashchange',_r);addEventListener('hashchange',route);
 route();
 })();
+/* قسم المصطلحات: قاموس واحد كامل — مصطلحات الكورة العامة + مصطلحات دروس الأكاديمية، بحث فوري ومجموعات. */
+termsPage=async function(){
+  tabs('terms');
+  A.innerHTML='<div class="card">بيحمّل...</div>';
+  await loadSubj();
+  const base=(window.TERMS||[]).map(g=>({name:g.g,items:(g.t||[]).map(t=>({ar:t[0],en:t[1],d:t[2],src:''}))}));
+  const seen={};
+  base.forEach(g=>g.items.forEach(i=>{seen[(i.en||'').toLowerCase()]=1}));
+  const extra=Object.values(window.ACAD||{}).map(S=>{
+    const items=[];
+    S.levels.forEach(lv=>lv.chapters.forEach(c=>c.lessons.forEach(l=>(l.terms||[]).forEach(t=>{
+      const k=(t[1]||'').toLowerCase();
+      if(seen[k])return; seen[k]=1;
+      items.push({ar:t[0],en:t[1],d:t[2],src:S.ar});
+    }))));
+    return {name:'مصطلحات '+S.ar,items};
+  }).filter(g=>g.items.length);
+  const G=base.concat(extra);
+  const total=G.reduce((a,g)=>a+g.items.length,0);
+  let cur=-1,q='';
+  A.innerHTML='<button class="back" onclick="location.hash=\'#/\'">← الرئيسية</button>'+
+    hdr('قاموس المصطلحات','كل مصطلحات الكورة والتدريب: عربي وإنجليزي وشرح')+
+    '<div class="card" style="padding:14px"><b style="display:block;margin-bottom:6px">'+AR(total)+' مصطلح في '+AR(G.length)+' مجموعة</b><small style="color:var(--mute)">مصطلحات الكورة العامة + كل مصطلحات دروس الأكاديمية. الشرح من إعداد المساعد («عام») مش من كتاب بعينه.</small></div>'+
+    '<input id="q" class="srch" placeholder="🔍 دوّر بالعربي أو الإنجليزي..." autocomplete="off">'+
+    '<div class="gtabs" id="gt"></div><div id="tl"></div><div id="tc" style="color:var(--mute);font-size:15px;margin:10px 4px"></div>';
+  const draw=()=>{
+    const qq=q.trim().toLowerCase();
+    const hit=i=>!qq||(i.ar+' '+i.en+' '+(i.d||'')).toLowerCase().indexOf(qq)>=0;
+    $('#gt').innerHTML='<button class="gt '+(cur<0?'on':'')+'" data-i="-1">الكل ('+AR(total)+')</button>'+
+      G.map((g,i)=>'<button class="gt '+(cur===i?'on':'')+'" data-i="'+i+'">'+esc(g.name)+' ('+AR(g.items.length)+')</button>').join('');
+    const groups=cur<0?G:[G[cur]];
+    let n=0;
+    $('#tl').innerHTML=groups.map(g=>{
+      const items=g.items.filter(hit);
+      if(!items.length)return '';
+      n+=items.length;
+      return '<div class="card"><h2 class="sec">'+esc(g.name)+'</h2>'+items.map(i=>
+        '<div class="mini m2" style="margin-bottom:8px"><b>'+esc(i.ar)+'</b> <em style="color:var(--mute)">'+esc(i.en||'')+'</em>'+
+        (i.src?' <small style="color:var(--mute)">· '+esc(i.src)+'</small>':'')+
+        '<div>'+(i.d?esc(i.d):'')+'</div></div>').join('')+'</div>';
+    }).join('');
+    $('#tc').textContent=n?('ظهر '+AR(n)+' مصطلح'):'مفيش نتائج للبحث ده. جرّب كلمة تانية.';
+    $('#gt').querySelectorAll('.gt').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()});
+  };
+  draw();
+  $('#q').oninput=e=>{q=e.target.value;draw()};
+  scrollTo(0,0);
+};
