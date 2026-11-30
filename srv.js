@@ -2,13 +2,14 @@
 (function(){
 const URL='https://bkchgimuzcihcrfgkonl.supabase.co/functions/v1/get-content';
 const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJrY2hnaW11emNpaGNyZmdrb25sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5OTIzMzcsImV4cCI6MjExMTU2ODMzN30.tY7slifDDrllphsWorYIsin4FM9_7KcEAXtMDArSlQI';
-const APP='coach',CK='code',CV='contentver';
+const APP='coach',CK='code',CV='contentver',DK='devid';
 let READY=false,PEND=false,MEM=null,TRIES=0;
 const code=()=>{try{return LS.get(CK,'')||''}catch(e){return ''}};
 const cached=()=>{try{return MEM}catch(e){return null}};
 const cver=()=>{try{return LS.get(CV,null)}catch(e){return null}};
 function wipe(){MEM=null;LS.set(CK,'');LS.set(CV,null)}
-function hydrate(d){window.ACAD=(d&&d.subjects)||d||{};window.__SRVHYD=true;READY=true}
+function devId(){let v=LS.get(DK,'');if(!v){v='';const a='0123456789abcdef';for(let i=0;i<32;i++)v+=a[Math.floor(Math.random()*16)];LS.set(DK,v)}return v}
+function hydrate(d){window.ACAD=(d&&d.subjects)||d||{};if(d&&d.data)window.DATA=d.data;window.__SRVHYD=true;READY=true}
 function screen(h){A.innerHTML=h;scrollTo(0,0)}
 function codeScreen(msg){screen(`<div class="pin"><img src="icons/logo.png" alt=""><h1>دفتر المدرب</h1><p>أدخل كود المدرب</p><input id="cc" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cb">دخول</button><div id="ce" style="color:#fca5a5;margin-top:10px;font-size:15px;min-height:20px">${msg||''}</div></div>`);
  const go=()=>{const v=($('#cc').value||'').trim();if(!v){$('#ce').textContent='اكتب الكود الأول';return}$('#cb').textContent='بيتحقق...';check(v)};
@@ -18,12 +19,14 @@ function check(c,nover){
  if(PEND)return;PEND=true;
  const ct=new AbortController(),tm=setTimeout(()=>ct.abort(),12000);
  const v=nover?undefined:(cver()||undefined);
- fetch(URL,{method:'POST',signal:ct.signal,headers:{'Content-Type':'application/json',apikey:ANON},body:JSON.stringify({app:APP,code:c,version:v})})
+ fetch(URL,{method:'POST',signal:ct.signal,headers:{'Content-Type':'application/json',apikey:ANON},body:JSON.stringify({app:APP,code:c,version:v,device_id:devId()})})
   .then(r=>r.text().then(txt=>{
     clearTimeout(tm);PEND=false;
     let j={};try{j=JSON.parse(txt)}catch(e){}
-    if(r.status===401){TRIES++;wipe();codeScreen(TRIES>=3?'الكود غير صالح أو تم إيقافه':'الكود غير صالح');return}
-    if(r.status===429){lockScreen('محاولات كتير. استنى دقيقة وجرب تاني.');return}
+    const why=(j&&(j.error||j.code))||'';
+    const MSG={invalid_or_revoked:'الكود غير صالح أو تم إيقافه.',code_expired:'الكود ده انتهت صلاحيته. اطلب كود جديد.',device_limit:'الكود ده مفتوح على أجهزة كتير. اقفل جهاز تاني أو اطلب كود جديد.',rate_limited:'محاولات كتير على الكود. استنى دقيقة وجرب تاني.'};
+    if(r.status===429){lockScreen(MSG.rate_limited);return}
+    if(r.status===401||r.status===403){TRIES++;wipe();codeScreen(MSG[why]||(TRIES>=3?'الكود غير صالح أو تم إيقافه.':'الكود غير صالح.'));return}
     if(r.status!==200){lockScreen();return}
     if(j&&j.content){TRIES=0;MEM=j.content;LS.set(CK,c);LS.set(CV,j.version);hydrate(j.content);route();return}
     if(j&&j.unchanged&&MEM){TRIES=0;LS.set(CK,c);hydrate(MEM);route();return}
