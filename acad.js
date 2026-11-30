@@ -9,8 +9,8 @@ function drillSvg(g){const W=g.w||100,H=g.h||70;let o=`<svg viewBox="0 0 ${W} ${
   else if(i.t==='arrow')o+=`<line x1="${i.x1}" y1="${i.y1}" x2="${i.x2}" y2="${i.y2}" stroke="#0b7a56" stroke-width="1" ${i.d?'stroke-dasharray="3 2"':''} marker-end="url(#ar)"/>`;
   else if(i.t==='txt')o+=`<text x="${i.x}" y="${i.y}" font-size="4" fill="#5d6b80" font-family="Cairo">${esc(i.l)}</text>`});
  return o+'</svg>'}
-function drillCard(d){return `<div class="card"><h2 class="sec">تطبيق ميداني: ${esc(d.title)}</h2>${drillSvg(d.g)}<small style="color:var(--mute)">● أخضر: لاعب · ● كحلي: مدافع أو خصم · ▲ ذهبي: قمع · سهم أخضر: اتجاه الحركة. رسم توضيحي مش بالمقياس.</small>
- <div class="mini m1"><b>الأرقام (عدّلها حسب اللي عندك)</b><div>لاعبين: ${esc(d.n)} · مساحة: ${esc(d.area)} · وقت: ${esc(d.time)} · شدة: ${esc(d.int)} · راحة: ${esc(d.rest)}</div></div>
+function drillCard(d){const sm=/[٤-٦] ضد/.test((d.n||'')+(d.title||''))?'<div class="warn" style="margin:8px 0">للأطفال الأصغر من ٧ سنين: اتحاد الكرة الإنجليزي بيحدد ٣ ضد ٣ كحد أقصى (ملعب مُوصى بيه ١٥×١٠ م)، وFIFA بيستخدم ٢ ضد ٢ لتنمية المهارة في ٤-٨ سنين. قلّل الأعداد لو الفئة أصغر.</div>':'';return `<div class="card"><h2 class="sec">تطبيق ميداني: ${esc(d.title)}</h2>${drillSvg(d.g)}<small style="color:var(--mute)">● أخضر: لاعب · ● كحلي: مدافع أو خصم · ▲ ذهبي: قمع · سهم أخضر: اتجاه الحركة. رسم توضيحي مش بالمقياس.</small>
+ ${sm}<div class="mini m1"><b>الأرقام (عدّلها حسب اللي عندك)</b><div>لاعبين: ${esc(d.n)} · مساحة: ${esc(d.area)} · وقت: ${esc(d.time)} · شدة: ${esc(d.int)} · راحة: ${esc(d.rest)}</div></div>
  <div class="lab" style="font-weight:800;margin-top:10px">طريقة التنفيذ</div>${ul(d.how)}<div class="lab" style="font-weight:800">أخطاء محتملة</div>${ul(d.err)}<div class="lab" style="font-weight:800">طوّر التمرين (أصعب)</div>${ul(d.up)}<div class="lab" style="font-weight:800">بسّط التمرين (أسهل)</div>${ul(d.down)}<small style="color:var(--mute)">${esc(d.note||'الأرقام تقديرية مني وليست من مصدر، وتتعدل حسب مستوى الأولاد.')}</small></div>`}
 window.ACAD=window.ACAD||{};
 
