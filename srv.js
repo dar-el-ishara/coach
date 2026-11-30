@@ -9,7 +9,8 @@ const cached=()=>{try{return MEM}catch(e){return null}};
 const cver=()=>{try{return LS.get(CV,null)}catch(e){return null}};
 function wipe(){MEM=null;LS.set(CK,'');LS.set(CV,null)}
 function devId(){let v=LS.get(DK,'');if(!v){v='';const a='0123456789abcdef';for(let i=0;i<32;i++)v+=a[Math.floor(Math.random()*16)];LS.set(DK,v)}return v}
-function hydrate(d){window.ACAD=(d&&d.subjects)||d||{};if(d&&d.data)window.DATA=d.data;window.__SRVHYD=true;READY=true}
+function inject(d){if(window.__SRCINJ||!d||!d.src)return;['content','terms','stills','games','english'].forEach(k=>{if(!d.src[k])return;const sc=document.createElement('script');sc.textContent=d.src[k];document.head.appendChild(sc)});window.__SRCINJ=true}
+function hydrate(d){inject(d);window.ACAD=(d&&d.subjects)||d||{};if(d&&d.data)window.DATA=d.data;window.__SRVHYD=true;READY=true}
 function screen(h){A.innerHTML=h;scrollTo(0,0)}
 function codeScreen(msg){screen(`<div class="pin"><img src="icons/logo.png" alt=""><h1>دفتر المدرب</h1><p>أدخل كود المدرب</p><input id="cc" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cb">دخول</button><div id="ce" style="color:#fca5a5;margin-top:10px;font-size:15px;min-height:20px">${msg||''}</div></div>`);
  const go=()=>{const v=($('#cc').value||'').trim();if(!v){$('#ce').textContent='اكتب الكود الأول';return}$('#cb').textContent='بيتحقق...';check(v)};

@@ -300,3 +300,10 @@ html,body{overflow-x:hidden}
 .mm-b small{color:var(--mute);font-size:12px}
 .mm-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .mm-l span{font-size:12px;background:#ffffff10;border-radius:8px;padding:4px 8px;color:#cfe0f2}
+
+/* إنجليزي في الملعب */
+.enrow{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.enrow:last-child{border-bottom:0}
+.enw{font-weight:800;color:var(--gold);font-size:16px}
+.enp{color:var(--em);font-weight:700;font-size:15px;text-align:left}
+.enm{grid-column:1/-1;color:var(--mute);font-size:14px;line-height:1.6}

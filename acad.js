@@ -1,14 +1,27 @@
 /* Academy engine: subjects > levels > chapters > lessons, quizzes, progress, notes, certificates. All local only. */
 
-function drillSvg(g){const W=g.w||100,H=g.h||70;let o=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;border-radius:14px;background:#e3f3ea;border:2px solid #0b7a56" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#0b7a56"/></marker></defs><rect x="2" y="2" width="${W-4}" height="${H-4}" fill="none" stroke="#0b7a56" stroke-width=".8" stroke-dasharray="3 2"/>`;
- (g.items||[]).forEach(i=>{if(i.t==='cone')o+=`<path d="M${i.x-2},${i.y+2} L${i.x},${i.y-3} L${i.x+2},${i.y+2} z" fill="#c9a227"/>`;
-  else if(i.t==='p')o+=`<circle cx="${i.x}" cy="${i.y}" r="3.4" fill="#0b7a56"/><text x="${i.x}" y="${i.y+1.2}" font-size="3.6" fill="#ffffff" text-anchor="middle" font-family="Cairo">${esc(i.l||'')}</text>`;
-  else if(i.t==='q')o+=`<circle cx="${i.x}" cy="${i.y}" r="3.4" fill="#0f1f35"/><text x="${i.x}" y="${i.y+1.2}" font-size="3.6" fill="#ffffff" text-anchor="middle" font-family="Cairo">${esc(i.l||'')}</text>`;
-  else if(i.t==='ball')o+=`<circle cx="${i.x}" cy="${i.y}" r="1.8" fill="#ffffff" stroke="#0f1f35" stroke-width=".6"/>`;
-  else if(i.t==='goal')o+=`<rect x="${i.x}" y="${i.y}" width="${i.w||14}" height="${i.h||3}" fill="none" stroke="#0f1f35" stroke-width="1"/>`;
-  else if(i.t==='arrow')o+=`<line x1="${i.x1}" y1="${i.y1}" x2="${i.x2}" y2="${i.y2}" stroke="#0b7a56" stroke-width="1" ${i.d?'stroke-dasharray="3 2"':''} marker-end="url(#ar)"/>`;
-  else if(i.t==='txt')o+=`<text x="${i.x}" y="${i.y}" font-size="4" fill="#5d6b80" font-family="Cairo">${esc(i.l)}</text>`});
- return o+'</svg>'}
+/* محرك الرسم المحسّن: ملعب بخطوط ومناطق وتوكنات واضحة. نفس أنواع العناصر القديمة + منطقة zone. */
+function drillSvg(g){
+  const W=g.w||100,H=g.h||70;
+  const mid=g.mid?'<line x1="'+W/2+'" y1="2" x2="'+W/2+'" y2="'+(H-2)+'" stroke="#0b7a5633" stroke-width=".6" stroke-dasharray="2 2"/><circle cx="'+W/2+'" cy="'+H/2+'" r="'+(H*0.14)+'" fill="none" stroke="#0b7a5633" stroke-width=".6"/>':'';
+  let o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;border-radius:16px;background:linear-gradient(160deg,#eaf7f0,#dff0e6);border:2px solid #0b7a56" xmlns="http://www.w3.org/2000/svg">'
+   +'<defs><marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#0b7a56"/></marker>'
+   +'<marker id="ar2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c2410c"/></marker></defs>'
+   +'<rect x="2" y="2" width="'+(W-4)+'" height="'+(H-4)+'" fill="none" stroke="#0b7a56" stroke-width=".8" stroke-dasharray="3 2" rx="2"/>'+mid;
+  (g.items||[]).forEach(i=>{
+    if(i.t==='cone')o+='<path d="M'+(i.x-2)+','+(i.y+2)+' L'+i.x+','+(i.y-3)+' L'+(i.x+2)+','+(i.y+2)+' z" fill="#c9a227" stroke="#8a6d0a" stroke-width=".3"/>';
+    else if(i.t==='p')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="3.6" fill="#0b7a56" stroke="#ffffff" stroke-width=".5"/><text x="'+i.x+'" y="'+(i.y+1.2)+'" font-size="3.4" fill="#ffffff" text-anchor="middle" font-family="Cairo">'+esc(i.l||'')+'</text>';
+    else if(i.t==='q')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="3.6" fill="#0f1f35" stroke="#ffffff" stroke-width=".5"/><text x="'+i.x+'" y="'+(i.y+1.2)+'" font-size="3.4" fill="#ffffff" text-anchor="middle" font-family="Cairo">'+esc(i.l||'')+'</text>';
+    else if(i.t==='g')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="3.6" fill="#b45309" stroke="#ffffff" stroke-width=".5"/><text x="'+i.x+'" y="'+(i.y+1.2)+'" font-size="3.4" fill="#ffffff" text-anchor="middle" font-family="Cairo">'+esc(i.l||'')+'</text>';
+    else if(i.t==='ball')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="1.9" fill="#ffffff" stroke="#0f1f35" stroke-width=".6"/>';
+    else if(i.t==='goal')o+='<rect x="'+i.x+'" y="'+i.y+'" width="'+(i.w||14)+'" height="'+(i.h||3)+'" fill="#ffffff88" stroke="#0f1f35" stroke-width="1"/>';
+    else if(i.t==='zone')o+='<rect x="'+i.x+'" y="'+i.y+'" width="'+(i.w||20)+'" height="'+(i.h||20)+'" fill="#0b7a5614" stroke="#0b7a56" stroke-width=".6" stroke-dasharray="2 2" rx="1"/>';
+    else if(i.t==='line')o+='<line x1="'+i.x+'" y1="'+i.y+'" x2="'+(i.x2||i.x)+'" y2="'+(i.y2||i.y)+'" stroke="#0b7a56" stroke-width=".7" stroke-dasharray="2 2"/>';
+    else if(i.t==='arrow')o+='<line x1="'+i.x1+'" y1="'+i.y1+'" x2="'+i.x2+'" y2="'+i.y2+'" stroke="'+(i.c==='o'?'#c2410c':'#0b7a56')+'" stroke-width="1" '+(i.d?'stroke-dasharray="3 2"':'')+' marker-end="url(#'+(i.c==='o'?'ar2':'ar')+')"/>';
+    else if(i.t==='txt')o+='<text x="'+i.x+'" y="'+i.y+'" font-size="'+(i.a==='m'?'4.8':'3.8')+'" fill="#4b5b6e" font-family="Cairo" text-anchor="'+(i.a==='m'?'middle':'start')+'">'+esc(i.l)+'</text>';
+  });
+  return o+'</svg>';
+}
 function drillCard(d,goals){const sm=/[٤-٦] ضد/.test((d.n||'')+(d.title||''))?'<div class="warn" style="margin:8px 0">للأطفال الأصغر من ٧ سنين: اتحاد الكرة الإنجليزي بيحدد ٣ ضد ٣ كحد أقصى (ملعب مُوصى بيه ١٥×١٠ م)، وFIFA بيستخدم ٢ ضد ٢ لتنمية المهارة في ٤-٨ سنين. قلّل الأعداد لو الفئة أصغر.</div>':'';return `<div class="card"><h2 class="sec">تطبيق ميداني: ${esc(d.title)}</h2>${drillSvg(d.g)}<small style="color:var(--mute)">● أخضر: لاعب · ● كحلي: مدافع أو خصم · ▲ ذهبي: قمع · سهم أخضر: اتجاه الحركة. رسم توضيحي مش بالمقياس.</small>${(goals&&goals.length)?`<div class="ok" style="margin-top:10px"><b>فوائد التمرين</b><div>${goals.map(g=>'• '+esc(g)).join('<br>')}</div></div>`:''}
  ${sm}<div class="mini m1"><b>الأرقام (عدّلها حسب اللي عندك)</b><div>لاعبين: ${esc(d.n)} · مساحة: ${esc(d.area)} · وقت: ${esc(d.time)} · شدة: ${esc(d.int)} · راحة: ${esc(d.rest)}</div></div>
  <div class="lab" style="font-weight:800;margin-top:10px">طريقة التنفيذ</div>${ul(d.how)}<div class="lab" style="font-weight:800">تجنّب</div>${ul(d.err)}<div class="lab" style="font-weight:800">طوّر التمرين (أصعب)</div>${ul(d.up)}<div class="lab" style="font-weight:800">بسّط التمرين (أسهل)</div>${ul(d.down)}<small style="color:var(--mute)">${esc(d.note||'الأرقام تقديرية مني وليست من مصدر، وتتعدل حسب مستوى الأولاد.')}</small></div>`}
@@ -95,7 +108,7 @@ function acadLesson(S,id,st){
  h+=`<div class="card"><h2 class="sec">٣. الشرح</h2>${l.body.map((b,i)=>blk(b,i)).join('')}</div>`;
  if(l.terms&&l.terms.length)h+=`<div class="card"><h2 class="sec">٤. المصطلحات</h2>${l.terms.map(t=>`<div class="mini m0"><b>${esc(t[0])} <span style="direction:ltr;unicode-bidi:isolate;color:var(--mute)">${esc(t[1])}</span></b><div>${esc(t[2])}</div></div>`).join('')}</div>`;
  if(!(l.figs&&l.figs.length))h+=`<div class="card"><h2 class="sec">٥. صور ورسومات</h2><p style="margin:0;color:var(--mute)">مفيش صورة اتأكدت من رخصتها لهذا الدرس. الرسم التوضيحي موجود في التطبيق الميداني تحت.</p></div>`;
- if(l.figs&&l.figs.length)h+=`<div class="card"><h2 class="sec">٥. صور ورسومات</h2>${l.figs.map(f=>`<figure style="margin:0 0 12px">${f[0].startsWith('<svg')?f[0]:`<img src="${f[0]}" style="width:100%;border-radius:14px" alt="">`}<figcaption style="color:var(--mute);font-size:15px">${esc(showSrc()?f[1]:String(f[1]).split(' المصدر:')[0])}</figcaption></figure>`).join('')}</div>`;
+ if(l.figs&&l.figs.length)h+=`<div class="card"><h2 class="sec">٥. صور ورسومات</h2>${l.figs.map(f=>`<figure style="margin:0 0 12px">${f[0].startsWith('<svg')?f[0]:`<img data-asset="${f[0]}" style="width:100%;border-radius:14px" alt="">`}<figcaption style="color:var(--mute);font-size:15px">${esc(showSrc()?f[1]:String(f[1]).split(' المصدر:')[0])}</figcaption></figure>`).join('')}</div>`;
  if(l.vids&&l.vids.length)h+=`<div class="card"><h2 class="sec">٦. فيديوهات</h2><div class="lk">${l.vids.map(v=>`<a href="${v[1]}" target="_blank" rel="noopener">▶ ${esc(v[0])}<br><small>${esc(v[2]||'')}</small></a>`).join('')}</div></div>`;
  const sec=(n,t,k)=>l[k]&&l[k].length?`<h2 class="sec" style="margin-top:14px">${n}. ${t}</h2>${k==='field'?stepsH(l[k]):k==='mistakes'?l[k].map(x=>`<div class="cm"><i>✕</i><span>${esc(x)}</span></div>`).join(''):(k==='use'||k==='sum')?`<div class="callout ${k}"><b>${k==='use'?'💡 للمدرب':'📌 الخلاصة'}</b>${esc(l[k])}</div>`:k==='case'?`<div class="callout cs"><b>📖 حالة (من عندي)</b>${esc(l[k])}</div>`:typeof l[k]==='string'?`<p>${esc(l[k])}</p>`:k==='ex'?l[k].map(x=>`<div class="exc">${esc(x)}</div>`).join(''):ul(l[k])}`:'';
  if(!(l.vids&&l.vids.length))h+=`<div class="card"><h2 class="sec">٦. فيديوهات</h2><p style="margin:0;color:var(--mute)">مفيش فيديو اتأكدت من محتواه لهذا الدرس لحد دلوقتي، ومش هحط لينك غير مقري. بدّله بمشاهدة التمرين الميداني اللي تحت.</p></div>`;
