@@ -14,7 +14,7 @@ function drillCard(d){const sm=/[٤-٦] ضد/.test((d.n||'')+(d.title||''))?'<di
  <div class="lab" style="font-weight:800;margin-top:10px">طريقة التنفيذ</div>${ul(d.how)}<div class="lab" style="font-weight:800">أخطاء محتملة</div>${ul(d.err)}<div class="lab" style="font-weight:800">طوّر التمرين (أصعب)</div>${ul(d.up)}<div class="lab" style="font-weight:800">بسّط التمرين (أسهل)</div>${ul(d.down)}<small style="color:var(--mute)">${esc(d.note||'الأرقام تقديرية مني وليست من مصدر، وتتعدل حسب مستوى الأولاد.')}</small></div>`}
 window.ACAD=window.ACAD||{};
 
-const SUBJ_LIST=[['s1','acad/s1.js'],['s2','acad/s2.js'],['s2','acad/s2b.js'],['s2','acad/s2c.js'],['s2','acad/s2d.js'],['s2','acad/s2e.js'],['s2','acad/s2f.js'],['s3','acad/s3.js'],['s3','acad/s3b.js'],['s3','acad/s3c.js'],['s3','acad/s3d.js'],['s3','acad/s3e.js'],['s3','acad/s3f.js']];
+const SUBJ_LIST=[['s1','acad/s1.js'],['s2','acad/s2.js'],['s2','acad/s2b.js'],['s2','acad/s2c.js'],['s2','acad/s2d.js'],['s2','acad/s2e.js'],['s2','acad/s2f.js'],['s3','acad/s3.js'],['s3','acad/s3b.js'],['s3','acad/s3c.js'],['s3','acad/s3d.js'],['s3','acad/s3e.js'],['s3','acad/s3f.js'],['s3','acad/s3g.js']];
 const LVL={b:['المستوى الأول','Beginner','مبتدئ'],i:['المستوى الثاني','Intermediate','متوسط'],a:['المستوى الثالث','Advanced','متقدم']};
 const TAGN={b:'كتاب',m:'موقع إلكتروني',v:'فيديو',g:'عام',o:'رسمي'};
 const AS={get(){return LS.get('acad',{done:{},quiz:{},notes:{},save:{},exam:{}})},set(v){LS.set('acad',v)}};
