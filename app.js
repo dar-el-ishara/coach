@@ -20,8 +20,8 @@ const TABS=[
 ['plan','plan','تحضير الحصة','ورقة فاضية تملّيها','tools'],
 ['review','star','مراجعة المدرب','٥ أسئلة بعد كل حصة','tools']];
 const GROUPS={main:'',know:'اعرف أكتر',pitch:'في الملعب',tools:'أدواتي'};
-const SEC={acad:['#0b2545','#e1e9f5'],train:['#0b7a56','#dff3ea'],terms:['#8a6d0a','#f8efcf'],grow:['#0b7a56','#dff3ea'],psy:['#13315c','#e1e9f5'],tired:['#0b7a56','#dff3ea'],noeq:['#8a6d0a','#f8efcf'],field:['#0b2545','#e1e9f5'],match:['#13315c','#e1e9f5'],aid:['#b3261e','#fbe3e1'],water:['#0b6aa8','#dcecf8'],sheet:['#8a6d0a','#f8efcf'],plan:['#0b7a56','#dff3ea'],review:['#13315c','#e1e9f5'],'':['#0b7a56','#e4f4ed']};
-function paint(k){const c=SEC[k]||SEC[''],r=document.documentElement.style;r.setProperty('--a',c[0]);r.setProperty('--ac',c[0]);r.setProperty('--sky',c[1]);r.setProperty('--ab',c[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0b2545'}
+const SEC={acad:['#1c1a17','#e1e9f5'],train:['#b3261e','#fbe7dc'],terms:['#8a6d0a','#f8efcf'],grow:['#b3261e','#fbe7dc'],psy:['#2a241f','#e1e9f5'],tired:['#b3261e','#fbe7dc'],noeq:['#8a6d0a','#f8efcf'],field:['#1c1a17','#e1e9f5'],match:['#2a241f','#e1e9f5'],aid:['#b3261e','#fbe3e1'],water:['#8c4a15','#f7e4d1'],sheet:['#8a6d0a','#f8efcf'],plan:['#b3261e','#fbe7dc'],review:['#2a241f','#e1e9f5'],'':['#b3261e','#fbe7dc']};
+function paint(k){const c=SEC[k]||SEC[''],r=document.documentElement.style;r.setProperty('--a',c[0]);r.setProperty('--ac',c[0]);r.setProperty('--sky',c[1]);r.setProperty('--ab',c[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#1c1a17'}
 const YEARS=['2024','2023','2022','2020','2017','2015','2013'],CLR={2022:0,2020:1,2017:2,2015:3,2013:4};
 const PIN='203208',KEY='coach-pin';
 /* الرقم السري بيتسأل في كل فتحة: العلامة في الذاكرة بس، مش متخزنة ولا في localStorage ولا في sessionStorage. */
