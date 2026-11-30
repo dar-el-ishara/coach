@@ -203,3 +203,12 @@ html[data-theme=dark] .tile b,html[data-theme=dark] .subj b,html[data-theme=dark
 .fm,.fl,.toc{max-width:100%}
 
 .cvc{padding:0;overflow:hidden}.cvc .cov{border-radius:0}.cvb{padding:12px 16px 14px}.cvb h1{font-size:24px}.cvb small{color:var(--mute);direction:ltr;unicode-bidi:isolate;display:block;text-align:right}
+html[data-theme=dark] .ok{background:#0f2d2e;color:#5eead4;border-radius:12px;padding:6px 12px}
+html[data-theme=dark] .m0,html[data-theme=dark] .m1,html[data-theme=dark] .m2,html[data-theme=dark] .m3,html[data-theme=dark] .m4,html[data-theme=dark] .good,html[data-theme=dark] .bad{background:var(--soft2);color:var(--ink)}
+html[data-theme=dark] .bad{background:#2a1a1a}
+html[data-theme=dark] .mini b,html[data-theme=dark] .good b,html[data-theme=dark] .bad b{color:#e8f0f8}
+html[data-theme=dark] .lk a{background:#0f2d2e;color:#5eead4;border-color:#1b3552}
+html[data-theme=dark] .phase{background:#2a2812;color:#f0dd8a}
+html[data-theme=dark] .step .h,html[data-theme=dark] .step b{color:var(--ink)}
+.qtype{display:inline-block;font:700 11.5px Cairo;border-radius:99px;padding:0 9px;margin-left:6px;background:#12394a;color:#5eead4}
+.qtype.ap{background:#2a2812;color:#f0dd8a}

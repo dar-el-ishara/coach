@@ -24,6 +24,7 @@ const allLessons=S=>S.levels.flatMap(l=>l.chapters.flatMap(c=>c.lessons));
 const pct=(S,st)=>{const L=allLessons(S);return L.length?Math.round(L.filter(l=>st.done[l.id]).length*100/L.length):0};
 const tg=t=>`<span class="tg2">${TAGN[t]||'عام'}</span>`;
 const ul=a=>a&&a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'';
+const qt=q=>q.t==='tf'?'<span class="qtype">صح/غلط</span>':q.t==='ap'?'<span class="qtype ap">تطبيقي</span>':'<span class="qtype">اختيار</span>';
 const bar=p=>`<div class="pb"><i style="width:${p}%"></i></div>`;
 function acadBack(to,txt){return `<button class="back" onclick="location.hash='${to}'">${txt||'← رجوع'}</button>`}
 async function acadRoute(p){
@@ -33,9 +34,11 @@ async function acadRoute(p){
  if(sid==='refs')return acadRefs();
  if(sid==='vids')return acadVids();
  if(sid==='saved')return acadSaved(st);
+ if(sid==='mist')return acadMist(st);
  if(sid==='terms')return acadTerms();
  const S=window.ACAD[sid];if(!S)return acadHome(st);
  if(p[1]==='l'&&p[2])return acadLesson(S,p[2],st);
+ if(p[1]==='chq'&&p[2]!==undefined)return acadChq(S,p[2],p[3],st);
  if(p[1]==='exam'&&p[2])return acadExam(S,p[2],st);
  if(p[1]==='cert'&&p[2])return acadCert(S,p[2],st);
  return acadSubject(S,p[1]||'b',st)}
@@ -54,7 +57,7 @@ function acadSubject(S,lv,st){
  `<div class="card"><h2 class="sec">مقدمة</h2><p style="margin-top:0">${esc(S.intro)}</p>${bar(p0)}<h2 class="sec" style="margin-top:14px">هتتعلم إيه</h2>${ul(S.levels.flatMap(x=>x.chapters.map(c=>c.h)))}</div>`+
  `<div class="chips">${S.levels.map(x=>`<button class="chipb ${x.k===L.k?'on':''}" onclick="location.hash='#/acad/${S.id}/${x.k}'">${LVL[x.k][0]}<small>${LVL[x.k][2]}</small></button>`).join('')}</div>`+
  `<div class="card"><small style="color:var(--mute)">${esc(LVL[L.k][1])} · ${AR(ls.length)} درس · خلصت ${AR(dn)}</small><p style="margin:6px 0 0">${esc(L.goal||'')}</p></div>`+
- L.chapters.map((c,ci)=>`<div class="card"><h2 class="sec">${esc(c.h)}</h2>${c.en?`<small style="color:var(--mute)">${esc(c.en)}</small>`:''}${c.lessons.map((l,i)=>{const q=st.quiz[l.id];return `<button class="wk" onclick="location.hash='#/acad/${S.id}/l/${l.id}'"><i>${st.done[l.id]?'✓':AR(i+1)}</i><div><b>${esc(l.ar)}</b><br><small style="color:var(--mute)">${esc(l.en)}${q?' · اختبار '+AR(q.s)+'/'+AR(q.t):''}</small></div></button>`}).join('')}</div>`).join('')+
+ L.chapters.map((c,ci)=>`<div class="card"><h2 class="sec">${esc(c.h)}</h2>${c.en?`<small style="color:var(--mute)">${esc(c.en)}</small>`:''}${c.lessons.map((l,i)=>{const q=st.quiz[l.id];return `<button class="wk" onclick="location.hash='#/acad/${S.id}/l/${l.id}'"><i>${st.done[l.id]?'✓':AR(i+1)}</i><div><b>${esc(l.ar)}</b><br><small style="color:var(--mute)">${esc(l.en)}${q?' · اختبار '+AR(q.s)+'/'+AR(q.t):''}</small></div></button>`}).join('')}<button class="btn alt" style="margin-top:8px" onclick="location.hash='#/acad/${S.id}/chq/${L.k}/${ci}'">اختبار الباب (${AR(c.lessons.reduce((a,l)=>a+l.quiz.length,0))} سؤال)</button></div>`).join('')+
  `<div class="card"><h2 class="sec">امتحان ${LVL[L.k][0]}</h2><p>أسئلة من كل دروس المستوى. النجاح ٧٠٪ أو أكتر. ${ex?'آخر نتيجة: '+AR(ex.s)+' من '+AR(ex.t):''}</p><button class="btn" onclick="location.hash='#/acad/${S.id}/exam/${L.k}'">ابدأ الامتحان</button>${ex&&ex.s*100/ex.t>=70&&dn===ls.length?` <button class="btn alt" onclick="location.hash='#/acad/${S.id}/cert/${L.k}'">شهادة الإتمام</button>`:''}${ex&&ex.s*100/ex.t>=70&&dn<ls.length?'<p><small style="color:var(--mute)">الشهادة بتظهر لما تخلص كل دروس المستوى.</small></p>':''}</div>`;scrollTo(0,0)}
 function findLesson(S,id){for(const lv of S.levels)for(const c of lv.chapters)for(const l of c.lessons)if(l.id===id)return[l,lv,c];return[]}
 function acadLesson(S,id,st){
@@ -73,7 +76,7 @@ function acadLesson(S,id,st){
  h+=`<div class="card">${sec('٧','أمثلة من كرة القدم','ex')}${sec('٨','تطبيق في الملعب','field')}${sec('٩','حالة واقعية','case')}${sec('١٠','الأخطاء الشائعة','mistakes')}${sec('١١','إزاي المدرب يستخدم ده؟','use')}${sec('١٢','ملخص','sum')}</div>`;
  if(l.drill)h+=drillCard(l.drill);
  h+=`<div class="card"><h2 class="sec">١٣. أسئلة مراجعة</h2>${l.review.map((q,i)=>`<details class="rv"><summary>${AR(i+1)}. ${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>`;
- h+=`<div class="card" id="qz"><h2 class="sec">١٤. اختبار قصير</h2>${l.quiz.map((q,i)=>`<div class="rate"><b>${AR(i+1)}. ${esc(q.q)}</b>${q.o.map((o,j)=>`<label class="chk"><input type="radio" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<div class="why" id="w${i}"></div></div>`).join('')}<button class="btn" id="qs">صحّح</button><div id="qr"></div></div>`;
+ h+=`<div class="card" id="qz"><h2 class="sec">١٤. اختبار قصير</h2>${l.quiz.map((q,i)=>`<div class="rate"><b>${AR(i+1)}. ${qt(q)}${esc(q.q)}</b>${q.o.map((o,j)=>`<label class="chk"><input type="radio" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<div class="why" id="w${i}"></div></div>`).join('')}<button class="btn" id="qs">صحّح</button><div id="qr"></div></div>`;
  h+=`<div class="card"><h2 class="sec">١٥. ملاحظاتي</h2><textarea id="nt" class="srch" rows="4" placeholder="اكتب ملاحظاتك على الدرس">${esc(note)}</textarea><button class="btn alt" id="ns">احفظ الملاحظة</button></div>`;
  h+=`<div class="card"><h2 class="sec">١٦. مراجع ومصادر</h2>${l.refs.map(r=>`<div class="tp ${r[1]==='g'?'tg':'tb'}"><b>${tg(r[1])} ${esc(r[0])}</b><div>${esc(r[2]||'')}${r[3]?`<br><a href="${r[3]}" target="_blank" rel="noopener" style="color:var(--ac);font-weight:800">فتح المصدر</a>`:''}</div></div>`).join('')}</div>`;
  h+=`<div class="grid">${nx?`<button class="back" onclick="location.hash='#/acad/${S.id}/l/${nx.id}'">الدرس التالي →</button>`:'<span></span>'}${pv?`<button class="back" onclick="location.hash='#/acad/${S.id}/l/${pv.id}'">← الدرس السابق</button>`:'<span></span>'}</div>`;
@@ -86,7 +89,7 @@ function acadLesson(S,id,st){
 function acadExam(S,lk,st){
  const pool=lessonsOf(S,lk).flatMap(l=>l.quiz.map(q=>({...q,from:l.ar}))),N=Math.min(10,pool.length);
  const pick=pool.map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).slice(0,N).map(x=>x[1]);
- A.innerHTML=acadBack(`#/acad/${S.id}/${lk}`,'← المادة')+hdr('امتحان '+LVL[lk][0],esc(S.ar))+`<div class="card">${pick.map((q,i)=>`<div class="rate"><b>${AR(i+1)}. ${esc(q.q)}</b><br><small style="color:var(--mute)">من درس: ${esc(q.from)}</small>${q.o.map((o,j)=>`<label class="chk"><input type="radio" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<div id="w${i}"></div></div>`).join('')}<button class="btn" id="qs">صحّح</button><div id="qr"></div></div>`;scrollTo(0,0);
+ A.innerHTML=acadBack(`#/acad/${S.id}/${lk}`,'← المادة')+hdr('امتحان '+LVL[lk][0],esc(S.ar))+`<div class="card">${pick.map((q,i)=>`<div class="rate"><b>${AR(i+1)}. ${qt(q)}${esc(q.q)}</b><br><small style="color:var(--mute)">من درس: ${esc(q.from)}</small>${q.o.map((o,j)=>`<label class="chk"><input type="radio" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<div id="w${i}"></div></div>`).join('')}<button class="btn" id="qs">صحّح</button><div id="qr"></div></div>`;scrollTo(0,0);
  $('#qs').onclick=()=>{let sc=0,miss=false;pick.forEach((q,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);if(!c){miss=true;return}const ok=+c.value===q.a;if(ok)sc++;$('#w'+i).innerHTML=`<div class="${ok?'ok':'warn'}" style="margin-top:6px">${ok?'صح ✓ ':'غلط. الصح: '+esc(q.o[q.a])+' · '}${esc(q.why||'')}</div>`});if(miss){alert('جاوب على كل الأسئلة');return}const s=AS.get();s.exam[S.id+'-'+lk]={s:sc,t:N,d:new Date().toISOString().slice(0,10)};AS.set(s);$('#qr').innerHTML=`<div class="${sc*100/N>=70?'ok':'warn'}" style="margin-top:10px;font-size:18px">نتيجتك ${AR(sc)} من ${AR(N)}. ${sc*100/N>=70?'نجحت ✓':'أعد المحاولة بعد مراجعة الدروس.'}</div>`}}
 function acadCert(S,lk,st){
  const ex=st.exam[S.id+'-'+lk];if(!ex)return acadSubject(S,lk,st);
@@ -103,3 +106,12 @@ function acadRefs(){const all=[];Object.values(window.ACAD).forEach(S=>allLesson
 function acadVids(){const all=[];Object.values(window.ACAD).forEach(S=>allLessons(S).forEach(l=>(l.vids||[]).forEach(v=>all.push([v,l]))));
  A.innerHTML=acadBack('#/acad','← الأكاديمية')+hdr('الفيديوهات',AR(all.length)+' فيديو')+(all.length?all.map(a=>`<div class="card"><div class="lk"><a href="${a[0][1]}" target="_blank" rel="noopener">▶ ${esc(a[0][0])}<br><small>${esc(a[0][2]||'')}</small></a></div><small style="color:var(--mute)">مرتبط بدرس: ${esc(a[1].ar)}</small></div>`).join(''):'<div class="card">لسه مفيش فيديو اتأكدت من محتواه. مش هحط فيديو غير مقري وصفه أو محتواه.</div>');scrollTo(0,0)}
 window.acadRoute=acadRoute;
+
+function acadChq(S,lk,ci,st){const L=S.levels.find(x=>x.k===lk),c=L&&L.chapters[+ci];if(!c)return acadSubject(S,'b',st);
+ const pool=c.lessons.flatMap(l=>l.quiz.map(q=>({...q,from:l.ar,lid:l.id})));
+ A.innerHTML=acadBack(`#/acad/${S.id}/${lk}`,'← المادة')+hdr('اختبار: '+esc(c.h),esc(S.ar))+`<div class="card">${pool.map((q,i)=>`<div class="rate"><b>${AR(i+1)}. ${qt(q)}${esc(q.q)}</b><br><small style="color:var(--mute)">من درس: ${esc(q.from)}</small>${q.o.map((o,j)=>`<label class="chk"><input type="radio" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<div id="w${i}"></div></div>`).join('')}<button class="btn" id="qs">صحّح</button><div id="qr"></div></div>`;scrollTo(0,0);
+ $('#qs').onclick=()=>{let sc=0,miss=false;const bad=[];pool.forEach((q,i)=>{const c2=document.querySelector(`input[name=q${i}]:checked`);if(!c2){miss=true;return}const ok=+c2.value===q.a;if(ok)sc++;else bad.push(q);$('#w'+i).innerHTML=`<div class="${ok?'ok':'warn'}" style="margin-top:6px">${ok?'صح ✓ ':'غلط. الصح: '+esc(q.o[q.a])+' · '}${esc(q.why||'')}</div>`});if(miss){alert('جاوب على كل الأسئلة');return}
+  const s=AS.get();s.mist=s.mist||{};bad.forEach(q=>{s.mist[q.lid+'|'+q.q]={q:q.q,o:q.o,a:q.a,why:q.why||'',from:q.from,sid:S.id,lid:q.lid}});pool.forEach(q=>{if(!bad.includes(q))delete s.mist[q.lid+'|'+q.q]});s.chq=s.chq||{};s.chq[S.id+'-'+lk+'-'+ci]={s:sc,t:pool.length};AS.set(s);
+  $('#qr').innerHTML=`<div class="${sc*100/pool.length>=70?'ok':'warn'}" style="margin-top:10px;font-size:18px">نتيجتك ${AR(sc)} من ${AR(pool.length)}. ${bad.length?`الأسئلة الغلط اتحفظت في <a href="#/acad/mist">مراجعة الأخطاء</a>.`:'مفيش أخطاء.'}</div>`}}
+function acadMist(st){const m=Object.values(st.mist||{});
+ A.innerHTML=acadBack('#/acad','← الأكاديمية')+hdr('مراجعة الأخطاء',AR(m.length)+' سؤال محتاج مراجعة')+(m.length?m.map(x=>`<div class="card"><b>${esc(x.q)}</b><div class="ok" style="margin-top:8px">الإجابة الصح: ${esc(x.o[x.a])}</div><p style="margin:6px 0">${esc(x.why)}</p><small style="color:var(--mute)">من درس: <a href="#/acad/${x.sid}/l/${x.lid}">${esc(x.from)}</a></small></div>`).join(''):'<div class="card">لسه مفيش أخطاء متسجلة. أخطاءك في اختبارات الأبواب بتتحفظ هنا لحد ما تجاوبها صح.</div>')}
