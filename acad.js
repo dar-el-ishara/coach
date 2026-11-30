@@ -16,7 +16,7 @@ window.ACAD=window.ACAD||{};
 
 const SUBJ_LIST=[['s1','acad/s1.js']];
 const LVL={b:['المستوى الأول','Beginner','مبتدئ'],i:['المستوى الثاني','Intermediate','متوسط'],a:['المستوى الثالث','Advanced','متقدم']};
-const TAGN={b:'📚 كتاب',m:'🌐 موقع',v:'▶ فيديو',g:'عام',o:'🏛 رسمي'};
+const TAGN={b:'كتاب',m:'موقع إلكتروني',v:'فيديو',g:'عام',o:'رسمي'};
 const AS={get(){return LS.get('acad',{done:{},quiz:{},notes:{},save:{},exam:{}})},set(v){LS.set('acad',v)}};
 function loadSubj(){return Promise.all(SUBJ_LIST.map(([id,src])=>window.ACAD[id]?1:new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=r;document.head.appendChild(s)})))}
 const lessonsOf=(S,lv)=>{const o=[];(S.levels.find(x=>x.k===lv)||{chapters:[]}).chapters.forEach(c=>c.lessons.forEach(l=>o.push(l)));return o};
@@ -42,7 +42,7 @@ async function acadRoute(p){
 function acadHome(st){
  const S=Object.values(window.ACAD);
  A.innerHTML=acadBack('#/','← الرئيسية')+hdr('الأكاديمية','مواد علمية بالمستويات والدروس والاختبارات')+
- `<div class="warn" style="margin-bottom:14px">كل درس فيه تاج للمصدر: 📚 كتاب فتحته، 🌐 موقع، ▶ فيديو، 🏛 رسمي، أو «عام» (شرحي). تقدّمك وملاحظاتك بتتحفظ على موبايلك بس. الشهادات داخلية من التطبيق ومش اعتماد رسمي.</div>`+
+ `<div class="warn" style="margin-bottom:14px">كل درس فيه تاج للمصدر: كتاب فتحته، موقع إلكتروني، فيديو، رسمي، أو «عام» (شرحي). تقدّمك وملاحظاتك بتتحفظ على موبايلك بس. الشهادات داخلية من التطبيق ومش اعتماد رسمي.</div>`+
  S.map(s=>{const p=pct(s,st),n=allLessons(s).length;return `<button class="wk" style="flex-direction:column;align-items:stretch" onclick="location.hash='#/acad/${s.id}'"><div class="row"><i>${AR(s.no)}</i><div><b>${esc(s.ar)}</b><br><small style="color:var(--mute)">${esc(s.en)} · ${AR(n)} درس · ${AR(p)}٪</small></div></div>${bar(p)}</button>`}).join('')+
  `<div class="grid"><button class="wk" onclick="location.hash='#/acad/terms'"><div><b>قاموس الأكاديمية</b><br><small style="color:var(--mute)">مصطلحات الدروس بالعربي والإنجليزي</small></div></button><button class="wk" onclick="location.hash='#/acad/refs'"><div><b>المراجع</b><br><small style="color:var(--mute)">كل مصادر الدروس</small></div></button><button class="wk" onclick="location.hash='#/acad/vids'"><div><b>الفيديوهات</b><br><small style="color:var(--mute)">اللينكات المتأكدة</small></div></button><button class="wk" onclick="location.hash='#/acad/saved'"><div><b>المحفوظات والملاحظات</b><br><small style="color:var(--mute)">${AR(Object.keys(st.save).filter(k=>st.save[k]).length)} درس</small></div></button></div>`+
  `<div class="card"><h2 class="sec">الخريطة</h2><p style="margin:0;color:var(--mute)">بنبني مادة مادة، وكل مادة بتتقفل كاملة (مستويات وفصول ودروس واختبارات) قبل اللي بعدها. المادة الجاية بتظهر هنا لما تتبني بالكامل.</p></div>`;scrollTo(0,0)}
@@ -63,6 +63,7 @@ function acadLesson(S,id,st){
  h+=`<div class="card"><h2 class="sec">١. مقدمة</h2><p>${esc(l.intro)}</p><h2 class="sec">٢. أهداف الدرس</h2>${ul(l.goals)}</div>`;
  h+=`<div class="card"><h2 class="sec">٣. الشرح</h2>${l.body.map(b=>`<div class="tp ${b[2]&&b[2]!=='g'?'tb':'tg'}"><b>${esc(b[0])} ${tg(b[2])}</b><div>${esc(b[1])}</div></div>`).join('')}</div>`;
  if(l.terms&&l.terms.length)h+=`<div class="card"><h2 class="sec">٤. المصطلحات</h2>${l.terms.map(t=>`<div class="mini m0"><b>${esc(t[0])} <span style="direction:ltr;unicode-bidi:isolate;color:var(--mute)">${esc(t[1])}</span></b><div>${esc(t[2])}</div></div>`).join('')}</div>`;
+ if(!(l.figs&&l.figs.length))h+=`<div class="card"><h2 class="sec">٥. صور ورسومات</h2><p style="margin:0;color:var(--mute)">مفيش صورة اتأكدت من رخصتها لهذا الدرس. الرسم التوضيحي موجود في التطبيق الميداني تحت.</p></div>`;
  if(l.figs&&l.figs.length)h+=`<div class="card"><h2 class="sec">٥. صور ورسومات</h2>${l.figs.map(f=>`<figure style="margin:0 0 12px">${f[0].startsWith('<svg')?f[0]:`<img src="${f[0]}" style="width:100%;border-radius:14px" alt="">`}<figcaption style="color:var(--mute);font-size:15px">${esc(f[1])}</figcaption></figure>`).join('')}</div>`;
  if(l.vids&&l.vids.length)h+=`<div class="card"><h2 class="sec">٦. فيديوهات</h2><div class="lk">${l.vids.map(v=>`<a href="${v[1]}" target="_blank" rel="noopener">▶ ${esc(v[0])}<br><small>${esc(v[2]||'')}</small></a>`).join('')}</div></div>`;
  const sec=(n,t,k)=>l[k]&&l[k].length?`<h2 class="sec" style="margin-top:14px">${n}. ${t}</h2>${typeof l[k]==='string'?`<p>${esc(l[k])}</p>`:ul(l[k])}`:'';
