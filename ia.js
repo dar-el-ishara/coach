@@ -18,7 +18,8 @@ function homeHtml(){
  const all=(window.STUDY&&STUDY.steps)?STUDY.steps().length:0;
  const dn=(window.STUDY&&STUDY.doneCount)?STUDY.doneCount():0;
  const cta=cur?`<button class="ctacard" data-ia="1" onclick="location.hash='#/study/${cur.n}'"><span class="pl">${ico('play',22)}</span><span><small>${dn?'كمّل من حيث وقفت':'ابدأ من هنا'} · يوم ${AR(cur.n)} من ${AR(all)}</small><b>${esc(cur.items[0].t)}</b></span><em>‹</em></button>`:'';
- return `<div class="hero" data-ia="1"><div class="hero-t"><div><small>أهلاً بيك يا كابتن</small><h1>محمد علي حمزة</h1><div class="hs"><span>${AR(g.done)} من ${AR(g.tot)} درس</span><span>${AR(g.saved)} محفوظ</span></div></div>${ring(g.p,86)}</div>${cta}</div>`+
+ return `<div class="hero h2c" data-ia="1"><img class="himg" src="img/hero.jpg" alt=""><div class="hinfo"><div class="htx"><small>أهلاً بيك يا كابتن</small><h1>محمد علي حمزة</h1><div class="hs"><span>${AR(g.done)} من ${AR(g.tot)} درس</span><span>${AR(g.saved)} محفوظ</span></div></div>${ring(g.p,84)}</div></div>`+
+  cta+
   `<div class="gl" data-ia="1">الأقسام</div><div class="secgrid" data-ia="1">${SEC7.map(secCard).join('')}</div>`;
 }
 const _dash=window.dash;
@@ -70,6 +71,13 @@ function backPass(){
  app.insertBefore(top,app.firstChild);
 }
 /* زرار كبير «كمّل الدرس» فوق قايمة الأبواب في صفحة المادة (زي المرجع) */
+function subjectCover(){
+ const m=location.hash.match(/^#\/acad\/(s[123])$/);if(!m)return;
+ const svg=document.querySelector('#app svg.cov');if(!svg||svg.getAttribute('data-ph')==='1')return;
+ const img=document.createElement('img');
+ img.className='covimg';img.alt='';img.src='img/cov-'+m[1]+'.jpg';img.setAttribute('data-ph','1');
+ svg.replaceWith(img);
+}
 function subjectCta(){
  const m=location.hash.match(/^#\/acad\/(s[123])$/);if(!m)return;
  const app=document.getElementById('app');if(!app||document.getElementById('gocta'))return;
@@ -111,6 +119,15 @@ function boot(){
  .sectile:nth-child(7) small{display:none}
  #crumb{display:none!important}
  #app>.hero{margin-top:44px}
+ .hero.h2c{display:block;padding:0;margin:0 0 14px;overflow:hidden;border-radius:26px;background:#0b2545;color:#fff}
+ .hero.h2c .himg{display:block;width:100%;height:124px;object-fit:cover;object-position:center 35%}
+ .hero.h2c .hinfo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 16px;background:linear-gradient(180deg,#0b2545,#0b2545)}
+ .hero.h2c .htx{min-width:0}
+ .hero.h2c small{display:block;font:600 13px Tajawal;color:#ffffffb8}
+ .hero.h2c h1{font:800 26px Cairo;color:#fff;margin:2px 0 6px}
+ .hero.h2c .hs{display:flex;gap:8px;flex-wrap:wrap}
+ .hero.h2c .hs span{background:#ffffff1f;border-radius:99px;padding:3px 10px;font:600 12.5px Tajawal;color:#ffffffdd}
+ .covimg{display:block;width:100%;height:158px;object-fit:cover;border-radius:18px;margin:0 0 12px}
  .ctacard{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:13px 14px;border:0;border-radius:18px;background:linear-gradient(135deg,#0f9d6b,#0d9488);color:#fff;font-family:Cairo;text-align:right;box-shadow:0 10px 24px -14px #0f9d6b99;cursor:pointer}
  .ctacard .pl{flex:none;width:46px;height:46px;border-radius:14px;background:#ffffff2e;display:grid;place-items:center;color:#fff}
  .ctacard>span{flex:1;min-width:0}
@@ -121,13 +138,20 @@ function boot(){
  #app .tiles .tile .ic{width:52px;height:52px;border-radius:16px}
  #app .tiles .tile .tx b{font:800 17px Cairo}
  #app .tiles .tile .tx small{font:600 12.5px Tajawal;line-height:1.4}
+ .drhero{display:block;width:calc(100% + 36px);height:186px;object-fit:cover;margin:0 -18px 14px;border-radius:0}
+ .cap{font:600 11.5px Tajawal;color:var(--mute);margin:0 0 12px}
+ .step.s-main{padding-top:0;overflow:hidden}
+ #app .wk{padding:9px 11px;gap:10px}
+ .wkt{width:48px;height:48px;border-radius:14px;object-fit:cover;flex:none;border:1px solid #00000014}
+ #app .wk i{min-width:34px;height:34px;font-size:15px;border-radius:11px}
+ .secgrid .sectile:first-child{background-image:linear-gradient(160deg,#0b7a56b8,#0f9d6b5c),url(img/dr-cone.jpg);background-size:cover;background-position:center 45%}
  html[data-theme=light] .bigsec .em{background:#eef6f2}
  `;
  document.head.appendChild(css);
  patchNav();patchNavRender();patchMenu();
- try{new MutationObserver(()=>{backPass();clean();subjectCta()}).observe(document.getElementById('app'),{childList:true})}catch(e){}
- addEventListener('hashchange',()=>setTimeout(()=>{backPass();clean();subjectCta()},60));
- setTimeout(()=>{backPass();clean();subjectCta()},400);
+ try{new MutationObserver(()=>{backPass();clean();subjectCover();subjectCta()}).observe(document.getElementById('app'),{childList:true})}catch(e){}
+ addEventListener('hashchange',()=>setTimeout(()=>{backPass();clean();subjectCover();subjectCta()},60));
+ setTimeout(()=>{backPass();clean();subjectCover();subjectCta()},400);
 }
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
 addEventListener('load',boot);
