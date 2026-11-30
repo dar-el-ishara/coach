@@ -95,3 +95,48 @@ const _en=enhance;enhance=function(){_en();const b=document.getElementById('qs')
 
 addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator){let _r=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_r&&!window.__rl){window.__rl=1;location.reload()}_r=true})}
+
+/* ===== v27: قائمة جانبية، مسار الصفحة، ابدأ من هنا، لوحة المدرب ===== */
+(function(){
+const MENU=[
+ ['🏠','الرئيسية','#/',null],
+ ['📚','المواد (الأكاديمية)',null,[['النمو والتطور الحركي','#/acad/s1'],['كل المواد','#/acad'],['مراجعة الأخطاء','#/acad/mist'],['فيديوهات','#/acad/vids'],['قاموس المصطلحات','#/terms']]],
+ ['⚽','التدريب حسب سنة الميلاد',null,[['مواليد ٢٠٢٢ (ألعاب بس)','#/train/2022'],['مواليد ٢٠٢٠ (ألعاب بس)','#/train/2020'],['مواليد ٢٠١٧','#/train/2017'],['مواليد ٢٠١٥','#/train/2015'],['مواليد ٢٠١٣','#/train/2013']]],
+ ['🛠','الأدوات',null,[['ورقة الحضور والتقييم','#/sheet'],['تحضير الحصة','#/plan'],['مراجعة المدرب','#/review'],['لوحة التكتيك','#/board'],['في الملعب: المدرب','#/field'],['المباريات والخطط','#/match'],['إسعافات الملعب','#/aid'],['الماية والحر','#/water'],['لو الأدوات ناقصة','#/noeq']]],
+ ['🧠','اعرف أكتر',null,[['النمو والحركة','#/grow'],['علم النفس','#/psy'],['التعب والراحة','#/tired']]],
+ ['🔖','مكتبتي','#/lib',null],
+ ['👤','حسابي','#/me',null]];
+function menuHtml(){const h=location.hash||'#/';return MENU.map(m=>m[3]?`<details class="mg" ${m[3].some(x=>h.startsWith(x[1]))?'open':''}><summary><i>${m[0]}</i>${m[1]}</summary>${m[3].map(x=>`<a href="${x[1]}" class="${h===x[1]?'on':''}">${x[0]}</a>`).join('')}</details>`:`<a class="mt ${h===m[2]||(m[2]==='#/'&&h==='#')?'on':''}" href="${m[2]}"><i>${m[0]}</i>${m[1]}</a>`).join('')}
+function ensure(){if(document.getElementById('side'))return;
+ const b=document.createElement('button');b.id='mbtn';b.setAttribute('aria-label','القائمة');b.innerHTML='☰ <span>القائمة</span>';document.body.appendChild(b);
+ const o=document.createElement('div');o.id='ov';document.body.appendChild(o);
+ const s=document.createElement('aside');s.id='side';document.body.appendChild(s);
+ const open=v=>{document.body.classList.toggle('mopen',v);if(v)s.innerHTML=`<div class="sh"><b>دفتر المدرب</b><button id="mx" aria-label="إغلاق">✕</button></div>`+menuHtml()};
+ b.onclick=()=>open(true);o.onclick=()=>open(false);s.addEventListener('click',e=>{if(e.target.id==='mx'||e.target.closest('a'))open(false)});
+ window._menuRefresh=()=>{if(window.matchMedia('(min-width:900px)').matches)s.innerHTML=`<div class="sh"><b>دفتر المدرب</b></div>`+menuHtml()};
+ addEventListener('resize',window._menuRefresh)}
+const NM={acad:'المواد',train:'التدريب',lib:'مكتبتي',me:'حسابي',tools:'الأدوات',sheet:'الحضور والتقييم',plan:'تحضير الحصة',review:'مراجعة المدرب',board:'لوحة التكتيك',terms:'المصطلحات',grow:'النمو والحركة',psy:'علم النفس',tired:'التعب والراحة',field:'المدرب في الملعب',match:'المباريات والخطط',noeq:'لو الأدوات ناقصة',aid:'إسعافات الملعب',water:'الماية والحر'};
+function crumbs(){const p=location.hash.replace(/^#\/?/,'').split('/').filter(x=>x!=='');if(!p.length)return null;
+ const c=[['الرئيسية','#/']];let k=p[0];c.push([NM[k]||k,'#/'+k]);
+ if(k==='train'&&p[1]){c.push(['مواليد '+AR(p[1]),'#/train/'+p[1]]);if(p[2])c.push(['الأسبوع '+AR(p[2]),null])}
+ if(k==='acad'&&p[1]){const S=(window.ACAD||{})[p[1]];if(S){c.push([S.ar,'#/acad/'+S.id]);if(p[2]==='l'&&p[3]){const f=findLesson(S,p[3]);if(f[0])c.push([f[0].ar,null])}else if(p[2]==='chq')c.push(['اختبار الباب',null]);else if(p[2]==='exam')c.push(['امتحان المستوى',null])}else if(p[1]==='mist')c.push(['مراجعة الأخطاء',null]);else if(p[1]==='vids')c.push(['فيديوهات',null])}
+ c[c.length-1][1]=null;return c}
+function paintCrumb(){const c=crumbs();const old=document.getElementById('crumb');if(old)old.remove();if(!c)return;const A_=document.getElementById('app');
+ A_.insertAdjacentHTML('afterbegin',`<nav id="crumb" class="crumb">${c.map((x,i)=>x[1]?`<a href="${x[1]}">${esc(x[0])}</a>`:`<b>${esc(x[0])}</b>`).join('<span>‹</span>')}</nav>`)}
+function startCard(){const st=AS.get();const S=(window.ACAD||{}).s1;if(!S)return '';const ls=allLessons(S);const nxt=ls.find(l=>!st.done[l.id])||ls[0];const dn=ls.filter(l=>st.done[l.id]).length;
+ return `<div class="card sh2"><div class="gtag">ابدأ من هنا</div><h2 class="sec">خطتك بخطوات بسيطة</h2><div class="stp"><div><i>١</i><span>افتح درس: <b>${esc(nxt.ar)}</b><br><button class="btn" onclick="location.hash='#/acad/${S.id}/l/${nxt.id}'">${dn?'كمّل الدرس':'ابدأ الدرس'}</button></span></div><div><i>٢</i><span>خلّص الاختبار القصير في آخر الدرس.</span></div><div><i>٣</i><span>طبّق لعبة الأسبوع في التدريب.<br><button class="btn alt" onclick="location.hash='#/train/2022'">لعب الصغار</button> <button class="btn alt" onclick="location.hash='#/train/2017'">باقي الفئات</button></span></div></div></div>`}
+const MK='coach-micro',LK='coach-lineup';
+function panel(){const g=stats(),mic=LS.get('micro',[0,0,0,0,0,0,0]),days=['س','ح','ن','ث','ر','خ','ج'],mx=Math.max(60,...mic);
+ const done=g.done,saved=g.saved,rest=Math.max(0,g.tot-done);const tot=Math.max(1,g.tot),cc=2*Math.PI*40;let off=0;const seg=(v,col)=>{const l=cc*v/tot,s=`<circle cx="50" cy="50" r="40" fill="none" stroke="${col}" stroke-width="12" stroke-dasharray="${l} ${cc-l}" stroke-dashoffset="${-off}" transform="rotate(-90 50 50)"/>`;off+=l;return s};
+ const lu=LS.get('lineup',{}),pos=[[50,90,'حارس'],[18,70,'ظ'],[40,72,'م'],[60,72,'م'],[82,70,'ظ'],[30,48,'و'],[50,52,'و'],[70,48,'و'],[20,24,'م'],[50,18,'م'],[80,24,'م']];
+ return `<div class="gl">لوحة المدرب</div><div class="pn2"><div class="card"><h2 class="sec">التشكيل (٤-٣-٣)</h2><small style="color:var(--mute)">دوس على لاعب واكتب اسمه</small><svg viewBox="0 0 100 100" class="lpitch"><rect x="2" y="2" width="96" height="96" rx="3" fill="#0d5c3a" stroke="#ffffff88"/><line x1="2" y1="50" x2="98" y2="50" stroke="#ffffff55"/><circle cx="50" cy="50" r="10" fill="none" stroke="#ffffff55"/><rect x="30" y="2" width="40" height="14" fill="none" stroke="#ffffff55"/><rect x="30" y="84" width="40" height="14" fill="none" stroke="#ffffff55"/>${pos.map((p,i)=>`<g class="lp" data-i="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="#0b2545" stroke="#fbbf24" stroke-width="1"/><text x="${p[0]}" y="${p[1]+1.6}" text-anchor="middle" font-size="4" fill="#fff" font-family="Cairo">${esc((lu[i]||p[2]).slice(0,6))}</text></g>`).join('')}</svg></div>
+ <div class="card"><h2 class="sec">أسبوع الحصص (دقايق)</h2><small style="color:var(--mute)">دوس على يوم واكتب دقايق الحصة</small><div class="mbars">${mic.map((v,i)=>`<button class="mb2" data-d="${i}"><div class="bt2"><i style="height:${Math.round(v/mx*100)}%"></i></div><b>${AR(v)}</b><span>${days[i]}</span></button>`).join('')}</div><div class="mini m1"><b>إجمالي الأسبوع: ${AR(mic.reduce((a,b)=>a+b,0))} دقيقة</b></div></div>
+ <div class="card"><h2 class="sec">تقدمك في الدروس</h2><div class="dn"><svg viewBox="0 0 100 100" width="120" height="120"><circle cx="50" cy="50" r="40" fill="none" stroke="#0a1b2f" stroke-width="12"/>${seg(done,'#2dd4bf')}${seg(Math.max(0,Math.min(saved,rest)),'#fbbf24')}<text x="50" y="56" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor" font-family="Cairo">${AR(g.p)}٪</text></svg><div class="lg"><div><u style="background:#2dd4bf"></u>خلصت ${AR(done)}</div><div><u style="background:#fbbf24"></u>محفوظة ${AR(saved)}</div><div><u style="background:#0a1b2f"></u>باقي ${AR(rest)}</div></div></div></div></div>`}
+function wirePanel(){document.querySelectorAll('.lp').forEach(e=>e.onclick=()=>{const i=+e.dataset.i,lu=LS.get('lineup',{}),v=prompt('اسم اللاعب',lu[i]||'');if(v!==null){lu[i]=v.trim();LS.set('lineup',lu);route()}});
+ document.querySelectorAll('.mb2').forEach(e=>e.onclick=()=>{const i=+e.dataset.d,m=LS.get('micro',[0,0,0,0,0,0,0]),v=prompt('دقايق الحصة في اليوم ده',m[i]);if(v!==null){const n=parseInt(String(v).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)),10);m[i]=isNaN(n)?0:Math.max(0,Math.min(240,n));LS.set('micro',m);route()}})}
+function post(){try{ensure();window._menuRefresh();const h=location.hash.replace(/^#\/?/,'');if(h===''){const bb=document.querySelector('#app .bigb');if(bb&&!document.querySelector('#app .sh2')){bb.insertAdjacentHTML('afterend',startCard());const mo=[...document.querySelectorAll('#app .gl')].find(x=>x.textContent.trim()==='موادي');if(mo)mo.insertAdjacentHTML('beforebegin',panel());else document.getElementById('app').insertAdjacentHTML('beforeend',panel());wirePanel()}}
+ if(!document.getElementById('crumb')||document.getElementById('crumb').dataset.h!==location.hash){paintCrumb();const c=document.getElementById('crumb');if(c)c.dataset.h=location.hash}}catch(e){console.error(e)}}
+const _r=route;route=function(){_r();[0,150,500,1200].forEach(t=>setTimeout(post,t))};
+removeEventListener('hashchange',_r);addEventListener('hashchange',route);
+route();
+})();
