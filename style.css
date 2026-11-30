@@ -366,3 +366,47 @@ h1,h2,h3,h4,.sec,.gl,.brandbar b,.bigrow .btx b,.hres b,.drow .dtx b,.pin h1,.hd
 .sgallery figcaption{font:700 11.5px Tajawal;color:var(--mute);text-align:center;margin-top:4px}
 figure.lfig{margin:10px 0 14px}
 figure.lfig img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
+
+/* ===== v74: ترميز لوني للهرمية (كريمي / برتقالي / أحمر / فحمي) — من غير مفتاح =====
+   المستوى ١ عنوان الصفحة أو الدرس · ٢ الوحدة · ٣ الفصل/القسم · ٤ العناصر الداخلية · ٥ الخطوات */
+:root{
+  --h1:#232936;--h2:#B4440E;--h3:#A21A16;--h4:#414A5A;--h5:#8C4A15;--h5bg:#F7E4D1;--h5ln:#E7C9AE;
+}
+html[data-theme=dark]{
+  --h1:#F7E8CE;--h2:#FF9C57;--h3:#FF8069;--h4:#E6DAC6;--h5:#FFBE8A;--h5bg:#3B2119;--h5ln:#5A3626;
+}
+/* ١ — عنوان الصفحة/الدرس */
+#app .top h1{color:var(--h1)}
+#app .top h1::after{content:"";display:block;width:44px;height:3px;border-radius:3px;background:var(--h2);margin:7px 0 0}
+/* ٢ — الوحدة */
+#app .sec{color:var(--h2);border-right-color:var(--h2)}
+#app .card>.h,#app .step .h,#app .sectile b{color:var(--h2)}
+/* ٣ — الفصل/القسم */
+#app .lab{color:var(--h3)}
+#app .bh b,#app .vz h3,#app .mini b,#app .callout b,#app .gl,#app .term b{color:var(--h3)}
+/* ٤ — العناصر الداخلية */
+#app .sl li,#app .sp,#app .bk p,#app li{color:var(--h4)}
+#app .sl li:before{background:var(--h3)}
+#app li::marker{color:var(--h3)}
+/* ٥ — الخطوات */
+#app .stp i{background:var(--h5bg);color:var(--h5);box-shadow:inset 0 0 0 1.5px var(--h5ln)}
+/* إزالة الأخضر من مساحات المحتوى */
+#app .bk{border-right-color:var(--h3)}
+#app .bk.coach{border-right-color:var(--h2)}
+#app .exc{border-right-color:var(--h2)}
+#app .bsrc{background:var(--h5bg);color:var(--h5)}
+#app .callout.sum{background:var(--h5bg);border-color:var(--h5ln)}
+#app .veq .tm{border-color:var(--h5ln)}
+#app .qtype{background:var(--h5bg);color:var(--h5)}
+#app .ok{background:var(--h5bg);color:var(--h5)}
+#app .drow .dtx em{color:var(--h5)}
+#app .step{border-right-color:var(--h2)}
+#app .yt{background:#B3261E;box-shadow:0 10px 20px -12px #B3261E}
+#app .gt.on{background:var(--h2);border-color:var(--h2);color:#22130A}
+#app .hchip{background:transparent;border:1px solid var(--h5ln);color:var(--h5)}
+html[data-theme=dark] #app .lk a{background:#2A1A14;color:#FFC79A;border-color:var(--h5ln)}
+html[data-theme=dark] #app .ok{background:var(--h5bg);color:var(--h5)}
+/* v74: خلفية الهيرو دافية بدل التيل الأخضر */
+html[data-theme=dark] #app .hero2{background:linear-gradient(135deg,#2A1A14,#0E2238 60%,#162B47);border-color:#5A3626}
+html[data-theme=light] #app .hero2{background:linear-gradient(135deg,#FDF0E2,#EEF2F8)}
+html[data-theme=light] #app .bsrc{background:#F7E4D1;color:#8C4A15}
