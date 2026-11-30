@@ -23,10 +23,10 @@ function offlineTry(){
 function offBoot(){setTimeout(function(){try{if(window.OFF){OFF.hydrateUrls().then(function(){if(window.ASSET)ASSET.apply()});OFF.ui();OFF.autoStart();}}catch(e){}},700)}
 function hydrate(d){inject(d);window.ACAD=(d&&d.subjects)||d||{};if(d&&d.data)window.DATA=d.data;window.__SRVHYD=true;READY=true;offBoot()}
 function screen(h){A.innerHTML=h;scrollTo(0,0)}
-function codeScreen(msg){screen(`<div class="pin"><img src="icons/logo.png" alt=""><h1>دفتر المدرب</h1><p>أدخل كود المدرب</p><input id="cc" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cb">دخول</button><div id="ce" style="color:#fca5a5;margin-top:10px;font-size:15px;min-height:20px">${msg||''}</div></div>`);
+function codeScreen(msg){screen(`<div class="pin"><img src="${logoImg()}" alt=""><h1>${BRAND}</h1><p>أدخل كود المدرب</p><input id="cc" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cb">دخول</button><div id="ce" style="color:#fca5a5;margin-top:10px;font-size:15px;min-height:20px">${msg||''}</div></div>`);
  const go=()=>{const v=($('#cc').value||'').trim();if(!v){$('#ce').textContent='اكتب الكود الأول';return}$('#cb').textContent='بيتحقق...';check(v)};
  $('#cb').onclick=go;$('#cc').onkeydown=e=>{if(e.key==='Enter')go()}}
-function lockScreen(msg){screen(`<div class="pin"><img src="icons/logo.png" alt=""><h1>دفتر المدرب</h1><p>${msg||'التطبيق محتاج إنترنت عشان يفتح'}</p><button id="rt">إعادة المحاولة</button><div style="color:var(--mute);margin-top:12px;font-size:14px;line-height:1.7">اتأكد من الاتصال وجرب تاني. الدروس مش بتتفتح من غير تحقق من السيرفر.</div></div>`);$('#rt').onclick=()=>{PEND=false;READY=false;route()}}
+function lockScreen(msg){screen(`<div class="pin"><img src="${logoImg()}" alt=""><h1>${BRAND}</h1><p>${msg||'التطبيق محتاج إنترنت عشان يفتح'}</p><button id="rt">إعادة المحاولة</button><div style="color:var(--mute);margin-top:12px;font-size:14px;line-height:1.7">اتأكد من الاتصال وجرب تاني. الدروس مش بتتفتح من غير تحقق من السيرفر.</div></div>`);$('#rt').onclick=()=>{PEND=false;READY=false;route()}}
 function check(c,nover){
  if(PEND)return;PEND=true;
  const ct=new AbortController(),tm=setTimeout(()=>ct.abort(),12000);

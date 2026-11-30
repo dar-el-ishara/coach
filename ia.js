@@ -18,15 +18,72 @@ function homeHtml(){
  const all=(window.STUDY&&STUDY.steps)?STUDY.steps().length:0;
  const dn=(window.STUDY&&STUDY.doneCount)?STUDY.doneCount():0;
  const cta=cur?`<button class="ctacard" data-ia="1" onclick="location.hash='#/study/${cur.n}'"><span class="pl">${ico('play',22)}</span><span><small>${dn?'كمّل من حيث وقفت':'ابدأ من هنا'} · يوم ${AR(cur.n)} من ${AR(all)}</small><b>${esc(cur.items[0].t)}</b></span><em>‹</em></button>`:'';
- return `<div class="hero h2c" data-ia="1"><img class="himg" src="img/hero.jpg" alt=""><div class="hinfo"><div class="htx"><small>أهلاً بيك يا كابتن</small><h1>محمد علي حمزة</h1><div class="hs"><span>${AR(g.done)} من ${AR(g.tot)} درس</span><span>${AR(g.saved)} محفوظ</span></div></div>${ring(g.p,84)}</div></div>`+
+ const rows=HOME6.map(x=>`<button class="bigrow" data-ia="1" style="--g1:${x.g1};--g2:${x.g2}" onclick="location.hash='${x.h}'"><span class="bico">${ico(x.ic,24)}</span><span class="btx"><b>${x.t}</b><small>${x.s}</small></span><em>‹</em></button>`).join('');
+ const chips=CHIPS.map(x=>`<button data-ia="1" onclick="location.hash='${x.h}'">${x.t}</button>`).join('');
+ return `<div class="brandbar" data-ia="1"><img class="blogo" src="${logoImg()}" alt=""><b>CoachPath</b><small>دفترك في الملعب</small></div>`+
+  `<div class="hero h2c" data-ia="1"><img class="himg" src="${(window.GEN&&GEN.hero)||'img/hero.jpg'}" alt=""><div class="hinfo"><div class="htx"><small>أهلاً بيك يا كابتن</small><h1>محمد علي حمزة</h1><div class="hs"><span>${AR(g.done)} من ${AR(g.tot)} درس</span><span>${AR(g.saved)} محفوظ</span></div></div>${ring(g.p,84)}</div></div>`+
+  `<div class="hsearch" data-ia="1"><input id="hq" class="srch" type="search" placeholder="دوّر: تمرين، مصطلح، قسم…" autocomplete="off"><div id="hres"></div></div>`+
   cta+
-  `<div class="gl" data-ia="1">الأقسام</div><div class="secgrid" data-ia="1">${SEC7.map(secCard).join('')}</div>`;
+  `<div class="gl" data-ia="1">اختار من هنا</div>`+rows+
+  `<div class="gl" data-ia="1">كمان</div><div class="hchips" data-ia="1">${chips}</div>`;
+}
+function bindHome(){
+ const i=document.getElementById('hq');if(!i)return;
+ const box=document.getElementById('hres');
+ const run=()=>{const v=i.value.trim();box.innerHTML=qResults(v,8);box.querySelectorAll('button').forEach(b=>b.setAttribute('data-ia','1'))};
+ i.addEventListener('input',run);
+ i.addEventListener('keydown',e=>{if(e.key==='Enter'){const v=i.value.trim();if(v.length>1)location.hash='#/q/'+encodeURIComponent(v)}});
+}
+const HOME6=[
+ {ic:'train',t:'التدريب حسب سنة الميلاد',s:'١٢ فئة · حصة أسبوع بأسبوع',h:'#/train',g1:'#0b7a56',g2:'#0f9d6b'},
+ {ic:'ball',t:'التمارين',s:'كل التمارين مجمّعة · دوّر ودوس',h:'#/drills',g1:'#0b6aa8',g2:'#0ea5e9'},
+ {ic:'grow',t:'النمو الحركي',s:'الطفل بيكبر إزاي · تناسق وتوازن',h:'#/grow',g1:'#6d28d9',g2:'#8b5cf6'},
+ {ic:'drop',t:'الفسيولوجيا والتعب',s:'الماية والحر · التعب والراحة',h:'#/tired',g1:'#b45309',g2:'#f59e0b'},
+ {ic:'psy',t:'علم النفس',s:'الأطفال وأولياء الأمور',h:'#/psy',g1:'#be123c',g2:'#f43f5e'},
+ {ic:'terms',t:'المصطلحات',s:'قاموس الكورة عربي وإنجليزي',h:'#/terms',g1:'#8a6d0a',g2:'#c9a227'}
+];
+const CHIPS=[{t:'المواد',h:'#/acad'},{t:'خطة النهارده',h:'#/study'},{t:'أدوات الحصة',h:'#/tools'},{t:'الإنجليزي',h:'#/en'},{t:'مكتبتي',h:'#/lib'},{t:'حسابي',h:'#/me'}];
+function searchIndex(){
+ const out=[];
+ try{(TABS||[]).forEach(t=>out.push({k:'قسم',t:t[2],s:t[3]||'',h:'#/'+t[0],en:''}))}catch(e){}
+ try{Object.keys(DATA||{}).forEach(y=>{(DATA[y].weeks||[]).forEach(w=>{const d=w.drill||{};out.push({k:'تمرين',t:d.theme_ar||'',s:'مواليد '+AR(y)+' · أسبوع '+AR(w.n),h:'#/train/'+y+'/'+w.n,en:(d.title_ar||'')+' '+(d.theme_en||'')})})})}catch(e){}
+ try{(window.TERMS||[]).forEach(gr=>(gr.t||[]).forEach(it=>out.push({k:'مصطلح',t:it[0],s:(it[1]||'')+' · '+String(it[2]||'').slice(0,70),h:'#/terms',en:it[1]||''})))}catch(e){}
+ return out;
+}
+function qResults(q,cap){
+ const s=String(q||'').trim().toLowerCase();
+ if(s.length<2)return '';
+ const hits=searchIndex().filter(x=>((x.t||'')+' '+(x.en||'')+' '+(x.s||'')).toLowerCase().indexOf(s)>=0).slice(0,cap||8);
+ if(!hits.length)return `<div class="hres" data-ia="1"><div class="card" style="margin:0">مفيش نتيجة لـ«${esc(q)}». جرّب كلمة تانية زي «تمرير» أو «حارس» أو «حر».</div></div>`;
+ return `<div class="hres" data-ia="1">`+hits.map(x=>`<button data-ia="1" onclick="location.hash='${x.h}'"><span class="kt">${x.k}</span><b>${esc(x.t)}</b><em>‹</em></button>`).join('')+`</div>`;
+}
+function drillsPage(){
+ const rows=[];
+ try{Object.keys(DATA||{}).forEach(y=>{(DATA[y].weeks||[]).forEach(w=>{const d=w.drill||{};rows.push({y:y,n:w.n,t:d.theme_ar||'',ti:cleanT(d.title_ar||''),en:(d.theme_en||'')+' '+(d.title_ar||''),mins:d.duration_minutes||''})})})}catch(e){}
+ rows.sort((a,b)=>String(a.t).localeCompare(String(b.t),'ar')||String(a.y).localeCompare(String(b.y)));
+ A.innerHTML=`<button class="back" onclick="location.hash='#/'">← الرئيسية</button>`+hdr('التمارين',AR(rows.length)+' تمرين في التطبيق · دوس على التمرين تروح لحصته')+
+  `<input id="dq" class="srch" type="search" placeholder="دوّر على تمرين… مثال: تمرير، حارس، ضغط" autocomplete="off"><div class="gl" id="dcount"></div><div id="dl"></div>`;
+ const draw=q=>{
+  const s=String(q||'').trim().toLowerCase();
+  const f=s?rows.filter(r=>((r.t+' '+r.ti+' '+r.en+' '+AR(r.y)+' '+r.y).toLowerCase().indexOf(s)>=0)):rows;
+  document.getElementById('dcount').textContent=AR(f.length)+' تمرين';
+  document.getElementById('dl').innerHTML=f.length?f.map(r=>`<button class="drow" onclick="location.hash='#/train/${r.y}/${r.n}'"><img src="${drImg(r.t,r.y+'-'+r.n)}" alt="" loading="lazy"><span class="dtx"><b>${esc(r.t)}</b><small>${esc(r.ti)}</small><em>مواليد ${AR(r.y)} · أسبوع ${AR(r.n)}${r.mins?' · '+esc(r.mins)+' دقيقة':''}</em></span><i>‹</i></button>`).join(''):`<div class="card">مفيش تمرين بالكلمة دي. جرّب كلمة تانية.</div>`;
+ };
+ draw('');
+ const i=document.getElementById('dq');i.addEventListener('input',()=>draw(i.value));
+ scrollTo(0,0);
+}
+function qPage(term){
+ A.innerHTML=`<button class="back" onclick="location.hash='#/'">← الرئيسية</button>`+hdr('نتيجة البحث','«'+esc(term)+'»')+`<div id="qall"></div>`;
+ document.getElementById('qall').innerHTML=qResults(term,40);
+ scrollTo(0,0);
 }
 const _dash=window.dash;
 window.dash=async function(){
  A.innerHTML='<div class="card" data-ia="1">بيحمّل...</div>';
  try{await loadSubj()}catch(e){}
  A.innerHTML=homeHtml();
+ try{bindHome()}catch(e){}
  const tc=document.getElementById('todaycard');if(tc)tc.setAttribute('data-ia','1');
  scrollTo(0,0);
  clean();
@@ -75,7 +132,7 @@ function subjectCover(){
  const m=location.hash.match(/^#\/acad\/(s[123])$/);if(!m)return;
  const svg=document.querySelector('#app svg.cov');if(!svg||svg.getAttribute('data-ph')==='1')return;
  const img=document.createElement('img');
- img.className='covimg';img.alt='';img.src='img/cov-'+m[1]+'.jpg';img.setAttribute('data-ph','1');
+ img.className='covimg';img.alt='';img.src=(window.GEN&&GEN.cov&&GEN.cov[m[1]])||('img/cov-'+m[1]+'.jpg');img.setAttribute('data-ph','1');
  svg.replaceWith(img);
 }
 function subjectCta(){
@@ -120,8 +177,8 @@ function boot(){
  #crumb{display:none!important}
  #app>.hero{margin-top:44px}
  .hero.h2c{display:block;padding:0;margin:0 0 14px;overflow:hidden;border-radius:26px;background:#0b2545;color:#fff}
- .hero.h2c .himg{display:block;width:100%;height:124px;object-fit:cover;object-position:center 35%}
- .hero.h2c .hinfo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 16px;background:linear-gradient(180deg,#0b2545,#0b2545)}
+ .hero.h2c .himg{display:block;width:100%;height:196px;object-fit:cover;object-position:center 42%}
+ .hero.h2c .hinfo{position:relative;margin-top:-52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 16px 16px;background:linear-gradient(180deg,#0b254500 0%,#0b2545e0 38%,#0b2545 100%)}
  .hero.h2c .htx{min-width:0}
  .hero.h2c small{display:block;font:600 13px Tajawal;color:#ffffffb8}
  .hero.h2c h1{font:800 26px Cairo;color:#fff;margin:2px 0 6px}
@@ -140,6 +197,7 @@ function boot(){
  #app .tiles .tile .tx small{font:600 12.5px Tajawal;line-height:1.4}
  .drhero{display:block;width:calc(100% + 36px);height:186px;object-fit:cover;margin:0 -18px 14px;border-radius:0}
  .cap{font:600 11.5px Tajawal;color:var(--mute);margin:0 0 12px}
+ .topv{display:block;width:100%;border-radius:16px;margin:6px 0;background:#0b2545}
  .step.s-main{padding-top:0;overflow:hidden}
  #app .wk{padding:9px 11px;gap:10px}
  .wkt{width:48px;height:48px;border-radius:14px;object-fit:cover;flex:none;border:1px solid #00000014}
@@ -152,9 +210,17 @@ function boot(){
  try{new MutationObserver(()=>{backPass();clean();subjectCover();subjectCta()}).observe(document.getElementById('app'),{childList:true})}catch(e){}
  addEventListener('hashchange',()=>setTimeout(()=>{backPass();clean();subjectCover();subjectCta()},60));
  setTimeout(()=>{backPass();clean();subjectCover();subjectCta()},400);
+ const _r0=window.route0;
+ window.route0=function(){
+  const k=location.hash.replace(/^#\/?/,'').split('/');
+  if(k[0]==='drills'){drillsPage();try{navRender('train')}catch(e){}return}
+  if(k[0]==='q'){qPage(decodeURIComponent(k.slice(1).join('/')||''));return}
+  return _r0.apply(this,arguments);
+ };
+ setTimeout(()=>{const k0=location.hash.replace(/^#\/?/,'').split('/')[0];if(k0==='drills'||k0==='q')try{window.route0()}catch(e){}},600);
 }
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
 addEventListener('load',boot);
-window.IA={home:homeHtml,secs:()=>SEC7,clean,backPass};
+window.IA={home:homeHtml,secs:()=>SEC7,clean,backPass,drills:drillsPage,q:qPage};
 return window.IA;
 })();

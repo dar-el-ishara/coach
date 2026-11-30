@@ -1,0 +1,1 @@
+window.GEN={"hero": "img/gen/h-hero.jpg", "logo": "img/gen/logo.png", "profile": "img/gen/profile.png", "cov": {"s1": "img/gen/c-s1.jpg", "s2": "img/gen/c-s2.jpg", "s3": "img/gen/c-s3.jpg"}, "drill": {}, "top": {}, "topBy": {"rondo": "img/gen/t-rondo.jpg", "slalom": "img/gen/t-slalom.jpg", "ssg": "img/gen/t-ssg.jpg"}, "steps": {}, "fig": {}};
