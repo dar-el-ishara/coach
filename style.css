@@ -85,3 +85,8 @@ textarea.srch{font-family:Tajawal;resize:vertical}
 .lk{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}.lk a{display:block;padding:9px 12px;border-radius:12px;background:#fffaf0;border:2px solid var(--line);color:#8a2430;font-weight:700;text-decoration:none;font-size:16px}
 .tp,.tp *{overflow-wrap:anywhere;word-break:break-word}.tp{max-width:100%}
 .ok,.card{overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+.pb{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 2px}.pb i{display:block;height:100%;background:var(--num);border-radius:6px}
+.chips{display:flex;gap:8px;margin:0 0 14px}.chipb{flex:1;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 6px;font:800 16px Tajawal;color:var(--ink)}.chipb small{display:block;font-weight:500;color:var(--mute)}.chipb.on{border-color:var(--ac);background:var(--ab);color:var(--ac)}
+.rv{margin:8px 0;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card)}.rv summary{font-weight:700;cursor:pointer}
+.cert{text-align:center;border:3px double var(--ac);padding:26px}.cert h1{color:var(--ac)}.cert h2{color:var(--num)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
