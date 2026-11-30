@@ -277,3 +277,15 @@ html[data-theme=light] .ic2{background:#fff}
 .chips{flex-wrap:wrap}
 .lpitch{max-width:100%;height:auto}
 html,body{overflow-x:hidden}
+
+/* v32 lesson curriculum panel */
+.lw{display:block}.curr{margin:0 0 12px}
+.curr details{background:#0f2540;border:1px solid #ffffff1a;border-radius:14px;padding:10px 12px}
+.curr summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none}
+.curr summary small{color:var(--mute)}
+.cch h4{margin:12px 0 6px;font-size:14px;display:flex;justify-content:space-between;gap:6px}.cch h4 small{color:var(--mute);font-weight:500}
+.cl{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;color:inherit;text-decoration:none;font-size:14px;border:1px solid transparent}
+.cl u{text-decoration:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#0a1b2f;flex:none}
+.cl span{flex:1;min-width:0}.cl em{font-style:normal;font-size:11px;color:var(--mute)}
+.cl.dn u{background:#34d399;color:#08182b}.cl.cur{border-color:#fbbf24;background:#fbbf2418}.cl.cur u{background:#fbbf24;color:#08182b}
+@media(min-width:1100px){#app:has(.lw){max-width:1200px}.lw{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}.curr{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;margin:0}}
