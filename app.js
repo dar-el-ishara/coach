@@ -22,9 +22,11 @@ const SEC={acad:['#0b2545','#e1e9f5'],train:['#0b7a56','#dff3ea'],terms:['#8a6d0
 function paint(k){const c=SEC[k]||SEC[''],r=document.documentElement.style;r.setProperty('--a',c[0]);r.setProperty('--ac',c[0]);r.setProperty('--sky',c[1]);r.setProperty('--ab',c[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0b2545'}
 const YEARS=['2022','2020','2017','2015','2013'],CLR={2022:0,2020:1,2017:2,2015:3,2013:4};
 const PIN='203208',KEY='coach-pin';
+/* الرقم السري بيتسأل في كل فتحة: العلامة في الذاكرة بس، مش متخزنة ولا في localStorage ولا في sessionStorage. */
+let PINOK=false;
 function gate(){A.innerHTML=`<div class="pin"><img src="icons/logo.png" alt=""><h1>دفتر المدرب</h1><p>اكتب الرقم السري</p><input id="p" type="password" inputmode="numeric" autocomplete="off"><button id="b">دخول</button></div>`;
-const go=()=>{if($('#p').value===PIN){try{localStorage.setItem(KEY,'1')}catch(e){}route()}else{$('#p').value='';$('#p').placeholder='غلط'}};$('#b').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()}}
-const ok=()=>{try{return localStorage.getItem(KEY)==='1'}catch(e){return false}};
+const go=()=>{if($('#p').value===PIN){PINOK=true;try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}route()}else{$('#p').value='';$('#p').placeholder='غلط'}};$('#b').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()}}
+const ok=()=>PINOK;
 const li=a=>a&&a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'';
 function tabs(cur){T.innerHTML=''}
 const hdr=(t,s)=>{const k=(location.hash.replace(/^#\/?/,'').split('/')[0]),T0=TABS.find(x=>x[0]===k);return `<div class="top"><div class="chip">${ico(T0?T0[1]:'ball',30)}</div><div><h1>${t}</h1><small>${s||''}</small></div></div>`}
