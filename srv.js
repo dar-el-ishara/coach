@@ -10,7 +10,18 @@ const cver=()=>{try{return LS.get(CV,null)}catch(e){return null}};
 function wipe(){MEM=null;LS.set(CK,'');LS.set(CV,null)}
 function devId(){let v=LS.get(DK,'');if(!v){v='';const a='0123456789abcdef';for(let i=0;i<32;i++)v+=a[Math.floor(Math.random()*16)];LS.set(DK,v)}return v}
 function inject(d){if(window.__SRCINJ||!d||!d.src)return;['content','terms','stills','games','english'].forEach(k=>{if(!d.src[k])return;const sc=document.createElement('script');sc.textContent=d.src[k];document.head.appendChild(sc)});window.__SRCINJ=true}
-function hydrate(d){inject(d);window.ACAD=(d&&d.subjects)||d||{};if(d&&d.data)window.DATA=d.data;window.__SRVHYD=true;READY=true}
+function cachePay(d){try{caches.open('imgstore-v1').then(c=>c.put('/payload',new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}}))).catch(()=>{})}catch(e){}}
+function offlineTry(){
+  return caches.open('imgstore-v1').then(c=>c.match('/payload')).then(r=>r?r.json():null).then(d=>{
+    if(!d){lockScreen();return}
+    if(!code()){codeScreen('');return}
+    MEM=d;window.__OFFLINE=1;hydrate(d);route();
+    const b=document.createElement('div');b.className='warn';b.style.margin='8px 0';b.textContent='أوفلاين: بتشتغل من نسخة محفوظة على الموبايل. الصور المحفوظة ظاهرة، والباقي هيفتح لما النت يرجع.';
+    A.insertBefore(b,A.firstChild);
+  }).catch(()=>lockScreen());
+}
+function offBoot(){setTimeout(function(){try{if(window.OFF){OFF.hydrateUrls().then(function(){if(window.ASSET)ASSET.apply()});OFF.ui();OFF.autoStart();}}catch(e){}},700)}
+function hydrate(d){inject(d);window.ACAD=(d&&d.subjects)||d||{};if(d&&d.data)window.DATA=d.data;window.__SRVHYD=true;READY=true;offBoot()}
 function screen(h){A.innerHTML=h;scrollTo(0,0)}
 function codeScreen(msg){screen(`<div class="pin"><img src="icons/logo.png" alt=""><h1>دفتر المدرب</h1><p>أدخل كود المدرب</p><input id="cc" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cb">دخول</button><div id="ce" style="color:#fca5a5;margin-top:10px;font-size:15px;min-height:20px">${msg||''}</div></div>`);
  const go=()=>{const v=($('#cc').value||'').trim();if(!v){$('#ce').textContent='اكتب الكود الأول';return}$('#cb').textContent='بيتحقق...';check(v)};
@@ -32,12 +43,12 @@ function check(c,nover){
     if(r.status===400){lockScreen('طلب ناقص من التطبيق. اقفل التطبيق وافتحه تاني.');return}
     if(r.status>=500){lockScreen('السيرفر مش متاح دلوقتي. جرب تاني بعد شوية.');return}
     if(r.status!==200){lockScreen();return}
-    if(j&&j.content){TRIES=0;MEM=j.content;LS.set(CK,c);LS.set(CV,j.version);hydrate(j.content);route();return}
+    if(j&&j.content){TRIES=0;MEM=j.content;LS.set(CK,c);LS.set(CV,j.version);cachePay(j.content);hydrate(j.content);route();return}
     if(j&&j.unchanged&&MEM){TRIES=0;LS.set(CK,c);hydrate(MEM);route();return}
     if(j&&j.unchanged&&!MEM){check(c,true);return}
     lockScreen();
   }))
-  .catch(()=>{clearTimeout(tm);PEND=false;lockScreen()})
+  .catch(()=>{clearTimeout(tm);PEND=false;offlineTry()})
 }
 window.SRV={ready:()=>READY,enter:()=>{const c=code();if(c)check(c);else codeScreen('');return true},reset:()=>{READY=false},wipe:wipe,check:check,mem:()=>MEM};
 })();

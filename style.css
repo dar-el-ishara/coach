@@ -307,3 +307,9 @@ html,body{overflow-x:hidden}
 .enw{font-weight:800;color:var(--gold);font-size:16px}
 .enp{color:var(--em);font-weight:700;font-size:15px;text-align:left}
 .enm{grid-column:1/-1;color:var(--mute);font-size:14px;line-height:1.6}
+
+/* صور أوفلاين */
+.offbar{position:fixed;left:10px;right:10px;bottom:78px;z-index:900;background:#0f2540;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:13px;box-shadow:0 8px 24px #0006}
+.offbar i{flex:1;height:6px;background:#ffffff22;border-radius:99px;overflow:hidden}
+.offbar u{display:block;height:100%;background:var(--em);width:0}
+.offbar button{border:0;border-radius:10px;padding:6px 10px;background:var(--em);color:#04120c;font-weight:800;font-family:Cairo;font-size:13px}

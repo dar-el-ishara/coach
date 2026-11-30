@@ -22,11 +22,16 @@ function flush(){
    }))
    .catch(()=>{clearTimeout(tm);BUSY=false;FAILS++;if(FAILS<3)setTimeout(flush,4000)});
 }
+function signed(keys){
+  return fetch(URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:ANON},body:JSON.stringify({app:APP,code:code(),device_id:devId(),keys:keys})})
+   .then(r=>r.json()).then(j=>(j&&j.urls)||{}).catch(()=>({}));
+}
 function want(k){if(!k||MAP[k]&&EXP>Date.now())return;if(Q.indexOf(k)<0)Q.push(k);setTimeout(flush,60)}
 function apply(){
   const live=EXP>Date.now();
   document.querySelectorAll('img[data-asset]').forEach(img=>{
     const k=img.getAttribute('data-asset');
+    if(window.OFF&&OFF.url&&OFF.url(k)){const u=OFF.url(k);if(img.getAttribute('src')!==u)img.setAttribute('src',u);return}
     if(live&&MAP[k]){if(img.getAttribute('src')!==MAP[k])img.setAttribute('src',MAP[k]);img.dataset.tried=''}
     else if(!img.dataset.tried){img.dataset.tried='1';want(k)}
   });
@@ -35,5 +40,5 @@ function refresh(){if(EXP&&Date.now()>EXP-60000){EXP=0;document.querySelectorAll
 try{new MutationObserver(()=>apply()).observe(document.body,{childList:true,subtree:true})}catch(e){}
 window.addEventListener('load',apply);
 setInterval(refresh,60000);
-return {apply,want,refresh,url:k=>MAP[k]||''};
+return {apply,want,refresh,signed,url:k=>MAP[k]||''};
 })();
