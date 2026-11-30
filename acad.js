@@ -9,9 +9,9 @@ function drillSvg(g){const W=g.w||100,H=g.h||70;let o=`<svg viewBox="0 0 ${W} ${
   else if(i.t==='arrow')o+=`<line x1="${i.x1}" y1="${i.y1}" x2="${i.x2}" y2="${i.y2}" stroke="#0b7a56" stroke-width="1" ${i.d?'stroke-dasharray="3 2"':''} marker-end="url(#ar)"/>`;
   else if(i.t==='txt')o+=`<text x="${i.x}" y="${i.y}" font-size="4" fill="#5d6b80" font-family="Cairo">${esc(i.l)}</text>`});
  return o+'</svg>'}
-function drillCard(d){const sm=/[٤-٦] ضد/.test((d.n||'')+(d.title||''))?'<div class="warn" style="margin:8px 0">للأطفال الأصغر من ٧ سنين: اتحاد الكرة الإنجليزي بيحدد ٣ ضد ٣ كحد أقصى (ملعب مُوصى بيه ١٥×١٠ م)، وFIFA بيستخدم ٢ ضد ٢ لتنمية المهارة في ٤-٨ سنين. قلّل الأعداد لو الفئة أصغر.</div>':'';return `<div class="card"><h2 class="sec">تطبيق ميداني: ${esc(d.title)}</h2>${drillSvg(d.g)}<small style="color:var(--mute)">● أخضر: لاعب · ● كحلي: مدافع أو خصم · ▲ ذهبي: قمع · سهم أخضر: اتجاه الحركة. رسم توضيحي مش بالمقياس.</small>
+function drillCard(d,goals){const sm=/[٤-٦] ضد/.test((d.n||'')+(d.title||''))?'<div class="warn" style="margin:8px 0">للأطفال الأصغر من ٧ سنين: اتحاد الكرة الإنجليزي بيحدد ٣ ضد ٣ كحد أقصى (ملعب مُوصى بيه ١٥×١٠ م)، وFIFA بيستخدم ٢ ضد ٢ لتنمية المهارة في ٤-٨ سنين. قلّل الأعداد لو الفئة أصغر.</div>':'';return `<div class="card"><h2 class="sec">تطبيق ميداني: ${esc(d.title)}</h2>${drillSvg(d.g)}<small style="color:var(--mute)">● أخضر: لاعب · ● كحلي: مدافع أو خصم · ▲ ذهبي: قمع · سهم أخضر: اتجاه الحركة. رسم توضيحي مش بالمقياس.</small>${(goals&&goals.length)?`<div class="ok" style="margin-top:10px"><b>فوائد التمرين</b><div>${goals.map(g=>'• '+esc(g)).join('<br>')}</div></div>`:''}
  ${sm}<div class="mini m1"><b>الأرقام (عدّلها حسب اللي عندك)</b><div>لاعبين: ${esc(d.n)} · مساحة: ${esc(d.area)} · وقت: ${esc(d.time)} · شدة: ${esc(d.int)} · راحة: ${esc(d.rest)}</div></div>
- <div class="lab" style="font-weight:800;margin-top:10px">طريقة التنفيذ</div>${ul(d.how)}<div class="lab" style="font-weight:800">أخطاء محتملة</div>${ul(d.err)}<div class="lab" style="font-weight:800">طوّر التمرين (أصعب)</div>${ul(d.up)}<div class="lab" style="font-weight:800">بسّط التمرين (أسهل)</div>${ul(d.down)}<small style="color:var(--mute)">${esc(d.note||'الأرقام تقديرية مني وليست من مصدر، وتتعدل حسب مستوى الأولاد.')}</small></div>`}
+ <div class="lab" style="font-weight:800;margin-top:10px">طريقة التنفيذ</div>${ul(d.how)}<div class="lab" style="font-weight:800">تجنّب</div>${ul(d.err)}<div class="lab" style="font-weight:800">طوّر التمرين (أصعب)</div>${ul(d.up)}<div class="lab" style="font-weight:800">بسّط التمرين (أسهل)</div>${ul(d.down)}<small style="color:var(--mute)">${esc(d.note||'الأرقام تقديرية مني وليست من مصدر، وتتعدل حسب مستوى الأولاد.')}</small></div>`}
 window.ACAD=window.ACAD||{};
 
 const SUBJ_LIST=[['s1','acad/s1.js'],['s1','acad/s1b.js'],['s2','acad/s2.js'],['s2','acad/s2b.js'],['s2','acad/s2c.js'],['s2','acad/s2d.js'],['s2','acad/s2e.js'],['s2','acad/s2f.js'],['s2','acad/s2g.js'],['s2','acad/s2h.js'],['s3','acad/s3.js'],['s3','acad/s3b.js'],['s3','acad/s3c.js'],['s3','acad/s3d.js'],['s3','acad/s3e.js'],['s3','acad/s3f.js'],['s3','acad/s3g.js'],['s3','acad/s3h.js'],['s3','acad/s3i.js']];
@@ -47,6 +47,7 @@ async function acadRoute(p){
  if(sid==='credits')return acadCredits();
  const S=window.ACAD[sid];if(!S)return acadHome(st);
  if(p[1]==='l'&&p[2])return acadLesson(S,p[2],st);
+ if(p[1]==='map')return acadMap(S,p[2]);
  if(p[1]==='drills')return acadDrills(S,st);
  if(p[1]==='chq'&&p[2]!==undefined)return acadChq(S,p[2],p[3],st);
  if(p[1]==='exam'&&p[2])return acadExam(S,p[2],st);
@@ -74,9 +75,9 @@ function acadSubject(S,lv,st){
  A.innerHTML=acadBack('#/acad','← الأكاديمية')+`<div class="card cvc">${cover(S)}<div class="cvb"><h1>${esc(S.ar)}</h1><small>${esc(S.en)}</small></div></div>`+
  `<div class="sg"><div class="sc"><small>الدروس</small><b>${AR(nAll)}</b></div><div class="sc"><small>الفصول</small><b>${AR(nCh)}</b></div><div class="sc"><small>المستويات</small><b>${AR(S.levels.length)}</b></div><div class="sc"><small>إنجازك</small><b>${AR(p0)}٪</b></div></div>`+
  `<div class="card"><h2 class="sec">مقدمة</h2><p style="margin-top:0">${esc(S.intro)}</p>${bar(p0)}<h2 class="sec" style="margin-top:14px">هتتعلم إيه</h2>${ul(S.levels.flatMap(x=>x.chapters.map(c=>c.h)))}</div>`+
- groupCards(S,st)+`<div class="chips">${S.levels.map(x=>`<button class="chipb ${x.k===L.k?'on':''}" onclick="location.hash='#/acad/${S.id}/${x.k}'">${LVL[x.k][0]}<small>${LVL[x.k][2]}</small></button>`).join('')}</div>`+
+ groupCards(S,st)+mmCard(S)+`<div class="chips">${S.levels.map(x=>`<button class="chipb ${x.k===L.k?'on':''}" onclick="location.hash='#/acad/${S.id}/${x.k}'">${LVL[x.k][0]}<small>${LVL[x.k][2]}</small></button>`).join('')}</div>`+
  `<div class="card"><small style="color:var(--mute)">${esc(LVL[L.k][1])} · ${AR(ls.length)} درس · خلصت ${AR(dn)}</small><p style="margin:6px 0 0">${esc(L.goal||'')}</p></div>`+
- L.chapters.map((c,ci)=>`<div class="card"><h2 class="sec">${esc(c.h)}</h2>${c.en?`<small style="color:var(--mute)">${esc(c.en)}</small>`:''}${c.lessons.map((l,i)=>{const q=st.quiz[l.id];return `<button class="wk" onclick="location.hash='#/acad/${S.id}/l/${l.id}'"><i>${isLocked(S,l.id)?'🔒':st.done[l.id]?'✓':AR(i+1)}</i><div><b>${esc(l.ar)}</b><br><small style="color:var(--mute)">${esc(l.en)}${q?' · اختبار '+AR(q.s)+'/'+AR(q.t):''}</small></div></button>`}).join('')}<button class="btn alt" style="margin-top:8px" onclick="location.hash='#/acad/${S.id}/chq/${L.k}/${ci}'">اختبار الباب (${AR(c.lessons.reduce((a,l)=>a+l.quiz.length,0))} سؤال)</button></div>`).join('')+
+ L.chapters.map((c,ci)=>`<div class="card"><h2 class="sec">${esc(c.h)}</h2>${c.en?`<small style="color:var(--mute)">${esc(c.en)}</small>`:''}${c.lessons.map((l,i)=>{const q=st.quiz[l.id];return `<button class="wk" onclick="location.hash='#/acad/${S.id}/l/${l.id}'"><i>${isLocked(S,l.id)?'🔒':st.done[l.id]?'✓':AR(i+1)}</i><div><b>${esc(l.ar)}</b><br><small style="color:var(--mute)">${esc(l.en)}${q?' · اختبار '+AR(q.s)+'/'+AR(q.t):''}</small></div></button>`}).join('')}<button class="btn alt" style="margin-top:8px" onclick="location.hash='#/acad/${S.id}/map/${ci}'">🗺 خريطة الباب</button><button class="btn alt" style="margin-top:8px" onclick="location.hash='#/acad/${S.id}/chq/${L.k}/${ci}'">اختبار الباب (${AR(c.lessons.reduce((a,l)=>a+l.quiz.length,0))} سؤال)</button></div>`).join('')+
  `<div class="card"><h2 class="sec">امتحان ${LVL[L.k][0]}</h2><p>أسئلة من كل دروس المستوى. النجاح ٧٠٪ أو أكتر. ${ex?'آخر نتيجة: '+AR(ex.s)+' من '+AR(ex.t):''}</p><button class="btn" onclick="location.hash='#/acad/${S.id}/exam/${L.k}'">ابدأ الامتحان</button>${ex&&ex.s*100/ex.t>=70&&dn===ls.length?` <button class="btn alt" onclick="location.hash='#/acad/${S.id}/cert/${L.k}'">شهادة الإتمام</button>`:''}${ex&&ex.s*100/ex.t>=70&&dn<ls.length?'<p><small style="color:var(--mute)">الشهادة بتظهر لما تخلص كل دروس المستوى.</small></p>':''}</div>`;scrollTo(0,0)}
 function findLesson(S,id){for(const lv of S.levels)for(const c of lv.chapters)for(const l of c.lessons)if(l.id===id)return[l,lv,c];return[]}
 
@@ -98,8 +99,8 @@ function acadLesson(S,id,st){
  if(l.vids&&l.vids.length)h+=`<div class="card"><h2 class="sec">٦. فيديوهات</h2><div class="lk">${l.vids.map(v=>`<a href="${v[1]}" target="_blank" rel="noopener">▶ ${esc(v[0])}<br><small>${esc(v[2]||'')}</small></a>`).join('')}</div></div>`;
  const sec=(n,t,k)=>l[k]&&l[k].length?`<h2 class="sec" style="margin-top:14px">${n}. ${t}</h2>${k==='field'?stepsH(l[k]):k==='mistakes'?l[k].map(x=>`<div class="cm"><i>✕</i><span>${esc(x)}</span></div>`).join(''):(k==='use'||k==='sum')?`<div class="callout ${k}"><b>${k==='use'?'💡 للمدرب':'📌 الخلاصة'}</b>${esc(l[k])}</div>`:k==='case'?`<div class="callout cs"><b>📖 حالة (من عندي)</b>${esc(l[k])}</div>`:typeof l[k]==='string'?`<p>${esc(l[k])}</p>`:k==='ex'?l[k].map(x=>`<div class="exc">${esc(x)}</div>`).join(''):ul(l[k])}`:'';
  if(!(l.vids&&l.vids.length))h+=`<div class="card"><h2 class="sec">٦. فيديوهات</h2><p style="margin:0;color:var(--mute)">مفيش فيديو اتأكدت من محتواه لهذا الدرس لحد دلوقتي، ومش هحط لينك غير مقري. بدّله بمشاهدة التمرين الميداني اللي تحت.</p></div>`;
- h+=`<div class="card">${sec('٧','أمثلة من كرة القدم','ex')}${sec('٨','تطبيق في الملعب','field')}${sec('٩','حالة واقعية','case')}${sec('١٠','الأخطاء الشائعة','mistakes')}${sec('١١','إزاي المدرب يستخدم ده؟','use')}${sec('١٢','ملخص','sum')}</div>`;
- if(l.drill)h+=drillCard(l.drill);
+ h+=`<div class="card">${sec('٧','أمثلة من كرة القدم','ex')}${sec('٨','تطبيق في الملعب','field')}${sec('٩','حالة واقعية','case')}${sec('١٠','تجنّب','mistakes')}${sec('١١','إزاي المدرب يستخدم ده؟','use')}${sec('١٢','ملخص','sum')}</div>`;
+ if(l.drill)h+=drillCard(l.drill,l.goals);
  h+=`<div class="card"><h2 class="sec">١٣. أسئلة مراجعة</h2>${l.review.map((q,i)=>`<details class="rv"><summary>${AR(i+1)}. ${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>`;
  h+=`<div class="card" id="qz"><h2 class="sec">١٤. اختبار قصير</h2>${l.quiz.map((q,i)=>`<div class="rate"><b>${AR(i+1)}. ${qt(q)}${esc(q.q)}</b>${q.o.map((o,j)=>`<label class="chk"><input type="radio" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<div class="why" id="w${i}"></div></div>`).join('')}<button class="btn" id="qs">صحّح</button><div id="qr"></div></div>`;
  h+=`<div class="card"><h2 class="sec">١٥. ملاحظاتي</h2><textarea id="nt" class="srch" rows="4" placeholder="اكتب ملاحظاتك على الدرس">${esc(note)}</textarea><button class="btn alt" id="ns">احفظ الملاحظة</button></div>`;
@@ -163,3 +164,25 @@ function vizH(v){let o=`<div class="vz"><h3>${esc(v.h)}</h3>`;
  else if(v.t==='eq')o+='<div class="veq">'+v.parts.map(p=>`<span class="${/^[−=]$/.test(p)?'op':'tm'}">${esc(p)}</span>`).join('')+'</div>';
  else if(v.t==='tri'){const P=v.items;o+=`<svg viewBox="0 0 300 230" class="vtri"><polygon points="150,26 36,196 264,196" fill="rgba(45,212,191,.08)" stroke="#2dd4bf" stroke-width="2"/><circle cx="150" cy="26" r="20" fill="#0f766e"/><circle cx="36" cy="196" r="20" fill="#b45309"/><circle cx="264" cy="196" r="20" fill="#1d4ed8"/><circle cx="150" cy="140" r="30" fill="#162b47" stroke="#fbbf24" stroke-width="2"/><text x="150" y="145" text-anchor="middle" fill="#fbbf24" font-family="Cairo" font-weight="800" font-size="14">${esc(v.mid)}</text><text x="150" y="31" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="800" font-size="11">${esc(P[0][0])}</text><text x="36" y="201" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="800" font-size="11">${esc(P[1][0])}</text><text x="264" y="201" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="800" font-size="11">${esc(P[2][0])}</text></svg><div class="vc">${P.map((x,i)=>`<div class="vcc"><i>${['●','●','●'][i]}</i><div><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div></div>`).join('')}</div>`}
  return o+'</div>'}
+/* الخريطة الذهنية: عقدة في النص وفروع حقيقية (أبواب، وتحتها الدروس). */
+function mmChapters(S){const a=[];S.levels.forEach(lv=>lv.chapters.forEach(c=>a.push([lv,c])));return a}
+function mmCard(S){
+  return `<div class="card"><h2 class="sec">الخريطة الذهنية</h2><p style="margin:0 0 10px;color:var(--mute)">المادة كلها في خريطة واحدة: عقدة في النص وفروعها الأبواب، وتحت كل باب دروسه.</p><button class="btn" style="width:100%" onclick="location.hash='#/acad/${S.id}/map'">🗺 افتح خريطة ${esc(S.ar)}</button></div>`;
+}
+function acadMap(S,ci){
+  const chs=mmChapters(S);
+  const back=acadBack('#/acad/'+S.id,'← '+esc(S.ar));
+  let root='',branches=[];
+  if(ci===undefined||ci===null||isNaN(ci)){
+    root=S.ar;
+    branches=chs.map(([lv,c])=>({t:c.h,sub:LVL[lv.k][2]+' · '+AR(c.lessons.length)+' درس',chips:c.lessons.slice(0,3).map(l=>l.ar).concat(c.lessons.length>3?['+'+AR(c.lessons.length-3)+' كمان']:[])}));
+  }else{
+    const pair=chs[ci];if(!pair)return acadSubject(S,'b',AS.get());
+    const c=pair[1];root=c.h;
+    branches=c.lessons.map(l=>({t:l.ar,sub:l.en,chips:[AR(l.quiz.length)+' سؤال',(l.drill?'تمرين ميداني':'')].filter(Boolean)}));
+    branches.push({t:'اختبار الباب',sub:AR(c.lessons.reduce((a,l)=>a+l.quiz.length,0))+' سؤال',chips:[]});
+  }
+  const html=branches.map(b=>`<div class="mm-b"><b>${esc(b.t)}</b><small>${esc(b.sub||'')}</small>${b.chips&&b.chips.length?'<div class="mm-l">'+b.chips.map(x=>`<span>${esc(x)}</span>`).join('')+'</div>':''}</div>`).join('');
+  A.innerHTML=back+`<div class="card"><h2 class="sec">${ci===undefined?'خريطة المادة':'خريطة الباب'}</h2><div class="mm"><div class="mm-r"><div class="mm-root">${esc(root)}</div></div><div class="mm-bs">${html}</div></div></div>`+`<div class="card"><small style="color:var(--mute)">اضغط على باب من صفحة المادة عشان تفتح خريطته لوحده.</small></div>`;
+  scrollTo(0,0);
+}
