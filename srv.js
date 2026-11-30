@@ -27,7 +27,10 @@ function check(c,nover){
     const why=(j&&(j.error||j.code))||'';
     const MSG={invalid_or_revoked:'الكود غير صالح أو تم إيقافه.',code_expired:'الكود ده انتهت صلاحيته. اطلب كود جديد.',device_limit:'الكود ده مفتوح على أجهزة كتير. اقفل جهاز تاني أو اطلب كود جديد.',rate_limited:'محاولات كتير على الكود. استنى دقيقة وجرب تاني.'};
     if(r.status===429){lockScreen(MSG.rate_limited);return}
-    if(r.status===401||r.status===403){TRIES++;wipe();codeScreen(MSG[why]||(TRIES>=3?'الكود غير صالح أو تم إيقافه.':'الكود غير صالح.'));return}
+    if(r.status===403||why==='device_limit'){lockScreen(MSG.device_limit);return}
+    if(r.status===401){TRIES++;wipe();codeScreen((MSG[why]||(TRIES>=3?'الكود غير صالح أو تم إيقافه.':'الكود غير صالح.'))+(why?' <small style="opacity:.6">('+why+')</small>':''));return}
+    if(r.status===400){lockScreen('طلب ناقص من التطبيق. اقفل التطبيق وافتحه تاني.');return}
+    if(r.status>=500){lockScreen('السيرفر مش متاح دلوقتي. جرب تاني بعد شوية.');return}
     if(r.status!==200){lockScreen();return}
     if(j&&j.content){TRIES=0;MEM=j.content;LS.set(CK,c);LS.set(CV,j.version);hydrate(j.content);route();return}
     if(j&&j.unchanged&&MEM){TRIES=0;LS.set(CK,c);hydrate(MEM);route();return}
