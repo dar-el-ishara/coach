@@ -1,15 +1,15 @@
 /* Academy engine: subjects > levels > chapters > lessons, quizzes, progress, notes, certificates. All local only. */
 
-function drillSvg(g){const W=g.w||100,H=g.h||70;let o=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;border-radius:14px;background:#f3e6c8;border:2px solid #c9a56b" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#b3262f"/></marker></defs><rect x="2" y="2" width="${W-4}" height="${H-4}" fill="none" stroke="#b3262f" stroke-width=".8" stroke-dasharray="3 2"/>`;
- (g.items||[]).forEach(i=>{if(i.t==='cone')o+=`<path d="M${i.x-2},${i.y+2} L${i.x},${i.y-3} L${i.x+2},${i.y+2} z" fill="#e8731a"/>`;
-  else if(i.t==='p')o+=`<circle cx="${i.x}" cy="${i.y}" r="3.4" fill="#b3262f"/><text x="${i.x}" y="${i.y+1.2}" font-size="3.6" fill="#fffaf1" text-anchor="middle" font-family="Cairo">${esc(i.l||'')}</text>`;
-  else if(i.t==='q')o+=`<circle cx="${i.x}" cy="${i.y}" r="3.4" fill="#2a2522"/><text x="${i.x}" y="${i.y+1.2}" font-size="3.6" fill="#fffaf1" text-anchor="middle" font-family="Cairo">${esc(i.l||'')}</text>`;
-  else if(i.t==='ball')o+=`<circle cx="${i.x}" cy="${i.y}" r="1.8" fill="#fffaf1" stroke="#2a2522" stroke-width=".6"/>`;
-  else if(i.t==='goal')o+=`<rect x="${i.x}" y="${i.y}" width="${i.w||14}" height="${i.h||3}" fill="none" stroke="#2a2522" stroke-width="1"/>`;
-  else if(i.t==='arrow')o+=`<line x1="${i.x1}" y1="${i.y1}" x2="${i.x2}" y2="${i.y2}" stroke="#b3262f" stroke-width="1" ${i.d?'stroke-dasharray="3 2"':''} marker-end="url(#ar)"/>`;
-  else if(i.t==='txt')o+=`<text x="${i.x}" y="${i.y}" font-size="4" fill="#7b6f66" font-family="Cairo">${esc(i.l)}</text>`});
+function drillSvg(g){const W=g.w||100,H=g.h||70;let o=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;border-radius:14px;background:#e3f3ea;border:2px solid #0b7a56" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#0b7a56"/></marker></defs><rect x="2" y="2" width="${W-4}" height="${H-4}" fill="none" stroke="#0b7a56" stroke-width=".8" stroke-dasharray="3 2"/>`;
+ (g.items||[]).forEach(i=>{if(i.t==='cone')o+=`<path d="M${i.x-2},${i.y+2} L${i.x},${i.y-3} L${i.x+2},${i.y+2} z" fill="#c9a227"/>`;
+  else if(i.t==='p')o+=`<circle cx="${i.x}" cy="${i.y}" r="3.4" fill="#0b7a56"/><text x="${i.x}" y="${i.y+1.2}" font-size="3.6" fill="#ffffff" text-anchor="middle" font-family="Cairo">${esc(i.l||'')}</text>`;
+  else if(i.t==='q')o+=`<circle cx="${i.x}" cy="${i.y}" r="3.4" fill="#0f1f35"/><text x="${i.x}" y="${i.y+1.2}" font-size="3.6" fill="#ffffff" text-anchor="middle" font-family="Cairo">${esc(i.l||'')}</text>`;
+  else if(i.t==='ball')o+=`<circle cx="${i.x}" cy="${i.y}" r="1.8" fill="#ffffff" stroke="#0f1f35" stroke-width=".6"/>`;
+  else if(i.t==='goal')o+=`<rect x="${i.x}" y="${i.y}" width="${i.w||14}" height="${i.h||3}" fill="none" stroke="#0f1f35" stroke-width="1"/>`;
+  else if(i.t==='arrow')o+=`<line x1="${i.x1}" y1="${i.y1}" x2="${i.x2}" y2="${i.y2}" stroke="#0b7a56" stroke-width="1" ${i.d?'stroke-dasharray="3 2"':''} marker-end="url(#ar)"/>`;
+  else if(i.t==='txt')o+=`<text x="${i.x}" y="${i.y}" font-size="4" fill="#5d6b80" font-family="Cairo">${esc(i.l)}</text>`});
  return o+'</svg>'}
-function drillCard(d){return `<div class="card"><h2 class="sec">تطبيق ميداني: ${esc(d.title)}</h2>${drillSvg(d.g)}<small style="color:var(--mute)">● أحمر: لاعب · ● أسود: مدافع أو خصم · ▲ برتقالي: قمع · سهم أحمر: اتجاه الحركة. رسم توضيحي مش بالمقياس.</small>
+function drillCard(d){return `<div class="card"><h2 class="sec">تطبيق ميداني: ${esc(d.title)}</h2>${drillSvg(d.g)}<small style="color:var(--mute)">● أخضر: لاعب · ● كحلي: مدافع أو خصم · ▲ ذهبي: قمع · سهم أخضر: اتجاه الحركة. رسم توضيحي مش بالمقياس.</small>
  <div class="mini m1"><b>الأرقام (عدّلها حسب اللي عندك)</b><div>لاعبين: ${esc(d.n)} · مساحة: ${esc(d.area)} · وقت: ${esc(d.time)} · شدة: ${esc(d.int)} · راحة: ${esc(d.rest)}</div></div>
  <div class="lab" style="font-weight:800;margin-top:10px">طريقة التنفيذ</div>${ul(d.how)}<div class="lab" style="font-weight:800">أخطاء محتملة</div>${ul(d.err)}<div class="lab" style="font-weight:800">طوّر التمرين (أصعب)</div>${ul(d.up)}<div class="lab" style="font-weight:800">بسّط التمرين (أسهل)</div>${ul(d.down)}<small style="color:var(--mute)">${esc(d.note||'الأرقام تقديرية مني وليست من مصدر، وتتعدل حسب مستوى الأولاد.')}</small></div>`}
 window.ACAD=window.ACAD||{};
@@ -48,8 +48,10 @@ function acadHome(st){
  `<div class="card"><h2 class="sec">الخريطة</h2><p style="margin:0;color:var(--mute)">بنبني مادة مادة، وكل مادة بتتقفل كاملة (مستويات وفصول ودروس واختبارات) قبل اللي بعدها. المادة الجاية بتظهر هنا لما تتبني بالكامل.</p></div>`;scrollTo(0,0)}
 function acadSubject(S,lv,st){
  const L=S.levels.find(x=>x.k===lv)||S.levels[0],ls=lessonsOf(S,L.k),dn=ls.filter(l=>st.done[l.id]).length,ex=st.exam[S.id+'-'+L.k];
- A.innerHTML=acadBack('#/acad','← الأكاديمية')+hdr(esc(S.ar),esc(S.en))+
- `<div class="card"><p style="margin-top:0">${esc(S.intro)}</p>${bar(pct(S,st))}<small style="color:var(--mute)">إنجازك في المادة: ${AR(pct(S,st))}٪</small></div>`+
+ const nAll=allLessons(S).length,nCh=S.levels.reduce((a,x)=>a+x.chapters.length,0),p0=pct(S,st);
+ A.innerHTML=acadBack('#/acad','← الأكاديمية')+`<div class="card cvc">${cover(S)}<div class="cvb"><h1>${esc(S.ar)}</h1><small>${esc(S.en)}</small></div></div>`+
+ `<div class="sg"><div class="sc"><small>الدروس</small><b>${AR(nAll)}</b></div><div class="sc"><small>الفصول</small><b>${AR(nCh)}</b></div><div class="sc"><small>المستويات</small><b>${AR(S.levels.length)}</b></div><div class="sc"><small>إنجازك</small><b>${AR(p0)}٪</b></div></div>`+
+ `<div class="card"><h2 class="sec">مقدمة</h2><p style="margin-top:0">${esc(S.intro)}</p>${bar(p0)}<h2 class="sec" style="margin-top:14px">هتتعلم إيه</h2>${ul(S.levels.flatMap(x=>x.chapters.map(c=>c.h)))}</div>`+
  `<div class="chips">${S.levels.map(x=>`<button class="chipb ${x.k===L.k?'on':''}" onclick="location.hash='#/acad/${S.id}/${x.k}'">${LVL[x.k][0]}<small>${LVL[x.k][2]}</small></button>`).join('')}</div>`+
  `<div class="card"><small style="color:var(--mute)">${esc(LVL[L.k][1])} · ${AR(ls.length)} درس · خلصت ${AR(dn)}</small><p style="margin:6px 0 0">${esc(L.goal||'')}</p></div>`+
  L.chapters.map((c,ci)=>`<div class="card"><h2 class="sec">${esc(c.h)}</h2>${c.en?`<small style="color:var(--mute)">${esc(c.en)}</small>`:''}${c.lessons.map((l,i)=>{const q=st.quiz[l.id];return `<button class="wk" onclick="location.hash='#/acad/${S.id}/l/${l.id}'"><i>${st.done[l.id]?'✓':AR(i+1)}</i><div><b>${esc(l.ar)}</b><br><small style="color:var(--mute)">${esc(l.en)}${q?' · اختبار '+AR(q.s)+'/'+AR(q.t):''}</small></div></button>`}).join('')}</div>`).join('')+
