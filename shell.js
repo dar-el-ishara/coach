@@ -94,3 +94,4 @@ function route(){if(!ok()){T.innerHTML='';return route0()}const p=location.hash.
 const _en=enhance;enhance=function(){_en();const b=document.getElementById('qs');if(b){const o=b.onclick;b.onclick=function(){o.call(this);if(document.querySelector('#qr .ok,#qr .warn')){const s=AS.get();s.log=s.log||{};const k=dayKey(new Date());s.log[k]=(s.log[k]||0)+1;AS.set(s)}}}};
 
 addEventListener('hashchange',route);route();
+if('serviceWorker' in navigator){let _r=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_r&&!window.__rl){window.__rl=1;location.reload()}_r=true})}
