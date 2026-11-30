@@ -1,0 +1,136 @@
+/* v65: بنية بسيطة — الرئيسية ٧ أقسام كبيرة، شريط سفلي ٤ تابات، رجوع واحد ثابت، من غير مسار ولا قائمة مليانة. */
+window.IA=(function(){
+const SEC7=[
+ {k:'train',ic:'train',t:'التدريب',s:'١٢ فئة · ٩٢ أسبوع',h:'#/train',g1:'#0b7a56',g2:'#0f9d6b'},
+ {k:'plan',ic:'star',t:'خطة النهارده',s:'٦ شهور · يوم بيوم',h:'#/study',g1:'#13315c',g2:'#1d4ed8'},
+ {k:'acad',ic:'subj',t:'المواد',s:'٣ مواد · ٩١ درس',h:'#/acad',g1:'#0f766e',g2:'#14b8a6'},
+ {k:'tools',ic:'tools2',t:'أدوات الحصة',s:'حضور · تحضير · لوحة',h:'#/tools',g1:'#6d28d9',g2:'#8b5cf6'},
+ {k:'en',ic:'terms',t:'الإنجليزي',s:'٩٦ عبارة',h:'#/en',g1:'#8a6d0a',g2:'#c9a227'},
+ {k:'terms',ic:'lib',t:'المصطلحات',s:'قاموس الكورة',h:'#/terms',g1:'#0b6aa8',g2:'#0ea5e9'},
+ {k:'me',ic:'user',t:'حسابي',s:'بياناتك · القفل · الصور',h:'#/me',g1:'#334155',g2:'#475569'}
+];
+function secCard(x){
+ return `<button class="sectile" data-ia="1" style="--g1:${x.g1};--g2:${x.g2}" onclick="location.hash='${x.h}'"><span class="ti">${ico(x.ic,26)}</span><b>${x.t}</b><small>${x.s}</small></button>`;
+}
+function homeHtml(){
+ const g=(typeof stats==='function')?stats():{done:0,tot:0,saved:0,p:0};
+ const cur=(window.STUDY&&STUDY.current)?STUDY.current():null;
+ const all=(window.STUDY&&STUDY.steps)?STUDY.steps().length:0;
+ const dn=(window.STUDY&&STUDY.doneCount)?STUDY.doneCount():0;
+ const cta=cur?`<button class="ctacard" data-ia="1" onclick="location.hash='#/study/${cur.n}'"><span class="pl">${ico('play',22)}</span><span><small>${dn?'كمّل من حيث وقفت':'ابدأ من هنا'} · يوم ${AR(cur.n)} من ${AR(all)}</small><b>${esc(cur.items[0].t)}</b></span><em>‹</em></button>`:'';
+ return `<div class="hero" data-ia="1"><div class="hero-t"><div><small>أهلاً بيك يا كابتن</small><h1>محمد علي حمزة</h1><div class="hs"><span>${AR(g.done)} من ${AR(g.tot)} درس</span><span>${AR(g.saved)} محفوظ</span></div></div>${ring(g.p,86)}</div>${cta}</div>`+
+  `<div class="gl" data-ia="1">الأقسام</div><div class="secgrid" data-ia="1">${SEC7.map(secCard).join('')}</div>`;
+}
+const _dash=window.dash;
+window.dash=async function(){
+ A.innerHTML='<div class="card" data-ia="1">بيحمّل...</div>';
+ try{await loadSubj()}catch(e){}
+ A.innerHTML=homeHtml();
+ const tc=document.getElementById('todaycard');if(tc)tc.setAttribute('data-ia','1');
+ scrollTo(0,0);
+ clean();
+};
+function clean(){
+ if(location.hash.replace(/^#\/?/,'')!=='')return;
+ const app=document.getElementById('app');if(!app)return;
+ if(!app.querySelector('.secs'))return;
+ [...app.children].forEach(el=>{if(!el.hasAttribute('data-ia')&&el.id!=='crumb')el.remove()});
+}
+function navMap(k){
+ if(k==='train')return 'train';
+ if(['acad','terms','lib','en','grow','psy','tired'].indexOf(k)>=0)return 'acad';
+ if(k==='me')return 'me';
+ if(['tools','sheet','plan','review','board','field','match','aid','water','noeq'].indexOf(k)>=0)return 'tools';
+ return '';
+}
+function patchNav(){
+ let N;try{N=NAV}catch(e){return}
+ if(!Array.isArray(N))return;
+ const want=[['','home','الرئيسية'],['train','train','التدريب'],['acad','subj','المواد'],['tools','tools2','الأدوات'],['me','user','حسابي']];
+ if(N.length===want.length&&N[1]&&N[1][2]==='التدريب')return;
+ N.length=0;want.forEach(x=>N.push(x));
+}
+function patchNavRender(){
+ if(typeof window.navRender!=='function'||window.__IANR)return;
+ window.__IANR=1;
+ const _nr=window.navRender;
+ window.navRender=function(k){patchNav();return _nr(navMap(k||''))};
+}
+/* رجوع واحد ثابت: أول زرار رجوع في الصفحة بيتوحّد شكله وكلامه، ولو مفيش بنحط واحد */
+function backPass(){
+ const h=location.hash.replace(/^#\/?/,'');
+ const app=document.getElementById('app');if(!app)return;
+ if(app.querySelector('.pin'))return;
+ const b=app.querySelector('.back');
+ if(h===''){return}
+ if(b){if(b.textContent.trim()!=='← رجوع')b.textContent='← رجوع';return}
+ const top=document.createElement('button');
+ top.className='back';top.textContent='← رجوع';
+ top.onclick=()=>{location.hash='#/'};
+ app.insertBefore(top,app.firstChild);
+}
+/* زرار كبير «كمّل الدرس» فوق قايمة الأبواب في صفحة المادة (زي المرجع) */
+function subjectCta(){
+ const m=location.hash.match(/^#\/acad\/(s[123])$/);if(!m)return;
+ const app=document.getElementById('app');if(!app||document.getElementById('gocta'))return;
+ const S=(window.ACAD||{})[m[1]];if(!S||typeof allLessons!=='function')return;
+ const st=(window.AS&&AS.get)?AS.get():{done:{}};
+ const ls=allLessons(S);if(!ls.length)return;
+ const nxt=ls.find(l=>!st.done[l.id])||ls[0];
+ const dn=ls.filter(l=>st.done[l.id]).length;
+ const html=`<button class="ctacard" id="gocta" style="margin:0 0 14px" onclick="location.hash='#/acad/${S.id}/l/${nxt.id}'"><span class="pl">${ico('play',22)}</span><span><small>${dn?'كمّل':'ابدأ'} · ${AR(dn)} من ${AR(ls.length)} درس خلصت</small><b>${esc(nxt.ar)}</b></span><em>‹</em></button>`;
+ const cards=app.querySelectorAll('.card');
+ if(cards.length)cards[0].insertAdjacentHTML('afterend',html);else app.insertAdjacentHTML('afterbegin',html);
+}
+function patchMenu(){
+ if(window.__IAMENU)return;
+ window.__IAMENU=1;
+ const fix=()=>{
+   const s=document.getElementById('side');
+   if(!s||!s.innerHTML.trim())return;
+   if(s.getAttribute('data-ia')==='1'&&s.innerHTML.indexOf('الأقسام')>0)return;
+   s.setAttribute('data-ia','1');
+   s.innerHTML=`<div class="sh"><b>الأقسام</b><button id="mx" aria-label="إغلاق">✕</button></div>`+
+     SEC7.map(x=>`<a href="${x.h}" class="mt"><i>${ico(x.ic,20)}</i>${x.t}</a>`).join('');
+   const mx=s.querySelector('#mx');if(mx)mx.onclick=()=>document.body.classList.remove('mopen');
+ };
+ try{new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ fix();
+}
+function boot(){
+ const css=document.createElement('style');
+ css.textContent=`
+ .secgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}
+ .sectile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:122px;padding:15px 14px;border:0;border-radius:22px;background:linear-gradient(150deg,var(--g1),var(--g2));color:#fff;font-family:Cairo;text-align:right;box-shadow:0 12px 26px -16px #0b254577;cursor:pointer}
+ .sectile:active{transform:scale(.985)}
+ .sectile .ti{width:46px;height:46px;border-radius:15px;background:#ffffff2e;display:grid;place-items:center;color:#fff}
+ .sectile b{font:800 19px Cairo;line-height:1.25;margin-top:auto}
+ .sectile small{font:600 12.5px Tajawal;opacity:.92;line-height:1.4}
+ .sectile:nth-child(7){grid-column:span 2;min-height:96px;flex-direction:row;align-items:center;gap:12px}
+ .sectile:nth-child(7) b{margin:0}
+ .sectile:nth-child(7) small{display:none}
+ #crumb{display:none!important}
+ #app>.hero{margin-top:44px}
+ .ctacard{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:13px 14px;border:0;border-radius:18px;background:linear-gradient(135deg,#0f9d6b,#0d9488);color:#fff;font-family:Cairo;text-align:right;box-shadow:0 10px 24px -14px #0f9d6b99;cursor:pointer}
+ .ctacard .pl{flex:none;width:46px;height:46px;border-radius:14px;background:#ffffff2e;display:grid;place-items:center;color:#fff}
+ .ctacard>span{flex:1;min-width:0}
+ .ctacard small{display:block;font:600 12.5px Tajawal;opacity:.94}
+ .ctacard b{display:block;font:800 17px Cairo;line-height:1.35;margin-top:2px}
+ .ctacard em{font-style:normal;color:#ffffffcc;font-size:22px}
+ #app .tiles .tile{min-height:104px;padding:16px 14px}
+ #app .tiles .tile .ic{width:52px;height:52px;border-radius:16px}
+ #app .tiles .tile .tx b{font:800 17px Cairo}
+ #app .tiles .tile .tx small{font:600 12.5px Tajawal;line-height:1.4}
+ html[data-theme=light] .bigsec .em{background:#eef6f2}
+ `;
+ document.head.appendChild(css);
+ patchNav();patchNavRender();patchMenu();
+ try{new MutationObserver(()=>{backPass();clean();subjectCta()}).observe(document.getElementById('app'),{childList:true})}catch(e){}
+ addEventListener('hashchange',()=>setTimeout(()=>{backPass();clean();subjectCta()},60));
+ setTimeout(()=>{backPass();clean();subjectCta()},400);
+}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
+addEventListener('load',boot);
+window.IA={home:homeHtml,secs:()=>SEC7,clean,backPass};
+return window.IA;
+})();
