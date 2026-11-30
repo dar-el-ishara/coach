@@ -52,6 +52,7 @@ A.innerHTML=h;scrollTo(0,0)}
 
 function page(k){const P=PAGES[k],t=TABS.find(x=>x[0]===k);tabs();let h=`<button class="back" onclick="location.hash='#/'">← الرئيسية</button>`+hdr(P.title,P.sub);
 h+=`<div class="warn" style="margin-bottom:14px">${esc(P.label)}</div>`;
+if(P.topics){P.topics.forEach(t=>{h+=`<div class="card"><h2 class="sec">${esc(t.h)}</h2><div class="ok" style="margin-bottom:10px;font-size:15px">${esc(t.src)}</div>`+t.parts.map(p=>`<div class="tp ${p[2]==='b'?'tb':'tg'}"><b>${esc(p[0])} <span class="tg2">${p[2]==='b'?'📚 كتاب':'عام'}</span></b><div>${esc(p[1])}</div></div>`).join('')+`</div>`});A.innerHTML=h;scrollTo(0,0);return}
 P.blocks.forEach(b=>{h+=`<div class="card"><h2 class="sec">${esc(b.h)}</h2>`;if(b.book)h+=`<div class="ok" style="margin-bottom:8px">📚 من الكتاب: ${esc(b.book)}</div>`;
 if(b.p)h+=`<p>${esc(b.p)}</p>`;
 if(b.cards)h+=b.cards.map((c,i)=>`<div class="mini m${i%5}"><b>${esc(c[0])}</b><div>${esc(c[1])}</div></div>`).join('');
