@@ -89,4 +89,11 @@ h+='<div id="enlist">'+E.groups.map(g=>`<div class="card" data-g><h2 class="sec"
 A.innerHTML=h;scrollTo(0,0);const q=document.getElementById('enq');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('#enlist [data-g]').forEach(c=>{let n=0;c.querySelectorAll('.enrow').forEach(r=>{const s=!v||r.dataset.k.indexOf(v)>=0;r.style.display=s?'':'none';if(s)n++});c.style.display=n?'':'none'})}}
 function route0(){if(!ok())return gate();if(!window.DATA||!Object.keys(window.DATA).length){A.innerHTML='<div class="card"><h2 class="sec">محتاج تحديث</h2><p>بيانات التدريب مش موجودة في النسخة دي. اقفل التطبيق وافتحه تاني عشان تسحب المحتوى من السيرفر.</p></div>';return}const p=location.hash.replace(/^#\/?/,'').split('/');paint(p[0]);A.classList.remove('in');void A.offsetWidth;A.classList.add('in');if(!p[0])return mainHome();if(p[0]==='train'){if(p[1]&&DATA[p[1]]){return p[2]?week(p[1],+p[2]):year(p[1])}return home()}p[0]==='en'?enPage():p[0]==='acad'?acadRoute(p.slice(1)):p[0]==='terms'?termsPage():p[0]==='sheet'?(sheetPage(p[1]),(!p[1]||!p[1].startsWith('p'))&&A.insertAdjacentHTML('beforeend',guide('sheetg'))):p[0]==='plan'?(planPage(p[1]),!p[1]&&A.insertAdjacentHTML('beforeend',guide('plang'))):p[0]==='review'?(reviewPage(),A.insertAdjacentHTML('beforeend',guide('reviewg'))):PAGES[p[0]]?page(p[0]):soon(p[0])}
 
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+  const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!had||window.__reloaded)return;window.__reloaded=1;
+    const go=()=>{const busy=document.getElementById('offp')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));if(busy){setTimeout(go,4000)}else location.reload()};
+    setTimeout(go,600)});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update&&r.update()}).catch(()=>{}));
+}

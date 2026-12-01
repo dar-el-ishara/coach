@@ -542,3 +542,5 @@ html[data-theme=light] .hero2{background:linear-gradient(135deg,#E9F1FA,#DDE8F6)
 .gwhere{font:700 13px 'IBM Plex Sans Arabic';color:var(--h2);margin:14px 4px -4px}
 .gcount{color:var(--mute);font-size:15px;margin:10px 4px}
 .gdir{font-size:13px;color:var(--mute);margin-top:6px}
+
+@media(min-width:900px){#mx{display:none!important}}
