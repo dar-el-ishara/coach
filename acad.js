@@ -37,7 +37,8 @@ function lockOrder(S){const a=[];S.levels.forEach(lv=>lv.chapters.forEach(c=>c.l
 function isLocked(S,id){if(!lockOn())return false;const st=AS.get(),o=lockOrder(S),i=o.findIndex(x=>x[1].id===id);if(i<=0)return false;return !st.done[o[i-1][1].id]}
 function toggleLock(){LS.set(LOCKK,lockOn()?0:1);acadHome(AS.get())}
 const SRCK='showsrc';
-const showSrc=()=>Number(LS.get(SRCK,1))!==0;
+const showSrc=()=>Number(LS.get(SRCK,0))!==0;
+try{if(Number(LS.get('srcv',0))<2){LS.set(SRCK,0);LS.set('srcv',2)}}catch(e){}
 function toggleSrc(){LS.set(SRCK,showSrc()?0:1);acadHome(AS.get())}
 const _subjP={};function loadSubj(){if(window.__SRVHYD)return Promise.resolve();return Promise.all(SUBJ_LIST.map(([id,src])=>_subjP[src]||(_subjP[src]=new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=r;document.head.appendChild(s)}))))}
 const lessonsOf=(S,lv)=>{const o=[];(S.levels.find(x=>x.k===lv)||{chapters:[]}).chapters.forEach(c=>c.lessons.forEach(l=>o.push(l)));return o};
@@ -58,6 +59,7 @@ async function acadRoute(p){
  if(sid==='mist')return acadMist(st);
  if(sid==='terms')return acadTerms();
  if(sid==='credits')return acadCredits();
+ if(sid==='src')return acadSrc(p[1]);
  const S=window.ACAD[sid];if(!S)return acadHome(st);
  if(p[1]==='l'&&p[2])return acadLesson(S,p[2],st);
  if(p[1]==='map')return acadMap(S,p[2]);
@@ -91,7 +93,7 @@ function acadSubject(S,lv,st){
  groupCards(S,st)+mmCard(S)+`<div class="chips">${S.levels.map(x=>`<button class="chipb ${x.k===L.k?'on':''}" onclick="location.hash='#/acad/${S.id}/${x.k}'">${LVL[x.k][0]}<small>${LVL[x.k][2]}</small></button>`).join('')}</div>`+
  `<div class="card"><small style="color:var(--mute)">${esc(LVL[L.k][1])} · ${AR(ls.length)} درس · خلصت ${AR(dn)}</small><p style="margin:6px 0 0">${esc(L.goal||'')}</p></div>`+
  L.chapters.map((c,ci)=>`<div class="card"><h2 class="sec">${esc(c.h)}</h2>${c.en?`<small style="color:var(--mute)">${esc(c.en)}</small>`:''}${c.lessons.map((l,i)=>{const q=st.quiz[l.id];return `<button class="wk" onclick="location.hash='#/acad/${S.id}/l/${l.id}'"><i>${isLocked(S,l.id)?'🔒':st.done[l.id]?'✓':AR(i+1)}</i><div><b>${esc(l.ar)}</b><br><small style="color:var(--mute)">${esc(l.en)}${q?' · اختبار '+AR(q.s)+'/'+AR(q.t):''}</small></div></button>`}).join('')}<button class="btn alt" style="margin-top:8px" onclick="location.hash='#/acad/${S.id}/map/${ci}'">🗺 خريطة الباب</button><button class="btn alt" style="margin-top:8px" onclick="location.hash='#/acad/${S.id}/chq/${L.k}/${ci}'">اختبار الباب (${AR(c.lessons.reduce((a,l)=>a+l.quiz.length,0))} سؤال)</button></div>`).join('')+
- `<div class="card"><h2 class="sec">امتحان ${LVL[L.k][0]}</h2><p>أسئلة من كل دروس المستوى. النجاح ٧٠٪ أو أكتر. ${ex?'آخر نتيجة: '+AR(ex.s)+' من '+AR(ex.t):''}</p><button class="btn" onclick="location.hash='#/acad/${S.id}/exam/${L.k}'">ابدأ الامتحان</button>${ex&&ex.s*100/ex.t>=70&&dn===ls.length?` <button class="btn alt" onclick="location.hash='#/acad/${S.id}/cert/${L.k}'">شهادة الإتمام</button>`:''}${ex&&ex.s*100/ex.t>=70&&dn<ls.length?'<p><small style="color:var(--mute)">الشهادة بتظهر لما تخلص كل دروس المستوى.</small></p>':''}</div>`;scrollTo(0,0)}
+ `<div class="card"><h2 class="sec">مصادر المادة</h2><p style="margin:0 0 10px;color:var(--mute)">ملف منفصل فيه كل مصادر دروس المادة بالأسماء واللينكات. الدروس نفسها من غير أسماء مصادر.</p><button class="btn alt" style="width:100%" onclick="location.hash='#/acad/src/${S.id}'">افتح ملف المصادر</button></div>`+`<div class="card"><h2 class="sec">امتحان ${LVL[L.k][0]}</h2><p>أسئلة من كل دروس المستوى. النجاح ٧٠٪ أو أكتر. ${ex?'آخر نتيجة: '+AR(ex.s)+' من '+AR(ex.t):''}</p><button class="btn" onclick="location.hash='#/acad/${S.id}/exam/${L.k}'">ابدأ الامتحان</button>${ex&&ex.s*100/ex.t>=70&&dn===ls.length?` <button class="btn alt" onclick="location.hash='#/acad/${S.id}/cert/${L.k}'">شهادة الإتمام</button>`:''}${ex&&ex.s*100/ex.t>=70&&dn<ls.length?'<p><small style="color:var(--mute)">الشهادة بتظهر لما تخلص كل دروس المستوى.</small></p>':''}</div>`;scrollTo(0,0)}
 function findLesson(S,id){for(const lv of S.levels)for(const c of lv.chapters)for(const l of c.lessons)if(l.id===id)return[l,lv,c];return[]}
 
 function currHtml(S,cur,st){const all=allLessons(S),dn=all.filter(l=>st.done[l.id]).length;
@@ -148,6 +150,18 @@ function acadRefs(){const all=[];Object.values(window.ACAD).forEach(S=>allLesson
  A.innerHTML=acadBack('#/acad','← الأكاديمية')+hdr('المراجع',AR(rows.length)+' مصدر')+`<div class="warn" style="margin-bottom:12px">كل مصدر هنا اتفتح وقريت منه فعلاً. الكتب من مكتبتك بتتذكر بأرقام الصفحات، ومفيش نسخ من نصوصها.</div>`+rows.map(a=>`<div class="card"><b>${tg(a[0][1])} ${esc(a[0][0])}</b><div>${esc(a[0][2]||'')}${a[0][3]?`<br><a href="${a[0][3]}" target="_blank" rel="noopener" style="color:var(--ac);font-weight:800">فتح المصدر</a>`:''}</div><small style="color:var(--mute)">استُخدم في: ${esc(a[1].ar)}</small></div>`).join('');scrollTo(0,0)}
 function acadVids(){const all=[];Object.values(window.ACAD).forEach(S=>allLessons(S).forEach(l=>(l.vids||[]).forEach(v=>all.push([v,l]))));
  A.innerHTML=acadBack('#/acad','← الأكاديمية')+hdr('الفيديوهات',AR(all.length)+' فيديو')+(all.length?all.map(a=>`<div class="card"><div class="lk"><a href="${a[0][1]}" target="_blank" rel="noopener">▶ ${esc(a[0][0])}<br><small>${esc(a[0][2]||'')}</small></a></div><small style="color:var(--mute)">مرتبط بدرس: ${esc(a[1].ar)}</small></div>`).join(''):'<div class="card">لسه مفيش فيديو اتأكدت من محتواه. مش هحط فيديو غير مقري وصفه أو محتواه.</div>');scrollTo(0,0)}
+function acadSrc(sid){
+ const S=window.ACAD[sid];if(!S)return acadHome(AS.get());
+ const rows=[];
+ allLessons(S).forEach(l=>{const rf=(l.refs||[]);if(!rf.length)return;rows.push([l,rf])});
+ const withSrc=rows.length,total=allLessons(S).length;
+ const code=l=>S.id+'-'+l.id;
+ A.innerHTML=acadBack('#/acad/'+S.id,'← '+esc(S.ar))+hdr('مصادر '+S.ar,'ملف مصادر المادة · '+AR(withSrc)+' من '+AR(total)+' درس')+
+ `<div class="warn" style="margin-bottom:12px">الملف ده منفصل عن الدروس. جوه الدرس مفيش أسماء مصادر ولا شارات — الاسم واللينك هنا بس.</div>`+
+ rows.map(([l,rf])=>`<div class="card"><h2 class="sec">${esc(l.ar)}</h2><small style="color:var(--mute)">كود الدرس: ${esc(code(l))} · ${esc(l.en||'')}</small>`+
+   rf.map(r=>`<div class="tp ${r[1]==='g'?'tg':'tb'}"><b>${esc(r[0])}</b><div>${esc(r[2]||'')}${r[3]?`<br><a href="${r[3]}" target="_blank" rel="noopener" style="color:var(--ac);font-weight:800">فتح المصدر</a>`:''}</div></div>`).join('')+`</div>`).join('')+
+ (withSrc? '' : '<div class="card">لسه مفيش مصادر مسجّلة للمادة دي.</div>');scrollTo(0,0)}
+
 window.acadRoute=acadRoute;
 
 function acadChq(S,lk,ci,st){const L=S.levels.find(x=>x.k===lk),c=L&&L.chapters[+ci];if(!c)return acadSubject(S,'b',st);
