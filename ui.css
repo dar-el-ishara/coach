@@ -243,3 +243,9 @@ h1,h2,h3,.h{color:#142B45}
 .amore{white-space:nowrap;flex:none;border-radius:10px;padding:6px 8px}
 .afoot small{flex:1;min-width:0}
 .curr details{background:#fff;border:1px solid #DDE4EE;color:#142B45}.curr summary b{color:#142B45}.curr summary small{color:#5A6B7F}
+
+/* v129: tables keep whole words (no mid-word breaks) */
+#app .vt,#app .vz table{table-layout:auto!important;width:100%!important}
+#app .vt td,#app .vt th,#app .vz td,#app .vz th{overflow-wrap:break-word!important;word-break:normal!important;hyphens:none!important;white-space:normal!important}
+#app .vt td:first-child,#app .vz td:first-child{width:36%!important}
+#app .vt td,#app .vz td{line-height:1.55!important}
