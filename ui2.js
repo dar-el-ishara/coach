@@ -2,23 +2,23 @@
 (function(){
 const NAV2=[['','home','الرئيسية'],['spec','grid','الأكاديمية'],['tools','tools2','استوديو المدرب'],['lib','lib','المكتبة'],['me','user','حسابي']];
 const SPEC=[
- {k:'anatomy',t:'علم التشريح',s:'العظام والمفاصل والعضلات',il:'anatomy',href:null},
+ {k:'anatomy',t:'علم التشريح',s:'العظام والمفاصل والعضلات',il:'anatomy',href:'#/acad/s9'},
  {k:'kines',t:'علم الحركة',s:'ميكانيكا الحركة والعضلة',il:'kinesiology',href:'#/acad/s2'},
  {k:'physio',t:'الفسيولوجيا الرياضية',s:'الطاقة والمجهود والتعب',il:'physio',href:'#/acad/s4'},
- {k:'psych',t:'علم النفس الرياضي',s:'الطفل، الدافعية، الأهالي',il:'psych',href:'#/psy'},
- {k:'motor',t:'التعلم الحركي',s:'إزاي المهارة بتتعلّم',il:'motor',href:null},
+ {k:'psych',t:'علم النفس الرياضي',s:'الطفل، الدافعية، الأهالي',il:'psych',href:'#/acad/s5'},
+ {k:'motor',t:'التعلم الحركي',s:'إزاي المهارة بتتعلّم',il:'motor',href:'#/acad/s8'},
  {k:'training',t:'التدريب الرياضي',s:'حصص كل فئة عمرية بالأسبوع',il:'training',href:'#/train'},
  {k:'growth',t:'النمو والتطور',s:'مراحل النمو وتعديل التمرين',il:'growth',href:'#/acad/s1'},
- {k:'fitness',t:'اللياقة البدنية',s:'تحمل، قوة، سرعة، رشاقة',il:'fitness',href:null},
+ {k:'fitness',t:'اللياقة البدنية',s:'تحمل، قوة، سرعة، رشاقة',il:'fitness',href:'#/acad/s10'},
  {k:'tactics',t:'التدريب الفني والتكتيكي',s:'خطط ولعب وضغط وحارس',il:'tactics',href:'#/acad/s3'},
  {k:'load',t:'تخطيط الأحمال',s:'التعب والراحة بين الحصص',il:'load',href:'#/tired'},
- {k:'injury',t:'إصابات الملاعب',s:'أنواع الإصابات والوقاية',il:'injuries',href:null},
- {k:'rehab',t:'التأهيل الرياضي',s:'الرجوع للملعب بأمان',il:'rehab',href:null},
- {k:'firstaid',t:'الإسعافات الأولية',s:'اللي تعمله لحد ما الإسعاف يوصل',il:'aid',href:'#/aid'},
+ {k:'injury',t:'إصابات الملاعب',s:'أنواع الإصابات والوقاية',il:'injuries',href:'#/acad/s6'},
+ {k:'rehab',t:'التأهيل الرياضي',s:'الرجوع للملعب بأمان',il:'rehab',href:'#/acad/s11'},
+ {k:'firstaid',t:'الإسعافات الأولية',s:'اللي تعمله لحد ما الإسعاف يوصل',il:'aid',href:'#/acad/s7'},
  {k:'nutrition',t:'التغذية الرياضية',s:'المايه والأكل والحر والنوم',il:'nutrition',href:'#/water'},
- {k:'analysis',t:'تحليل الأداء',s:'قراءة المباراة واللاعب',il:'analysis',href:null},
- {k:'testing',t:'الاختبارات والقياسات',s:'اختبارات اللياقة والمتابعة',il:'tests',href:null},
- {k:'admin',t:'إدارة الأكاديميات',s:'حضور، تقييم، تنظيم',il:'management',href:null},
+ {k:'analysis',t:'تحليل الأداء',s:'قراءة المباراة واللاعب',il:'analysis',href:'#/acad/s13'},
+ {k:'testing',t:'الاختبارات والقياسات',s:'اختبارات اللياقة والمتابعة',il:'tests',href:'#/acad/s12'},
+ {k:'admin',t:'إدارة الأكاديميات',s:'حضور، تقييم، تنظيم',il:'management',href:'#/acad/s14'},
  {k:'lead',t:'فلسفة المدرب والقيادة',s:'وقفتك وصوتك وإدارة الفريق',il:'leadership',href:'#/field'}
 ];
 const specOf=k=>SPEC.find(x=>x.k===k);

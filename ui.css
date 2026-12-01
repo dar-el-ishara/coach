@@ -242,3 +242,4 @@ h1,h2,h3,.h{color:#142B45}
 .amore{background:none;border:0;color:#159B72;font:800 12px Cairo;padding:4px}
 .amore{white-space:nowrap;flex:none;border-radius:10px;padding:6px 8px}
 .afoot small{flex:1;min-width:0}
+.curr details{background:#fff;border:1px solid #DDE4EE;color:#142B45}.curr summary b{color:#142B45}.curr summary small{color:#5A6B7F}

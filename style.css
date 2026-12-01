@@ -362,7 +362,7 @@ h1,h2,h3,h4,.sec,.gl,.brandbar b,.bigrow .btx b,.hres b,.drow .dtx b,.pin h1,.hd
 .pin img{max-width:190px;height:auto}
 .sgallery{display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;margin:6px 0 2px;-webkit-overflow-scrolling:touch}
 .sgallery figure{margin:0;flex:none;width:auto}
-.sgallery img{height:132px;width:auto;aspect-ratio:auto;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block;background:#0B2545}
+.sgallery img{height:132px;width:176px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block;background:#0B2545}
 .sgallery figcaption{font:700 11.5px 'IBM Plex Sans Arabic',Tajawal;color:var(--mute);text-align:center;margin-top:4px}
 figure.lfig{margin:10px 0 14px}
 figure.lfig img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
