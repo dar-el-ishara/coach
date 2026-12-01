@@ -50,5 +50,5 @@ function check(c,nover){
   }))
   .catch(()=>{clearTimeout(tm);PEND=false;offlineTry()})
 }
-window.SRV={ready:()=>READY,enter:()=>{const c=code();if(c)check(c);else codeScreen('');return true},reset:()=>{READY=false},wipe:wipe,check:check,mem:()=>MEM};
+window.SRV={ready:()=>READY,enter:()=>{const c=code();if(c){check(c);return true}if(typeof OPEN_ACCESS!=='undefined'&&OPEN_ACCESS&&window.__BUNDLE){hydrate(window.__BUNDLE);if(window.route)route();return true}codeScreen('');return true},reset:()=>{READY=false},wipe:wipe,check:check,mem:()=>MEM};
 })();

@@ -23,12 +23,13 @@ const GROUPS={main:'',know:'اعرف أكتر',pitch:'في الملعب',tools:'
 const SEC={acad:['#1c1a17','#e1e9f5'],train:['#b3261e','#fbe7dc'],terms:['#8a6d0a','#f8efcf'],grow:['#b3261e','#fbe7dc'],psy:['#2a241f','#e1e9f5'],tired:['#b3261e','#fbe7dc'],noeq:['#8a6d0a','#f8efcf'],field:['#1c1a17','#e1e9f5'],match:['#2a241f','#e1e9f5'],aid:['#b3261e','#fbe3e1'],water:['#8c4a15','#f7e4d1'],sheet:['#8a6d0a','#f8efcf'],plan:['#b3261e','#fbe7dc'],review:['#2a241f','#e1e9f5'],'':['#b3261e','#fbe7dc']};
 function paint(k){const c=SEC[k]||SEC[''],r=document.documentElement.style;r.setProperty('--a',c[0]);r.setProperty('--ac',c[0]);r.setProperty('--sky',c[1]);r.setProperty('--ab',c[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#1c1a17'}
 const YEARS=['2024','2023','2022','2020','2017','2015','2013'],CLR={2022:0,2020:1,2017:2,2015:3,2013:4};
+var OPEN_ACCESS=true;/* مفتاح إلغاء شاشتَي الكود والرقم السري: true = يدخل مباشرة. رجّعه false لترجع الشاشتين. */
 const PIN='203208',KEY='coach-pin';
 /* الرقم السري بيتسأل في كل فتحة: العلامة في الذاكرة بس، مش متخزنة ولا في localStorage ولا في sessionStorage. */
 let PINOK=false;
 function gate(){A.innerHTML=`<div class="pin"><img src="${logoImg()}" alt=""><h1>${BRAND}</h1><p>اكتب الرقم السري</p><input id="p" type="password" inputmode="numeric" autocomplete="off"><button id="b">دخول</button></div>`;
 const go=()=>{if($('#p').value===PIN){PINOK=true;try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}route()}else{$('#p').value='';$('#p').placeholder='غلط'}};$('#b').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};$('#p').addEventListener('focus',()=>setTimeout(()=>{try{$('#p').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},350))}
-const ok=()=>PINOK;
+const ok=()=>OPEN_ACCESS?true:PINOK;
 const li=a=>a&&a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'';
 function tabs(cur){T.innerHTML=''}
 const hdr=(t,s)=>{const k=(location.hash.replace(/^#\/?/,'').split('/')[0]),T0=TABS.find(x=>x[0]===k);return `<div class="top"><div class="chip">${ico(T0?T0[1]:'ball',30)}</div><div><h1>${t}</h1><small>${s||''}</small></div></div>`}

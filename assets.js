@@ -33,7 +33,7 @@ function apply(){
     const k=img.getAttribute('data-asset');
     if(window.OFF&&OFF.url&&OFF.url(k)){const u=OFF.url(k);if(img.getAttribute('src')!==u)img.setAttribute('src',u);return}
     if(live&&MAP[k]){if(img.getAttribute('src')!==MAP[k])img.setAttribute('src',MAP[k]);img.dataset.tried=''}
-    else if(!img.dataset.tried){img.dataset.tried='1';want(k)}
+    else if(!img.dataset.tried){img.dataset.tried='1';if(typeof OPEN_ACCESS!=='undefined'&&OPEN_ACCESS&&!code()){if(img.getAttribute('src')!==k)img.setAttribute('src',k)}else want(k)}
   });
 }
 function refresh(){if(EXP&&Date.now()>EXP-60000){EXP=0;document.querySelectorAll('img[data-asset]').forEach(i=>i.dataset.tried='');apply()}}
