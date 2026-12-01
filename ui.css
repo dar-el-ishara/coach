@@ -249,3 +249,11 @@ h1,h2,h3,.h{color:#142B45}
 #app .vt td,#app .vt th,#app .vz td,#app .vz th{overflow-wrap:break-word!important;word-break:normal!important;hyphens:none!important;white-space:normal!important}
 #app .vt td:first-child,#app .vz td:first-child{width:36%!important}
 #app .vt td,#app .vz td{line-height:1.55!important}
+
+/* v130: 4+ column tables scroll sideways instead of breaking words */
+#app .vz{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+#app .vt{font-size:13.5px!important}
+#app .vt td,#app .vt th{padding:6px 7px!important}
+#app .vt:has(th:nth-child(4)){min-width:430px}
+#app .vt:has(th:nth-child(5)){min-width:500px}
+#app .vt:has(th:nth-child(3)):not(:has(th:nth-child(4))){min-width:320px}
