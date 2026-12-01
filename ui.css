@@ -243,3 +243,26 @@ h1,h2,h3,.h{color:#F3EADF}
 .amore{white-space:nowrap;flex:none;border-radius:10px;padding:6px 8px}
 .afoot small{flex:1;min-width:0}
 .curr details{background:#1A1512;border:1px solid #DDE4EE;color:#F3EADF}.curr summary b{color:#F3EADF}.curr summary small{color:#C0392B}
+
+/* --- dark theme readability pass (v126.1): body text cream, headings red/orange --- */
+html[data-theme=dark] #app .sl li,
+html[data-theme=dark] #app .sp,
+html[data-theme=dark] #app .bk p,
+html[data-theme=dark] #app .bk li,
+html[data-theme=dark] #app li,
+html[data-theme=dark] .bk,
+html[data-theme=dark] .bk p,
+html[data-theme=dark] .callout,
+html[data-theme=dark] .callout p,
+html[data-theme=dark] .term p,
+html[data-theme=dark] .mini p{color:#F3EADF!important}
+html[data-theme=dark] #app .bh b,
+html[data-theme=dark] .bk .bh b,
+html[data-theme=dark] #app .sec,
+html[data-theme=dark] #app .card>.h,
+html[data-theme=dark] #app .lab,
+html[data-theme=dark] .callout b,
+html[data-theme=dark] .term b,
+html[data-theme=dark] .mini b{color:#E8622F!important}
+html[data-theme=dark] .sl li:before,
+html[data-theme=dark] #app .sl li:before{background:#E8622F!important}
