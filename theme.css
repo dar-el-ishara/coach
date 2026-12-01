@@ -60,3 +60,9 @@ html[data-theme] .hero,html[data-theme] .hdr2{background:linear-gradient(135deg,
 html[data-theme] h1,html[data-theme] h2,html[data-theme] h3,html[data-theme] h4,html[data-theme] .cv h1{color:#F2F5FA}
 html[data-theme] .back{background:#131A28!important;color:#F5A524!important;border-color:#222C3E!important}
 html[data-theme] .sec{color:#F2F5FA}
+html[data-theme]{--grn:#F5A524;--grn2:#C98A0F;--grnt:#2A2412;--a:#F2F5FA}
+html[data-theme] .sec,html[data-theme] h2.sec{color:#F5A524!important}
+html[data-theme] .ctacard,html[data-theme] [class*=cta]{background:linear-gradient(135deg,#2A2412,#131A28)!important;color:#F2F5FA!important;border:1px solid #3A3015}
+html[data-theme] .ctacard small,html[data-theme] .ctacard b{color:#F2F5FA!important}
+html[data-theme] ul li,html[data-theme] ol li{color:var(--ink)}
+html[data-theme] #offbar,html[data-theme] .offbar{background:#131A28!important;color:#F2F5FA!important}
