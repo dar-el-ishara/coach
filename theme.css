@@ -53,3 +53,5 @@ html[data-theme] .bcard,html[data-theme] .itile,html[data-theme] .hsearch,html[d
 html[data-theme] .bcard b{color:var(--ink)}
 html[data-theme] .bcard small{color:var(--mute)}
 html[data-theme] body,html[data-theme]{background:#0A0F1A!important}
+html[data-theme] .offbar{background:#131A28!important;color:#F2F5FA!important;border:1px solid #222C3E!important;bottom:84px!important}
+html[data-theme] .hb .nm b{direction:ltr;unicode-bidi:isolate}
