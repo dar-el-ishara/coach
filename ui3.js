@@ -65,11 +65,11 @@ function flashPage(){
   if(!FM.qs)FM.qs=mkQuiz(T);
   const q=FM.qs[FM.qi];
   inner=`<div class="fstat">${ring3(Math.round(FM.qi*100/FM.qs.length))}<span>سؤال ${AR(FM.qi+1)} من ${AR(FM.qs.length)}</span><span style="margin-inline-start:auto">صح: ${AR(FM.score)}</span></div>
-  <div class="card" style="text-align:center;padding:22px"><div class="w" style="font:800 24px Cairo;direction:ltr;color:#142B45">${esc(q.t.en)}</div><div style="color:#788391;font-size:13px;margin-top:4px">${esc(q.t.pr)}</div></div>
+  <div class="card" style="text-align:center;padding:22px"><div class="w" style="font:800 24px Cairo;direction:ltr;color:var(--ink)">${esc(q.t.en)}</div><div style="color:#788391;font-size:13px;margin-top:4px">${esc(q.t.pr)}</div></div>
   ${FM.pick>=0?`<div class="fgood">${FM.pick===q.a?'أحسنت! ✓':'غلط. الصح: '+esc(q.o[q.a])}</div>`:''}
   <div class="fq">${q.o.map((o,j)=>`<button class="qo ${FM.pick===j?(j===q.a?'on-ok':'on-no'):''}" onclick="ui3.pick(${j})" ${FM.pick>=0?'disabled':''}>${AR(j+1)}. ${esc(o)}</button>`).join('')}</div>
   ${FM.pick>=0?`<button class="btn" style="width:100%;margin-top:10px" onclick="ui3.nextq()">${FM.qi+1<FM.qs.length?'السؤال اللي بعده':'النتيجة'}</button>`:''}`;
-  if(FM.qi>=FM.qs.length){inner=`<div class="card" style="text-align:center;padding:26px"><div style="margin-bottom:10px">${ring3(Math.round(FM.score*100/FM.qs.length))}</div><h3 style="font:800 18px Cairo;color:#142B45">${AR(FM.score)} من ${AR(FM.qs.length)}</h3><p style="color:var(--mute)">${FM.score>=7?'كويس جدًا. كمّل!':'راجع البطاقات وجرّب تاني.'}</p><button class="btn" onclick="ui3.fmode('quiz')">اختبار جديد</button></div>`}
+  if(FM.qi>=FM.qs.length){inner=`<div class="card" style="text-align:center;padding:26px"><div style="margin-bottom:10px">${ring3(Math.round(FM.score*100/FM.qs.length))}</div><h3 style="font:800 18px Cairo;color:var(--ink)">${AR(FM.score)} من ${AR(FM.qs.length)}</h3><p style="color:var(--mute)">${FM.score>=7?'كويس جدًا. كمّل!':'راجع البطاقات وجرّب تاني.'}</p><button class="btn" onclick="ui3.fmode('quiz')">اختبار جديد</button></div>`}
  }
  A.innerHTML=sh2('flash','مذاكرة المصطلحات',(T.length?AR(T.length)+' مصطلح · ':'')+'بطاقات واختبار')+modeBtns+inner;
  scrollTo(0,0);
@@ -94,7 +94,7 @@ function loadPage(){
  const days=['السبت','الأحد','الاتنين','التلات','الأربع','الخميس','الجمعه'];
  const mic=LS.get('micro',[0,0,0,0,0,0,0]);
  const tot=mic.reduce((a,b)=>a+b,0),mx=Math.max(1,...mic);
- const bars=mic.map((v,i)=>`<div style="display:grid;justify-items:center;gap:4px;flex:1"><div style="width:100%;max-width:30px;height:${Math.max(4,v/mx*110)}px;background:${v>=mx*0.9?'#159B72':'#BFE3D6'};border-radius:8px 8px 3px 3px"></div><small style="font-size:10px;color:#788391">${days[i]}</small><b style="font:800 11px Cairo;color:#142B45">${AR(v)}</b></div>`).join('');
+ const bars=mic.map((v,i)=>`<div style="display:grid;justify-items:center;gap:4px;flex:1"><div style="width:100%;max-width:30px;height:${Math.max(4,v/mx*110)}px;background:${v>=mx*0.9?'#159B72':'#BFE3D6'};border-radius:8px 8px 3px 3px"></div><small style="font-size:10px;color:#788391">${days[i]}</small><b style="font:800 11px Cairo;color:var(--ink)">${AR(v)}</b></div>`).join('');
  A.innerHTML=sh2('load','متابعة الأحمال','دقايق الحصص في الأسبوع')+
  `<div class="card"><h2 class="sec">أسبوعك الحالي</h2><div style="display:flex;align-items:flex-end;gap:6px;min-height:130px;margin:8px 0 4px">${bars}</div><div class="dchk" style="border:0;padding:6px 2px">إجمالي الأسبوع: <b>${AR(tot)} دقيقة</b> · متوسط ${AR(Math.round(tot/7))} د/يوم</div></div>
  <div class="card"><h2 class="sec">سجّل دقايق كل حصة</h2><p style="color:var(--mute);margin-top:0;font-size:13px">اكتب دقايق الحصة في اليوم ده (من ٠ لـ٢٤٠). بعد أسبوعين هتشوف الاتجاه.</p>
@@ -110,7 +110,7 @@ function portfolioPage(){
  const done=all.filter(([S,l])=>st.done[l.id]).length,tot=all.length;
  const ex=Object.entries(st.exam||{});
  const subj=subs.map(S=>{const L=allLessons(S),dn=L.filter(l=>st.done[l.id]).length,p=L.length?Math.round(dn*100/L.length):0;
-  return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font:700 13px Cairo;color:#142B45"><b>${esc(S.ar)}</b><span>${AR(dn)}/${AR(L.length)}</span></div><div class="pb"><i style="width:${p}%"></i></div></div>`}).join('');
+  return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font:700 13px Cairo;color:var(--ink)"><b>${esc(S.ar)}</b><span>${AR(dn)}/${AR(L.length)}</span></div><div class="pb"><i style="width:${p}%"></i></div></div>`}).join('');
  A.innerHTML=sh2('trophy','ملف المدرب','إنجازاتك وشهاداتك')+
  `<div class="card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFFBEC,#FFFFFF)"><span class="av" style="width:60px;height:60px;border-radius:18px;display:grid;place-items:center;overflow:hidden">${(window.GEN&&GEN.profile)?`<img src="${GEN.profile}" style="width:100%;height:100%;object-fit:cover" alt="">`:ico('user',28)}</span><span><b style="font:800 17px Cairo;display:block">${esc((window.GEN&&GEN.name)||'محمد علي')}</b><small style="color:var(--mute)">${AR(done)} من ${AR(tot)} درس · ${AR(ex.length)} امتحان</small></span><span style="margin-inline-start:auto">${ring3(tot?Math.round(done*100/tot):0)}</span></div>
  <div class="card"><h2 class="sec">تقدّم المواد</h2>${subj}</div>
@@ -123,7 +123,7 @@ function offlinePage(){
  const s=window.OFF?OFF.stat():{done:0,total:0};
  const p=s.total?Math.round(s.done*100/s.total):0;
  A.innerHTML=sh2('offline','المكتبة الأوفلاين','المذاكرة من غير نت')+
- `<div class="card" style="text-align:center;padding:20px"><div style="margin:6px auto 10px">${ring3(p)}</div><h3 style="font:800 16px Cairo;color:#142B45;margin:0 0 4px">صور الدروس على الموبايل</h3><p style="color:var(--mute);font-size:13px;margin:0 0 12px">${s.done?('محفوظ '+AR(s.done)+' من '+AR(s.total||0)+' صورة (حوالي '+AR(OFF.mb())+' ميجا).'):'لسه مفيش صور محفوظة. نزّلها مرة واحدة وبعدها الدروس بتفتح من غير نت.'}</p>
+ `<div class="card" style="text-align:center;padding:20px"><div style="margin:6px auto 10px">${ring3(p)}</div><h3 style="font:800 16px Cairo;color:var(--ink);margin:0 0 4px">صور الدروس على الموبايل</h3><p style="color:var(--mute);font-size:13px;margin:0 0 12px">${s.done?('محفوظ '+AR(s.done)+' من '+AR(s.total||0)+' صورة (حوالي '+AR(OFF.mb())+' ميجا).'):'لسه مفيش صور محفوظة. نزّلها مرة واحدة وبعدها الدروس بتفتح من غير نت.'}</p>
  <button class="btn" id="odl" style="width:100%">${(s.done&&s.total&&s.done>=s.total)?'تحديث الصور':'نزّل الصور دلوقتي'}</button>
  <button class="btn alt" id="oclear" style="width:100%;margin-top:8px">امسح الصور المحفوظة</button></div>
  <div class="note">الأوفلاين محفوظ على موبايلك بس. الرقم السري بيطلب في أول فتحة زي ما هو متعود، مش بيتشال.</div>`;
