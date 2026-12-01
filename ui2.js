@@ -24,7 +24,7 @@ const SPEC=[
 const specOf=k=>SPEC.find(x=>x.k===k);
 const subjOf=sid=>SPEC.find(x=>x.href==='#/acad/'+sid);
 const ring2=(p,size)=>{const s=size||46,r=s/2-4.5,c=2*Math.PI*r,off=c*(1-Math.min(100,Math.max(0,p))/100);
- return `<svg class="ring2" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#2E2520" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#C0392B" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle">${AR(Math.round(p))}٪</text></svg>`};
+ return `<svg class="ring2" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#EEF1F4" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#159B72" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle">${AR(Math.round(p))}٪</text></svg>`};
 const secHead=(ic,t,sub,href)=>{const L=href?`<button class="more" onclick="location.hash='${href}'">عرض الكل ‹</button>`:'';
  return `<div class="sh"><span class="si">${illo(ic)}</span><span><b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${L}</div>`};
 function stats2(){const st=AS.get(),subs=Object.values(window.ACAD||{});let tot=0,done=0;subs.forEach(S=>{const L=allLessons(S);tot+=L.length;done+=L.filter(l=>st.done[l.id]).length});return{st,subs,tot,done,p:tot?Math.round(done*100/tot):0,saved:Object.keys(st.save||{}).filter(k=>st.save[k]).length}}
@@ -218,6 +218,6 @@ try{removeEventListener('hashchange',_route)}catch(e){}
 addEventListener('hashchange',window.route);
 window.startCard=()=>'';window.panel=()=>'';
 window.paintCrumb=()=>{};
-try{LS.set('theme','dark');document.documentElement.setAttribute('data-theme','dark');const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#100D0B'}catch(e){}
+try{LS.set('theme','light');document.documentElement.setAttribute('data-theme','light');const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0F6F57'}catch(e){}
 setTimeout(()=>{try{window.route()}catch(e){}},0);
 })();
