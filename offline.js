@@ -44,6 +44,7 @@ function stat(){return lsget(STAT,{done:0,total:0,bytes:0,at:0})}
 function setStat(o){LS.set(STAT,o)}
 function mb(){const s=stat();const b=s.bytes||(s.done*AVG);return (b/1048576).toFixed(1)}
 function ui(){
+  if(document.querySelector('.pin')){const x=document.getElementById('offbar');if(x)x.remove();return}
   let b=document.getElementById('offbar');
   if(!b){b=document.createElement('div');b.id='offbar';b.className='offbar';document.body.appendChild(b);}
   const s=stat();

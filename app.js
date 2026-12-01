@@ -27,7 +27,7 @@ const PIN='203208',KEY='coach-pin';
 /* الرقم السري بيتسأل في كل فتحة: العلامة في الذاكرة بس، مش متخزنة ولا في localStorage ولا في sessionStorage. */
 let PINOK=false;
 function gate(){A.innerHTML=`<div class="pin"><img src="${logoImg()}" alt=""><h1>${BRAND}</h1><p>اكتب الرقم السري</p><input id="p" type="password" inputmode="numeric" autocomplete="off"><button id="b">دخول</button></div>`;
-const go=()=>{if($('#p').value===PIN){PINOK=true;try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}route()}else{$('#p').value='';$('#p').placeholder='غلط'}};$('#b').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()}}
+const go=()=>{if($('#p').value===PIN){PINOK=true;try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}route()}else{$('#p').value='';$('#p').placeholder='غلط'}};$('#b').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};$('#p').addEventListener('focus',()=>setTimeout(()=>{try{$('#p').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},350))}
 const ok=()=>PINOK;
 const li=a=>a&&a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'';
 function tabs(cur){T.innerHTML=''}
