@@ -120,7 +120,8 @@ function backPass(){
  const app=document.getElementById('app');if(!app)return;
  if(app.querySelector('.pin'))return;
  const b=app.querySelector('.back');
- if(h===''){return}
+ const k=h.split('/')[0];
+ if(['','spec','lib','tools','me','drills','flash','load','portfolio','offline'].includes(k)){return}
  if(b){if(b.textContent.trim()!=='← رجوع')b.textContent='← رجوع';return}
  const top=document.createElement('button');
  top.className='back';top.textContent='← رجوع';
