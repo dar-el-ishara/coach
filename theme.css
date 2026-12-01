@@ -1,45 +1,55 @@
-/* Body-OS look: dark navy, amber accent */
 html[data-theme=dark],html{--bg:#0A0F1A;--card:#131A28;--ink:#F2F5FA;--mute:#9AA5B8;--line:#222C3E;--hd:#F2F5FA;--navbg:#0E1522;--soft:#172033;--soft2:#172033;--tw:#2A2412;--em:#F5A524;--em2:#F5A524;--gold:#F5A524;--num:#F5A524;--ac:#F5A524;--ab:#2A2412;--sky:#172033;--mint:#172033;--sun:#2A2412;--rose:#172033;--lav:#172033;--navy:#131A28;--navy2:#172033;--sh:#F2F5FA;color-scheme:dark}
-html,body{background:var(--bg)!important;color:var(--ink)}
-body{background:var(--bg)!important;padding-bottom:92px;padding-top:0}
-#app{padding:14px 16px 20px}
-a{color:#F5A524}
-.card,.tile,.subj,.wk,.sbox,.mini,.rv,.term,.say,.ps,.chipb,.stat,.sc,.bigb,.tp,.tp.tg,.cv2,.pin{background:var(--card)!important;color:var(--ink);border:1px solid var(--line)!important;box-shadow:none!important}
-.tile::before{display:none}
-.tile .ic,.wk i,.wk.ex i{background:#2A2412!important;color:#F5A524!important}
-.btn,.pin button,.cta .pl{background:#F5A524!important;color:#111826!important;box-shadow:none!important}
-.btn.alt,.btn.dng{background:transparent!important;color:#F5A524!important;border:2px solid #F5A524!important}
-.chipb.on,.gt.on{background:#F5A524!important;border-color:#F5A524!important;color:#111826!important}
-.gt,.fl button,.stars button,.srch,.pin input,textarea,input,select{background:#0E1522!important;color:var(--ink)!important;border-color:var(--line)!important}
-.lk a{background:#0E1522;color:#F5A524;border-color:var(--line)}
-.warn,.note,.ok,.phase{background:#2A2412!important;color:#F5C469!important;border-color:#4A3C14!important}
-.pb{background:#222C3E!important}.pb i{background:#F5A524!important}
-.sec{border-right-color:#F5A524;color:var(--ink)}
-.gl,.back,.lab{color:#F5A524}.gl{color:var(--ink)}
-.subj .no,.chip,.av{background:#2A2412!important;color:#F5A524!important}
-.hero{background:linear-gradient(135deg,#2A2412,#131A28 70%)!important;border:1px solid var(--line)}
-.hero::before,.hero::after{display:none}
-.cta{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}.cta small{color:var(--mute)!important}
-img.pg,.ps img{background:#fff}
-/* top bar */
-#tb{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0D131F;border-bottom:1px solid var(--line)}
-#tb .lg{display:flex;align-items:center;gap:10px;font:800 20px Cairo;color:#F2F5FA;white-space:nowrap}
-#tb .lg i{font-style:normal;width:38px;height:38px;border-radius:10px;background:#F5A524;color:#111826;display:grid;place-items:center;font:800 15px Cairo}
-#tb input{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;padding:9px 14px;font:500 16px 'IBM Plex Sans Arabic',Cairo;background:#131A28!important}
-#tb button{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#131A28;font-size:20px;color:#F5A524}
-body:has(#tabs:empty) #tb{display:none}
-/* bottom tabs */
-#tabs{background:#0E1522!important;border-top:1px solid var(--line)!important}
-#tabs button{color:#9AA5B8}#tabs button.on{color:#F5A524}#tabs button.on::before{background:#F5A524}
-/* home */
-.hb{background:linear-gradient(135deg,#2A2412,#141B2A 75%);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.hb .tx{flex:1}.hb h1{margin:0;font:800 30px Cairo;color:#F2F5FA}.hb p{margin:6px 0 0;color:var(--mute);font-size:16px;line-height:1.7}
-.hb .nm{background:#131A28;border-radius:18px;padding:14px 18px;text-align:center;min-width:76px}.hb .nm b{display:block;font:800 36px Cairo;color:#F5A524;line-height:1.1}.hb .nm small{color:var(--mute)}
-.hg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.hc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;text-align:right;color:var(--ink);font-family:Cairo;min-height:128px;display:flex;flex-direction:column;justify-content:space-between}
-.hc .e{font-size:38px;line-height:1;margin-bottom:10px}.hc b{display:block;font:800 18px Cairo;line-height:1.35}.hc small{display:block;color:var(--mute);font:500 14px 'IBM Plex Sans Arabic',Cairo;margin-top:3px}
-.hc:active{transform:scale(.97)}
-.subj{border-radius:22px}
-.hc.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:0}.hc.wide .e{margin:0}
-.bcard,.itile,.hsearch,.sh,.hdr2{background:var(--card)!important;color:var(--ink);border:1px solid var(--line)!important;box-shadow:none!important}
-.bcard b{color:var(--ink)}.bcard small{color:var(--mute)}
+html,html[data-theme] body{background:var(--bg)!important;color:var(--ink)}
+html[data-theme] body{background:var(--bg)!important;padding-bottom:92px;padding-top:0}
+html[data-theme] #app{padding:14px 16px 20px}
+html[data-theme] a{color:#F5A524}
+html[data-theme] .card,html[data-theme] .tile,html[data-theme] .subj,html[data-theme] .wk,html[data-theme] .sbox,html[data-theme] .mini,html[data-theme] .rv,html[data-theme] .term,html[data-theme] .say,html[data-theme] .ps,html[data-theme] .chipb,html[data-theme] .stat,html[data-theme] .sc,html[data-theme] .bigb,html[data-theme] .tp,html[data-theme] .tp.tg,html[data-theme] .cv2,html[data-theme] .pin{background:var(--card)!important;color:var(--ink);border:1px solid var(--line)!important;box-shadow:none!important}
+html[data-theme] .tile::before{display:none}
+html[data-theme] .tile .ic,html[data-theme] .wk i,html[data-theme] .wk.ex i{background:#2A2412!important;color:#F5A524!important}
+html[data-theme] .btn,html[data-theme] .pin button,html[data-theme] .cta .pl{background:#F5A524!important;color:#111826!important;box-shadow:none!important}
+html[data-theme] .btn.alt,html[data-theme] .btn.dng{background:transparent!important;color:#F5A524!important;border:2px solid #F5A524!important}
+html[data-theme] .chipb.on,html[data-theme] .gt.on{background:#F5A524!important;border-color:#F5A524!important;color:#111826!important}
+html[data-theme] .gt,html[data-theme] .fl button,html[data-theme] .stars button,html[data-theme] .srch,html[data-theme] .pin input,html[data-theme] textarea,html[data-theme] input,html[data-theme] select{background:#0E1522!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-theme] .lk a{background:#0E1522;color:#F5A524;border-color:var(--line)}
+html[data-theme] .warn,html[data-theme] .note,html[data-theme] .ok,html[data-theme] .phase{background:#2A2412!important;color:#F5C469!important;border-color:#4A3C14!important}
+html[data-theme] .pb{background:#222C3E!important}
+html[data-theme] .pb i{background:#F5A524!important}
+html[data-theme] .sec{border-right-color:#F5A524;color:var(--ink)}
+html[data-theme] .gl,html[data-theme] .back,html[data-theme] .lab{color:#F5A524}
+html[data-theme] .gl{color:var(--ink)}
+html[data-theme] .subj .no,html[data-theme] .chip,html[data-theme] .av{background:#2A2412!important;color:#F5A524!important}
+html[data-theme] .hero{background:linear-gradient(135deg,#2A2412,#131A28 70%)!important;border:1px solid var(--line)}
+html[data-theme] .hero::before,html[data-theme] .hero::after{display:none}
+html[data-theme] .cta{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}
+html[data-theme] .cta small{color:var(--mute)!important}
+html[data-theme] img.pg,html[data-theme] .ps img{background:#fff}
+html[data-theme] #tb{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0D131F;border-bottom:1px solid var(--line)}
+html[data-theme] #tb .lg{display:flex;align-items:center;gap:10px;font:800 20px Cairo;color:#F2F5FA;white-space:nowrap}
+html[data-theme] #tb .lg i{font-style:normal;width:38px;height:38px;border-radius:10px;background:#F5A524;color:#111826;display:grid;place-items:center;font:800 15px Cairo}
+html[data-theme] #tb input{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;padding:9px 14px;font:500 16px 'IBM Plex Sans Arabic',Cairo;background:#131A28!important}
+html[data-theme] #tb button{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#131A28;font-size:20px;color:#F5A524}
+html[data-theme] body:has(#tabs:empty) #tb{display:none}
+html[data-theme] #tabs{background:#0E1522!important;border-top:1px solid var(--line)!important}
+html[data-theme] #tabs button{color:#9AA5B8}
+html[data-theme] #tabs button.on{color:#F5A524}
+html[data-theme] #tabs button.on::before{background:#F5A524}
+html[data-theme] .hb{background:linear-gradient(135deg,#2A2412,#141B2A 75%);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;align-items:center;gap:14px;margin-bottom:14px}
+html[data-theme] .hb .tx{flex:1}
+html[data-theme] .hb h1{margin:0;font:800 30px Cairo;color:#F2F5FA}
+html[data-theme] .hb p{margin:6px 0 0;color:var(--mute);font-size:16px;line-height:1.7}
+html[data-theme] .hb .nm{background:#131A28;border-radius:18px;padding:14px 18px;text-align:center;min-width:76px}
+html[data-theme] .hb .nm b{display:block;font:800 36px Cairo;color:#F5A524;line-height:1.1}
+html[data-theme] .hb .nm small{color:var(--mute)}
+html[data-theme] .hg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+html[data-theme] .hc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;text-align:right;color:var(--ink);font-family:Cairo;min-height:128px;display:flex;flex-direction:column;justify-content:space-between}
+html[data-theme] .hc .e{font-size:38px;line-height:1;margin-bottom:10px}
+html[data-theme] .hc b{display:block;font:800 18px Cairo;line-height:1.35}
+html[data-theme] .hc small{display:block;color:var(--mute);font:500 14px 'IBM Plex Sans Arabic',Cairo;margin-top:3px}
+html[data-theme] .hc:active{transform:scale(.97)}
+html[data-theme] .subj{border-radius:22px}
+html[data-theme] .hc.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:0}
+html[data-theme] .hc.wide .e{margin:0}
+html[data-theme] .bcard,html[data-theme] .itile,html[data-theme] .hsearch,html[data-theme] .sh,html[data-theme] .hdr2{background:var(--card)!important;color:var(--ink);border:1px solid var(--line)!important;box-shadow:none!important}
+html[data-theme] .bcard b{color:var(--ink)}
+html[data-theme] .bcard small{color:var(--mute)}
+html[data-theme] body,html[data-theme]{background:#0A0F1A!important}
