@@ -168,7 +168,7 @@ function acadChq(S,lk,ci,st){const L=S.levels.find(x=>x.k===lk),c=L&&L.chapters[
  $('#qs').onclick=()=>{let sc=0,miss=false;const bad=[];pool.forEach((q,i)=>{const c2=document.querySelector(`input[name=q${i}]:checked`);if(!c2){miss=true;return}const ok=+c2.value===q.a;if(ok)sc++;else bad.push(q);$('#w'+i).innerHTML=`<div class="${ok?'ok':'warn'}" style="margin-top:6px">${ok?'صح ✓ ':'غلط. الصح: '+esc(q.o[q.a])+' · '}${esc(q.why||'')}</div>`});if(miss){alert('جاوب على كل الأسئلة');return}
   const s=AS.get();s.mist=s.mist||{};bad.forEach(q=>{s.mist[q.lid+'|'+q.q]={q:q.q,o:q.o,a:q.a,why:q.why||'',from:q.from,sid:S.id,lid:q.lid}});pool.forEach(q=>{if(!bad.includes(q))delete s.mist[q.lid+'|'+q.q]});s.chq=s.chq||{};s.chq[S.id+'-'+lk+'-'+ci]={s:sc,t:pool.length};AS.set(s);
   $('#qr').innerHTML=`<div class="${sc*100/pool.length>=70?'ok':'warn'}" style="margin-top:10px;font-size:18px">نتيجتك ${AR(sc)} من ${AR(pool.length)}. ${bad.length?`الأسئلة الغلط اتحفظت في <a href="#/acad/mist">مراجعة الأخطاء</a>.`:'مفيش أخطاء.'}</div>`}}
-function acadMist(st){const m=Object.values(st.mist||{});
+function acadMist(st){const m=Object.values(st.mist||{});if(!m.length){location.hash='#/acad';return}
  A.innerHTML=acadBack('#/acad','← الأكاديمية')+hdr('مراجعة الأخطاء',AR(m.length)+' سؤال محتاج مراجعة')+(m.length?m.map(x=>`<div class="card"><b>${esc(x.q)}</b><div class="ok" style="margin-top:8px">الإجابة الصح: ${esc(x.o[x.a])}</div><p style="margin:6px 0">${esc(x.why)}</p><small style="color:var(--mute)">من درس: <a href="#/acad/${x.sid}/l/${x.lid}">${esc(x.from)}</a></small></div>`).join(''):'<div class="card">لسه مفيش أخطاء متسجلة. أخطاءك في اختبارات الأبواب بتتحفظ هنا لحد ما تجاوبها صح.</div>')}
 
 const ICN=['💡','📐','🧠','⚽','📊','🔍'];
