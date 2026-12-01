@@ -95,7 +95,7 @@ function lib2(){
  const vids=[];Object.values(window.ACAD||{}).forEach(S=>S.levels.forEach(lv=>lv.chapters.forEach(c=>c.lessons.forEach(l=>(l.vids||[]).forEach(v=>vids.push({k:'v',S,l,v,txt:(v[0]+' '+(v[2]||'')).toLowerCase()}))))));
  const terms=[];Object.values(window.ACAD||{}).forEach(S=>S.levels.forEach(lv=>lv.chapters.forEach(c=>c.lessons.forEach(l=>(l.terms||[]).forEach(t=>terms.push({k:'t',S,l,t,txt:(t[0]+' '+t[1]+' '+t[2]).toLowerCase()}))))));
  let q=(window.__Q||'').toLowerCase();window.__Q='';
- const TYPES=[['all','الكل',rows.length+refs.length+vids.length+terms.length],['l','الدروس',rows.length],['r','المراجع',refs.length],['v','الفيديوهات',vids.length],['t','المصطلحات',terms.length]];
+ const TYPES=[['all','الكل',rows.length+refs.length+vids.length+terms.length],['l','الدروس',rows.length],['r','إحالات',refs.length],['v','الفيديوهات',vids.length],['t','المصطلحات',terms.length]];
  const draw=()=>{
   const all=[].concat(rows,refs,vids,terms).filter(x=>(LIBT==='all'||x.k===LIBT)&&(!q||x.txt.includes(q)));
   const out=all.slice(0,80).map(x=>{
