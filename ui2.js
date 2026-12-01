@@ -62,6 +62,7 @@ function home2(){
  const go=()=>{const v=(q.value||'').trim();if(!v)return;window.__Q=v;location.hash='#/lib'};
  document.getElementById('hg').onclick=go;
  q.onkeydown=e=>{if(e.key==='Enter')go()};
+ try{window.__homeBody&&window.__homeBody(g,st,ll)}catch(e){console.error(e)}
  scrollTo(0,0);
 }
 function notif(){
