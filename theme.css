@@ -68,3 +68,4 @@ html[data-theme] ul li,html[data-theme] ol li{color:var(--ink)}
 html[data-theme] #offbar,html[data-theme] .offbar{background:#131A28!important;color:#F2F5FA!important}
 html[data-theme] .vt{margin-top:12px;border-top:1px solid #222C3E;padding-top:10px}.vt b{display:block;color:#F5A524;font:800 15px Cairo;margin-bottom:6px}
 .vtr{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #222C3E}.vtr span{font-weight:700;color:#F2F5FA;direction:ltr;unicode-bidi:isolate}.vtr em{font-style:normal;color:#9AA5B8}
+html[data-theme] .exc{background:#1A2234!important;color:#F2F5FA!important;border:1px solid #222C3E!important}
