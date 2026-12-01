@@ -43,7 +43,7 @@ function home2(){
   return `<button class="bcard" onclick="location.hash='#/acad/${S.id}'"><span class="tagline"></span><span class="art">${cov}</span><span class="tx"><b>${esc(S.ar)}</b><small>${AR(n)} درس · ${AR(S.levels.reduce((a,x)=>a+x.chapters.length,0))} باب</small></span><span class="prog">${ring2(p,46)}</span></button>`}).join('');
  const toolsRow=[['calendar','تصميم الوحدة','#/plan'],['pencil','رسم التمرينات','#/board'],['players','تقييم اللاعبين','#/sheet'],['tactics','الخطط والتشكيلات','#/match'],['training','مسبح التمارين','#/drills'],['load','متابعة الأحمال','#/load'],['trophy','ملف المدرب','#/portfolio'],['offline','الأوفلاين','#/offline']]
   .map(([ic,t,h])=>`<button class="itile" onclick="location.hash='${h}'">${illo(ic)}<span>${t}</span></button>`).join('');
- const libRow=[['book','الكتب','#/lib'],['video','الفيديوهات','#/lib'],['search','المصطلحات','#/acad/terms'],['doc','المراجع','#/acad/refs']]
+ const libRow=[['book','المكتبة','#/lib'],['video','الفيديوهات','#/acad/vids'],['search','المصطلحات','#/acad/terms'],['doc','المراجع','#/acad/refs']]
   .map(([ic,t,h])=>`<button class="itile" onclick="location.hash='${h}'">${illo(ic)}<span>${t}</span></button>`).join('');
  A.innerHTML=`
  <div class="hdr2"><div class="r1"><span class="av">${avatar}</span><span class="hi"><small>أهلاً بيك يا كابتن</small><b>${esc(name)}</b></span><button class="bell" onclick="ui2.notif()" aria-label="الإشعارات">${ico('bell',22)}<i></i></button></div></div>
