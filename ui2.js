@@ -32,7 +32,7 @@ function lastLesson(st){const subs=Object.values(window.ACAD||{});for(const S of
 function subjPct(S,st){const L=allLessons(S);return L.length?Math.round(L.filter(l=>st.done[l.id]).length*100/L.length):0}
 function nav2(active){T.innerHTML=NAV2.map(n=>`<button class="${n[0]===active?'on':''}" onclick="location.hash='#/${n[0]}'" aria-label="${n[2]}">${ico(n[1],23)}<span>${n[2]}</span></button>`).join('')}
 const activeFor=h=>{const k=(h||'#/').replace(/^#\/?/,'').split('/')[0];
- if(k===''||k==='home')return '';if(k==='lib')return 'lib';if(k==='tools'||['plan','sheet','review','board','match','noeq','aid','water','study','field','train','drills','flash','load','portfolio','offline','ask'].includes(k))return 'tools';
+ if(k===''||k==='home')return '';if(k==='lib')return 'lib';if(k==='tools'||['plan','sheet','review','board','match','noeq','aid','water','study','field','train','drills','flash','load','portfolio','offline'].includes(k))return 'tools';
  if(k==='me')return 'me';return 'spec'};
 function home2(){
  const g=stats2(),st=g.st,ll=lastLesson(st);
@@ -72,7 +72,6 @@ function notif(){
   ['tests','الامتحانات',ex.length?AR(ex.length)+' نتيجة محفوظة':'لسه مفيش امتحان'],
   ['grid','التخصصات',AR(SPEC.filter(x=>x.href).length)+' تخصص فيهم محتوى، والباقي بيتكتب من كتبك']
  ].map(([ic,t,s])=>`<div class="n"><i>${illo(ic)}</i><div><b>${t}</b><small>${s}</small></div></div>`).join('');
- const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="box"><h3>${illo('bell')} الإشعارات</h3>${rows}<button class="btn x" id="nx">تمام</button></div>`;
  document.body.appendChild(d);
  d.onclick=e=>{if(e.target===d||e.target.id==='nx')d.remove()};
 }
@@ -112,7 +111,7 @@ function lib2(){
  <div class="fl" id="lt">${TYPES.map(([k,t,n])=>`<button data-t="${k}" class="${k===LIBT?'on':''}">${t} ${AR(n)}</button>`).join('')}</div>
  <div class="sh" style="margin:6px 2px 8px"><span class="si">${illo('refs')}</span><span><b>النتايج</b><small id="ln"></small></span></div>
  <div id="lr"></div>
- <div class="note" style="margin-top:12px">ملفات PDF والأبحاث والصور: لسه مش مرفوعة جوه التطبيق. الكتب في مكتبتك على Drive، والمراجع هنا بترجعك لصفحة الدرس اللي فيها الاقتباس.</div>`;
+`;
  draw();
  document.getElementById('lq').oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};
  document.getElementById('lt').onclick=e=>{const b=e.target.closest('button');if(!b)return;LIBT=b.dataset.t;[...document.getElementById('lt').children].forEach(x=>x.classList.toggle('on',x===b));draw()};
@@ -120,12 +119,9 @@ function lib2(){
 }
 function tools2(){
  const T2=[
-  ['assist','مساعد يشرح المفاهيم','إجابات من دروسك بمصدرها','#/ask'],
   ['pencil','اللوحة التكتيكية','لوحة ترسم عليها التمرين','#/board'],
   ['calendar','مصمم الحصص','اختار الفئة والأسبوع وطلّع الحصة','#/plan'],
   ['load','متابعة الأحمال','دقايق حصص الأسبوع بالرسم','#/load'],
-  ['analysis','تحليل المباريات','هيشتغل أول ما يبقى فيه محتوى تحليل حقيقي',null],
-  ['injuries','الوقاية من الإصابات','هيشتغل أول ما يبقى فيه محتوى وقاية حقيقي',null],
   ['players','تطوير اللاعبين','الحضور والتقييم ومتابعة كل لاعب','#/sheet'],
   ['trophy','ملف المدرب','إنجازاتك وشهاداتك وتقدّمك','#/portfolio'],
   ['offline','المكتبة الأوفلاين','المذاكرة من غير نت','#/offline']
@@ -146,7 +142,6 @@ function tools2(){
  scrollTo(0,0);
 }
 function assistInfo(){
- const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="box"><h3>${illo('assist')} مساعد يشرح المفاهيم</h3><div class="n"><i>${illo('research')}</i><div><b>المساعد ده محتاج سيرفر</b><small>عشان يرد على أسئلتك صح من محتوى الدروس، محتاج خدمة على الإنترنت وليها تكلفة. مش هنعمل حاجة شكلها ذكاء اصطناعي وهي مش حقيقية، فالكارت ده شرح بس لحد ما الخدمة تتفعّل.</small></div></div><div class="n"><i>${illo('flash')}</i><div><b>اللي موجود دلوقتي</b><small>مذاكرة المصطلحات (بطاقات واختبار اختيار) شغالة من غير نت من استوديو المدرب.</small></div></div><button class="btn x" id="nx">تمام</button></div>`;
  document.body.appendChild(d);
  d.onclick=e=>{if(e.target===d||e.target.id==='nx')d.remove()};
 }
@@ -175,7 +170,7 @@ function crumbFor(h){
  }
  const NM2={train:'التدريب الرياضي',psy:'علم النفس الرياضي',aid:'الإسعافات الأولية',water:'التغذية الرياضية',field:'فلسفة المدرب والقيادة',tired:'تخطيط الأحمال',grow:'النمو والتطور',match:'الخطط والتشكيلات',noeq:'لو الأدوات ناقصة',plan:'تصميم الوحدة',sheet:'تقييم اللاعبين',review:'مراجعة المدرب',board:'رسم التمرينات',study:'خطة النهارده',en:'إنجليزي في الملعب',terms:'المصطلحات',drills:'مسبح التمارين',flash:'مذاكرة المصطلحات',load:'متابعة الأحمال',portfolio:'ملف المدرب',offline:'المكتبة الأوفلاين',ask:'مساعد المفاهيم'};
  const nm2=NM2[k]||'';
- const isTool=['plan','sheet','review','board','study','match','noeq','aid','water','field','train','en','terms','drills','flash','load','portfolio','offline','ask'].includes(k);
+ const isTool=['plan','sheet','review','board','study','match','noeq','aid','water','field','train','en','terms','drills','flash','load','portfolio','offline'].includes(k);
  const parent=isTool?'#/tools':'#/spec', plabel=isTool?'استوديو المدرب':'الأكاديمية';
  return `<div class="crumb">${home}<u>‹</u><a href="${parent}">${plabel}</a><u>‹</u><b>${esc(nm2)}</b></div>`;
 }
@@ -198,7 +193,7 @@ function render(){
  else if(k==='load'&&window.ui3){ui3.loadPage()}
  else if(k==='portfolio'&&window.ui3){ui3.portfolioPage()}
  else if(k==='offline'&&window.ui3){ui3.offlinePage()}
- else if(k==='ask'&&window.ask){ask.page()}
+
  else return false;
  paintCrumb2();return true;
 }
