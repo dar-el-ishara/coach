@@ -1,9 +1,9 @@
 /* v88 screens: drills pool, flashcards, load monitoring, portfolio, offline, player eval, learning path */
 (function(){
 const ring3=p=>{const s=52,r=21,c=2*Math.PI*r,off=c*(1-Math.min(100,Math.max(0,p))/100);
- return `<svg class="ring2" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#EEF1F4" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#159B72" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">${AR(Math.round(p))}٪</text></svg>`};
+ return `<svg class="ring2" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#2E2520" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#C0392B" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">${AR(Math.round(p))}٪</text></svg>`};
 const ringC=(p,col)=>{const s=52,r=21,c=2*Math.PI*r,off=c*(1-Math.min(100,Math.max(0,p))/100);
- return `<svg class="ring2" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#EEF1F4" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">${AR(Math.round(p))}</text></svg>`};
+ return `<svg class="ring2" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#2E2520" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">${AR(Math.round(p))}</text></svg>`};
 const sh2=(ic,t,sub,href)=>{const L=href?`<button class="more" onclick="location.hash='${href}'">عرض الكل ‹</button>`:'';return `<div class="sh"><span class="si">${illo(ic)}</span><span><b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${L}</div>`};
 /* ---------------- drills pool ---------------- */
 let DF={y:'all',p:'all',small:false,fav:false};
@@ -11,7 +11,7 @@ function drillsPool(){
  const yrs=Object.keys(DATA||{}).sort().reverse();
  const rows=[];
  yrs.forEach(y=>(DATA[y].weeks||[]).forEach(w=>{const d=w.drill;if(!d)return;rows.push({y,n:w.n,d})}));
- const PH=[['main','رئيسي','#E9F4F0','#0E7C5C'],['warm','إحماء','#FDF3E2','#8A6D0A'],['game','لعب','#EEF1F6','#142B45']];
+ const PH=[['main','رئيسي','#2A1B16','#8E2318'],['warm','إحماء','#FDF3E2','#8A6D0A'],['game','لعب','#EEF1F6','#C0392B']];
  const ptag=d=>{const sp=(d.session_part||'').toLowerCase();
   const ar=(d.session_part||'').match(/\(([^)]*)\)/);const nm=ar?ar[1]:d.session_part||'تمرين';
   if(sp.includes('warm')||sp.includes('إحماء'))return PH[1];
@@ -57,7 +57,7 @@ function flashPage(){
   const t=T[FM.i%T.length],n=Object.keys(known).length;
   inner=`<div class="fstat">${ring3(Math.round(n*100/T.length))}<span>عارف ${AR(n)} من ${AR(T.length)}</span><span style="margin-inline-start:auto">${AR(FM.i%T.length+1)} / ${AR(T.length)}</span></div>
   <div class="fcard ${FM.flip?'flip':''}" onclick="ui3.flip()"><div class="fin">
-   <div class="fface"><div><div class="w">${esc(t.en)}</div><div style="color:#788391;font-size:13px;margin-top:6px">${esc(t.pr)}</div></div><small>دوس عشان تقلب · ${esc(t.ch)}</small></div>
+   <div class="fface"><div><div class="w">${esc(t.en)}</div><div style="color:#B5A392;font-size:13px;margin-top:6px">${esc(t.pr)}</div></div><small>دوس عشان تقلب · ${esc(t.ch)}</small></div>
    <div class="fface back"><div><div class="a">${esc(t.ar)}</div>${t.ex?`<div class="ex">${esc(t.ex)}</div>`:''}</div><small>${esc(t.en)}</small></div>
   </div></div>
   <div class="frow"><button class="fbtn no" onclick="ui3.know(0)">؟<br>مش عارفه</button><button class="fbtn yes" onclick="ui3.know(1)">✓<br>عارفه</button></div>`;
@@ -65,11 +65,11 @@ function flashPage(){
   if(!FM.qs)FM.qs=mkQuiz(T);
   const q=FM.qs[FM.qi];
   inner=`<div class="fstat">${ring3(Math.round(FM.qi*100/FM.qs.length))}<span>سؤال ${AR(FM.qi+1)} من ${AR(FM.qs.length)}</span><span style="margin-inline-start:auto">صح: ${AR(FM.score)}</span></div>
-  <div class="card" style="text-align:center;padding:22px"><div class="w" style="font:800 24px Cairo;direction:ltr;color:#142B45">${esc(q.t.en)}</div><div style="color:#788391;font-size:13px;margin-top:4px">${esc(q.t.pr)}</div></div>
+  <div class="card" style="text-align:center;padding:22px"><div class="w" style="font:800 24px Cairo;direction:ltr;color:#C0392B">${esc(q.t.en)}</div><div style="color:#B5A392;font-size:13px;margin-top:4px">${esc(q.t.pr)}</div></div>
   ${FM.pick>=0?`<div class="fgood">${FM.pick===q.a?'أحسنت! ✓':'غلط. الصح: '+esc(q.o[q.a])}</div>`:''}
   <div class="fq">${q.o.map((o,j)=>`<button class="qo ${FM.pick===j?(j===q.a?'on-ok':'on-no'):''}" onclick="ui3.pick(${j})" ${FM.pick>=0?'disabled':''}>${AR(j+1)}. ${esc(o)}</button>`).join('')}</div>
   ${FM.pick>=0?`<button class="btn" style="width:100%;margin-top:10px" onclick="ui3.nextq()">${FM.qi+1<FM.qs.length?'السؤال اللي بعده':'النتيجة'}</button>`:''}`;
-  if(FM.qi>=FM.qs.length){inner=`<div class="card" style="text-align:center;padding:26px"><div style="margin-bottom:10px">${ring3(Math.round(FM.score*100/FM.qs.length))}</div><h3 style="font:800 18px Cairo;color:#142B45">${AR(FM.score)} من ${AR(FM.qs.length)}</h3><p style="color:var(--mute)">${FM.score>=7?'كويس جدًا. كمّل!':'راجع البطاقات وجرّب تاني.'}</p><button class="btn" onclick="ui3.fmode('quiz')">اختبار جديد</button></div>`}
+  if(FM.qi>=FM.qs.length){inner=`<div class="card" style="text-align:center;padding:26px"><div style="margin-bottom:10px">${ring3(Math.round(FM.score*100/FM.qs.length))}</div><h3 style="font:800 18px Cairo;color:#C0392B">${AR(FM.score)} من ${AR(FM.qs.length)}</h3><p style="color:var(--mute)">${FM.score>=7?'كويس جدًا. كمّل!':'راجع البطاقات وجرّب تاني.'}</p><button class="btn" onclick="ui3.fmode('quiz')">اختبار جديد</button></div>`}
  }
  A.innerHTML=sh2('flash','مذاكرة المصطلحات',(T.length?AR(T.length)+' مصطلح · ':'')+'بطاقات واختبار')+modeBtns+inner;
  scrollTo(0,0);
@@ -94,7 +94,7 @@ function loadPage(){
  const days=['السبت','الأحد','الاتنين','التلات','الأربع','الخميس','الجمعه'];
  const mic=LS.get('micro',[0,0,0,0,0,0,0]);
  const tot=mic.reduce((a,b)=>a+b,0),mx=Math.max(1,...mic);
- const bars=mic.map((v,i)=>`<div style="display:grid;justify-items:center;gap:4px;flex:1"><div style="width:100%;max-width:30px;height:${Math.max(4,v/mx*110)}px;background:${v>=mx*0.9?'#159B72':'#BFE3D6'};border-radius:8px 8px 3px 3px"></div><small style="font-size:10px;color:#788391">${days[i]}</small><b style="font:800 11px Cairo;color:#142B45">${AR(v)}</b></div>`).join('');
+ const bars=mic.map((v,i)=>`<div style="display:grid;justify-items:center;gap:4px;flex:1"><div style="width:100%;max-width:30px;height:${Math.max(4,v/mx*110)}px;background:${v>=mx*0.9?'#C0392B':'#BFE3D6'};border-radius:8px 8px 3px 3px"></div><small style="font-size:10px;color:#B5A392">${days[i]}</small><b style="font:800 11px Cairo;color:#C0392B">${AR(v)}</b></div>`).join('');
  A.innerHTML=sh2('load','متابعة الأحمال','دقايق الحصص في الأسبوع')+
  `<div class="card"><h2 class="sec">أسبوعك الحالي</h2><div style="display:flex;align-items:flex-end;gap:6px;min-height:130px;margin:8px 0 4px">${bars}</div><div class="dchk" style="border:0;padding:6px 2px">إجمالي الأسبوع: <b>${AR(tot)} دقيقة</b> · متوسط ${AR(Math.round(tot/7))} د/يوم</div></div>
  <div class="card"><h2 class="sec">سجّل دقايق كل حصة</h2><p style="color:var(--mute);margin-top:0;font-size:13px">اكتب دقايق الحصة في اليوم ده (من ٠ لـ٢٤٠). بعد أسبوعين هتشوف الاتجاه.</p>
@@ -110,11 +110,11 @@ function portfolioPage(){
  const done=all.filter(([S,l])=>st.done[l.id]).length,tot=all.length;
  const ex=Object.entries(st.exam||{});
  const subj=subs.map(S=>{const L=allLessons(S),dn=L.filter(l=>st.done[l.id]).length,p=L.length?Math.round(dn*100/L.length):0;
-  return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font:700 13px Cairo;color:#142B45"><b>${esc(S.ar)}</b><span>${AR(dn)}/${AR(L.length)}</span></div><div class="pb"><i style="width:${p}%"></i></div></div>`}).join('');
+  return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font:700 13px Cairo;color:#C0392B"><b>${esc(S.ar)}</b><span>${AR(dn)}/${AR(L.length)}</span></div><div class="pb"><i style="width:${p}%"></i></div></div>`}).join('');
  A.innerHTML=sh2('trophy','ملف المدرب','إنجازاتك وشهاداتك')+
- `<div class="card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFFBEC,#FFFFFF)"><span class="av" style="width:60px;height:60px;border-radius:18px;display:grid;place-items:center;overflow:hidden">${(window.GEN&&GEN.profile)?`<img src="${GEN.profile}" style="width:100%;height:100%;object-fit:cover" alt="">`:ico('user',28)}</span><span><b style="font:800 17px Cairo;display:block">${esc((window.GEN&&GEN.name)||'محمد علي')}</b><small style="color:var(--mute)">${AR(done)} من ${AR(tot)} درس · ${AR(ex.length)} امتحان</small></span><span style="margin-inline-start:auto">${ring3(tot?Math.round(done*100/tot):0)}</span></div>
+ `<div class="card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFFBEC,#1A1512)"><span class="av" style="width:60px;height:60px;border-radius:18px;display:grid;place-items:center;overflow:hidden">${(window.GEN&&GEN.profile)?`<img src="${GEN.profile}" style="width:100%;height:100%;object-fit:cover" alt="">`:ico('user',28)}</span><span><b style="font:800 17px Cairo;display:block">${esc((window.GEN&&GEN.name)||'محمد علي')}</b><small style="color:var(--mute)">${AR(done)} من ${AR(tot)} درس · ${AR(ex.length)} امتحان</small></span><span style="margin-inline-start:auto">${ring3(tot?Math.round(done*100/tot):0)}</span></div>
  <div class="card"><h2 class="sec">تقدّم المواد</h2>${subj}</div>
- <div class="card"><h2 class="sec">الشهادات والامتحانات</h2>${ex.length?ex.map(([k,v])=>`<div class="lrow"><b>${esc(k)}</b><span class="lm" style="background:#FBF5E4;color:#8A6D0A">${AR(v.s)} من ${AR(v.t)}</span></div>`).join(''):'<p style="color:var(--mute)">لسه مفيش امتحانات. خلّص دروس أي مادة وادخل امتحان المستوى عشان تطلعلك شهادة.</p>'}<p style="color:var(--mute);font-size:12.5px;margin:8px 0 0">الشهادات داخلية من التطبيق ومش اعتماد رسمي.</p></div>
+ <div class="card"><h2 class="sec">الشهادات والامتحانات</h2>${ex.length?ex.map(([k,v])=>`<div class="lrow"><b>${esc(k)}</b><span class="lm" style="background:#2A1B16;color:#8A6D0A">${AR(v.s)} من ${AR(v.t)}</span></div>`).join(''):'<p style="color:var(--mute)">لسه مفيش امتحانات. خلّص دروس أي مادة وادخل امتحان المستوى عشان تطلعلك شهادة.</p>'}<p style="color:var(--mute);font-size:12.5px;margin:8px 0 0">الشهادات داخلية من التطبيق ومش اعتماد رسمي.</p></div>
  <div class="card"><h2 class="sec">الأدوات</h2><div class="dchk" style="border:0;padding:6px 2px">لاعبين: <b>${AR(LS.get('players',[]).length)}</b> · خطط حصص محفوظة: <b>${AR(LS.get('plans',[]).length)}</b> · مراجعات: <b>${AR(LS.get('rev',[]).length)}</b></div></div>`;
  scrollTo(0,0);
 }
@@ -123,7 +123,7 @@ function offlinePage(){
  const s=window.OFF?OFF.stat():{done:0,total:0};
  const p=s.total?Math.round(s.done*100/s.total):0;
  A.innerHTML=sh2('offline','المكتبة الأوفلاين','المذاكرة من غير نت')+
- `<div class="card" style="text-align:center;padding:20px"><div style="margin:6px auto 10px">${ring3(p)}</div><h3 style="font:800 16px Cairo;color:#142B45;margin:0 0 4px">صور الدروس على الموبايل</h3><p style="color:var(--mute);font-size:13px;margin:0 0 12px">${s.done?('محفوظ '+AR(s.done)+' من '+AR(s.total||0)+' صورة (حوالي '+AR(OFF.mb())+' ميجا).'):'لسه مفيش صور محفوظة. نزّلها مرة واحدة وبعدها الدروس بتفتح من غير نت.'}</p>
+ `<div class="card" style="text-align:center;padding:20px"><div style="margin:6px auto 10px">${ring3(p)}</div><h3 style="font:800 16px Cairo;color:#C0392B;margin:0 0 4px">صور الدروس على الموبايل</h3><p style="color:var(--mute);font-size:13px;margin:0 0 12px">${s.done?('محفوظ '+AR(s.done)+' من '+AR(s.total||0)+' صورة (حوالي '+AR(OFF.mb())+' ميجا).'):'لسه مفيش صور محفوظة. نزّلها مرة واحدة وبعدها الدروس بتفتح من غير نت.'}</p>
  <button class="btn" id="odl" style="width:100%">${(s.done&&s.total&&s.done>=s.total)?'تحديث الصور':'نزّل الصور دلوقتي'}</button>
  <button class="btn alt" id="oclear" style="width:100%;margin-top:8px">امسح الصور المحفوظة</button></div>
  <div class="note">الأوفلاين محفوظ على موبايلك بس. الرقم السري بيطلب في أول فتحة زي ما هو متعود، مش بيتشال.</div>`;
@@ -138,7 +138,7 @@ function playerPage2(i){
  const attN=Object.values(att).filter(a=>a.includes(i)).length;
  const last=ev[ev.length-1];
  const avg=ev.length?Math.round(ev.reduce((a,e)=>a+e.s.reduce((x,y)=>x+y,0)/e.s.length,0)/ev.length*20):0;
- const lc=p=>p>=80?'#159B72':p>=60?'#C9A227':'#D13B2E';
+ const lc=p=>p>=80?'#C0392B':p>=60?'#E8622F':'#D13B2E';
  const icons=[
   [ico('sheet',20),AR(attN),'حضور'],
   [ico('star',20),AR(ev.length),'تقييمات'],
@@ -150,7 +150,7 @@ function playerPage2(i){
   return `<div class="skr">${ringC(v,lc(v))}<small>${c}</small></div>`}).join('');
  const trend=ev.slice(-8).map((e,j)=>{
   const v=Math.round(e.s.reduce((a,x)=>a+x,0)/e.s.length*20);
-  return `<div style="display:grid;justify-items:center;gap:4px;flex:1"><div style="width:100%;max-width:26px;height:${Math.max(4,v*1.1)}px;background:${lc(v)};border-radius:8px 8px 3px 3px"></div><small style="font-size:9.5px;color:#788391">${esc(e.d.slice(5)||e.d)}</small></div>`}).join('');
+  return `<div style="display:grid;justify-items:center;gap:4px;flex:1"><div style="width:100%;max-width:26px;height:${Math.max(4,v*1.1)}px;background:${lc(v)};border-radius:8px 8px 3px 3px"></div><small style="font-size:9.5px;color:#B5A392">${esc(e.d.slice(5)||e.d)}</small></div>`}).join('');
  A.innerHTML=`<button class="back" onclick="location.hash='#/sheet'">← الحضور</button>`+hdr(esc(p.n),'تقييم اللاعب')+
  `<div class="card"><h2 class="sec">الأرقام</h2><div class="sticons">${icons}</div></div>
  <div class="card"><h2 class="sec">المهارات <small style="color:var(--mute);font-size:11px">(متوسط التقييمات)</small></h2><div class="skls">${skills}</div></div>
@@ -187,7 +187,7 @@ function pathSection(){
   const built=specs.filter(x=>x.href).length;
   return `<div class="lv"><h3><i>${AR(L.n)}</i> ${esc(L.t)}</h3><div class="subs">${esc(L.sub)}</div>
   <div class="tags">${L.links.filter((x,i)=>L.links.indexOf(x)===i).map(k=>{const s=(window.SPECDATA||[]).find(z=>z.k===k);const has=s&&s.href;return `<span class="tg2 ${has?'ok2':'pend'}">${esc(s?s.t:k)}${has?'':' · بيتبني'}</span>`}).join('')}</div>
-  <div style="display:flex;align-items:center;gap:10px;margin:6px 0"><div class="pb" style="flex:1"><i style="width:${pct}%"></i></div><small style="font:800 12px Cairo;color:#0E7C5C">${AR(dn)}/${AR(tot)}</small></div>
+  <div style="display:flex;align-items:center;gap:10px;margin:6px 0"><div class="pb" style="flex:1"><i style="width:${pct}%"></i></div><small style="font:800 12px Cairo;color:#8E2318">${AR(dn)}/${AR(tot)}</small></div>
   <div class="proj"><b>مشروع عملي على الملعب:</b> ${esc(L.proj)}</div></div>`;
  }).join('');
  return `<div class="sh" style="margin-top:24px"><span class="si">${illo('trophy')}</span><span><b>مسار التعلم · ٥ مستويات</b><small>دروس + تطبيقات + مشروع عملي لكل مستوى</small></span></div>`+items;
