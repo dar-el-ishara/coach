@@ -1,6 +1,6 @@
 /* illustrations: hand-drawn SVG set, navy line + green accent, soft tint plate */
 (function(){
-const N='#142B45',G='#159B72',T='#E9F4F0',W='#FFFFFF',GD='#C9A227';
+const N='#142B45',G='#C9A227',T='#F1F4F9',W='#FFFFFF',GD='#C9A227';
 const wrap=(inner,plate)=>`<svg viewBox="0 0 96 96" class="il" aria-hidden="true" focusable="false">${plate===false?'':`<rect x="3" y="3" width="90" height="90" rx="28" fill="${plate||T}"/>`}<g fill="none" stroke="${N}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
 const A=(inner)=>wrap(inner);
 const D={

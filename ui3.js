@@ -1,7 +1,7 @@
 /* v88 screens: drills pool, flashcards, load monitoring, portfolio, offline, player eval, learning path */
 (function(){
 const ring3=p=>{const s=52,r=21,c=2*Math.PI*r,off=c*(1-Math.min(100,Math.max(0,p))/100);
- return `<svg class="ring2" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#EEF1F4" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#159B72" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">${AR(Math.round(p))}٪</text></svg>`};
+ return `<svg class="ring2" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#EEF1F4" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#C9A227" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">${AR(Math.round(p))}٪</text></svg>`};
 const ringC=(p,col)=>{const s=52,r=21,c=2*Math.PI*r,off=c*(1-Math.min(100,Math.max(0,p))/100);
  return `<svg class="ring2" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#EEF1F4" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">${AR(Math.round(p))}</text></svg>`};
 const sh2=(ic,t,sub,href)=>{const L=href?`<button class="more" onclick="location.hash='${href}'">عرض الكل ‹</button>`:'';return `<div class="sh"><span class="si">${illo(ic)}</span><span><b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${L}</div>`};
@@ -11,7 +11,7 @@ function drillsPool(){
  const yrs=Object.keys(DATA||{}).sort().reverse();
  const rows=[];
  yrs.forEach(y=>(DATA[y].weeks||[]).forEach(w=>{const d=w.drill;if(!d)return;rows.push({y,n:w.n,d})}));
- const PH=[['main','رئيسي','#E9F4F0','#0E7C5C'],['warm','إحماء','#FDF3E2','#8A6D0A'],['game','لعب','#EEF1F6','#142B45']];
+ const PH=[['main','رئيسي','#EEF1F6','#142B45'],['warm','إحماء','#FDF3E2','#8A6D0A'],['game','لعب','#EEF1F6','#142B45']];
  const ptag=d=>{const sp=(d.session_part||'').toLowerCase();
   const ar=(d.session_part||'').match(/\(([^)]*)\)/);const nm=ar?ar[1]:d.session_part||'تمرين';
   if(sp.includes('warm')||sp.includes('إحماء'))return PH[1];
@@ -94,7 +94,7 @@ function loadPage(){
  const days=['السبت','الأحد','الاتنين','التلات','الأربع','الخميس','الجمعه'];
  const mic=LS.get('micro',[0,0,0,0,0,0,0]);
  const tot=mic.reduce((a,b)=>a+b,0),mx=Math.max(1,...mic);
- const bars=mic.map((v,i)=>`<div style="display:grid;justify-items:center;gap:4px;flex:1"><div style="width:100%;max-width:30px;height:${Math.max(4,v/mx*110)}px;background:${v>=mx*0.9?'#159B72':'#BFE3D6'};border-radius:8px 8px 3px 3px"></div><small style="font-size:10px;color:#788391">${days[i]}</small><b style="font:800 11px Cairo;color:var(--ink)">${AR(v)}</b></div>`).join('');
+ const bars=mic.map((v,i)=>`<div style="display:grid;justify-items:center;gap:4px;flex:1"><div style="width:100%;max-width:30px;height:${Math.max(4,v/mx*110)}px;background:${v>=mx*0.9?'#C9A227':'#DCE4F0'};border-radius:8px 8px 3px 3px"></div><small style="font-size:10px;color:#788391">${days[i]}</small><b style="font:800 11px Cairo;color:var(--ink)">${AR(v)}</b></div>`).join('');
  A.innerHTML=sh2('load','متابعة الأحمال','دقايق الحصص في الأسبوع')+
  `<div class="card"><h2 class="sec">أسبوعك الحالي</h2><div style="display:flex;align-items:flex-end;gap:6px;min-height:130px;margin:8px 0 4px">${bars}</div><div class="dchk" style="border:0;padding:6px 2px">إجمالي الأسبوع: <b>${AR(tot)} دقيقة</b> · متوسط ${AR(Math.round(tot/7))} د/يوم</div></div>
  <div class="card"><h2 class="sec">سجّل دقايق كل حصة</h2><p style="color:var(--mute);margin-top:0;font-size:13px">اكتب دقايق الحصة في اليوم ده (من ٠ لـ٢٤٠). بعد أسبوعين هتشوف الاتجاه.</p>
@@ -138,7 +138,7 @@ function playerPage2(i){
  const attN=Object.values(att).filter(a=>a.includes(i)).length;
  const last=ev[ev.length-1];
  const avg=ev.length?Math.round(ev.reduce((a,e)=>a+e.s.reduce((x,y)=>x+y,0)/e.s.length,0)/ev.length*20):0;
- const lc=p=>p>=80?'#159B72':p>=60?'#C9A227':'#D13B2E';
+ const lc=p=>p>=80?'#C9A227':p>=60?'#5B7FA6':'#D13B2E';
  const icons=[
   [ico('sheet',20),AR(attN),'حضور'],
   [ico('star',20),AR(ev.length),'تقييمات'],
@@ -187,7 +187,7 @@ function pathSection(){
   const built=specs.filter(x=>x.href).length;
   return `<div class="lv"><h3><i>${AR(L.n)}</i> ${esc(L.t)}</h3><div class="subs">${esc(L.sub)}</div>
   <div class="tags">${L.links.filter((x,i)=>L.links.indexOf(x)===i).map(k=>{const s=(window.SPECDATA||[]).find(z=>z.k===k);const has=s&&s.href;return `<span class="tg2 ${has?'ok2':'pend'}">${esc(s?s.t:k)}${has?'':' · بيتبني'}</span>`}).join('')}</div>
-  <div style="display:flex;align-items:center;gap:10px;margin:6px 0"><div class="pb" style="flex:1"><i style="width:${pct}%"></i></div><small style="font:800 12px Cairo;color:#0E7C5C">${AR(dn)}/${AR(tot)}</small></div>
+  <div style="display:flex;align-items:center;gap:10px;margin:6px 0"><div class="pb" style="flex:1"><i style="width:${pct}%"></i></div><small style="font:800 12px Cairo;color:#142B45">${AR(dn)}/${AR(tot)}</small></div>
   <div class="proj"><b>مشروع عملي على الملعب:</b> ${esc(L.proj)}</div></div>`;
  }).join('');
  return `<div class="sh" style="margin-top:24px"><span class="si">${illo('trophy')}</span><span><b>مسار التعلم · ٥ مستويات</b><small>دروس + تطبيقات + مشروع عملي لكل مستوى</small></span></div>`+items;

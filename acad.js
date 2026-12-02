@@ -3,11 +3,11 @@
 /* محرك الرسم المحسّن: ملعب بخطوط ومناطق وتوكنات واضحة. نفس أنواع العناصر القديمة + منطقة zone. */
 function drillSvg(g){
   const W=g.w||100,H=g.h||70;
-  const mid=g.mid?'<line x1="'+W/2+'" y1="2" x2="'+W/2+'" y2="'+(H-2)+'" stroke="#2F9E6A33" stroke-width=".6" stroke-dasharray="2 2"/><circle cx="'+W/2+'" cy="'+H/2+'" r="'+(H*0.14)+'" fill="none" stroke="#2F9E6A33" stroke-width=".6"/>':'';
-  let o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;border-radius:16px;background:linear-gradient(160deg,#EEF8F1,#DFF0E6);border:2px solid #2F9E6A" xmlns="http://www.w3.org/2000/svg">'
-   +'<defs><marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2F9E6A"/></marker>'
-   +'<marker id="ar2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1F7A4A"/></marker></defs>'
-   +'<rect x="2" y="2" width="'+(W-4)+'" height="'+(H-4)+'" fill="none" stroke="#2F9E6A" stroke-width=".8" stroke-dasharray="3 2" rx="2"/>'+mid;
+  const mid=g.mid?'<line x1="'+W/2+'" y1="2" x2="'+W/2+'" y2="'+(H-2)+'" stroke="#C9A22733" stroke-width=".6" stroke-dasharray="2 2"/><circle cx="'+W/2+'" cy="'+H/2+'" r="'+(H*0.14)+'" fill="none" stroke="#C9A22733" stroke-width=".6"/>':'';
+  let o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;border-radius:16px;background:linear-gradient(160deg,#F8F3E2,#F1E8CC);border:2px solid #C9A227" xmlns="http://www.w3.org/2000/svg">'
+   +'<defs><marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#C9A227"/></marker>'
+   +'<marker id="ar2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#C9A227"/></marker></defs>'
+   +'<rect x="2" y="2" width="'+(W-4)+'" height="'+(H-4)+'" fill="none" stroke="#C9A227" stroke-width=".8" stroke-dasharray="3 2" rx="2"/>'+mid;
   (g.items||[]).forEach(i=>{
     if(i.t==='cone')o+='<path d="M'+(i.x-2)+','+(i.y+2)+' L'+i.x+','+(i.y-3)+' L'+(i.x+2)+','+(i.y+2)+' z" fill="#c9a227" stroke="#8a6d0a" stroke-width=".3"/>';
     else if(i.t==='p')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="3.6" fill="#b3261e" stroke="#ffffff" stroke-width=".5"/><text x="'+i.x+'" y="'+(i.y+1.2)+'" font-size="3.4" fill="#ffffff" text-anchor="middle" font-family="Cairo">'+esc(i.l||'')+'</text>';
@@ -22,7 +22,7 @@ function drillSvg(g){
   });
   return o+'</svg>';
 }
-function drillCard(d,goals){const sm=/[٤-٦] ضد/.test((d.n||'')+(d.title||''))?'<div class="warn" style="margin:8px 0">للأطفال الأصغر من ٧ سنين: اتحاد الكرة الإنجليزي بيحدد ٣ ضد ٣ كحد أقصى (ملعب مُوصى بيه ١٥×١٠ م)، وFIFA بيستخدم ٢ ضد ٢ لتنمية المهارة في ٤-٨ سنين. قلّل الأعداد لو الفئة أصغر.</div>':'';return `<div class="card"><h2 class="sec">تطبيق ميداني: ${esc(d.title)}</h2>${drillSvg(d.g)}<small style="color:var(--mute)">● أخضر: لاعب · ● كحلي: مدافع أو خصم · ▲ ذهبي: قمع · سهم أخضر: اتجاه الحركة. رسم توضيحي مش بالمقياس.</small>${(goals&&goals.length)?`<div class="ok" style="margin-top:10px"><b>فوائد التمرين</b><div>${goals.map(g=>'• '+esc(g)).join('<br>')}</div></div>`:''}
+function drillCard(d,goals){const sm=/[٤-٦] ضد/.test((d.n||'')+(d.title||''))?'<div class="warn" style="margin:8px 0">للأطفال الأصغر من ٧ سنين: اتحاد الكرة الإنجليزي بيحدد ٣ ضد ٣ كحد أقصى (ملعب مُوصى بيه ١٥×١٠ م)، وFIFA بيستخدم ٢ ضد ٢ لتنمية المهارة في ٤-٨ سنين. قلّل الأعداد لو الفئة أصغر.</div>':'';return `<div class="card"><h2 class="sec">تطبيق ميداني: ${esc(d.title)}</h2>${drillSvg(d.g)}<small style="color:var(--mute)">● أحمر: لاعب · ● كحلي: مدافع أو خصم · ▲ ذهبي: قمع · سهم ذهبي: اتجاه الحركة. رسم توضيحي مش بالمقياس.</small>${(goals&&goals.length)?`<div class="ok" style="margin-top:10px"><b>فوائد التمرين</b><div>${goals.map(g=>'• '+esc(g)).join('<br>')}</div></div>`:''}
  ${sm}<div class="mini m1"><b>الأرقام (عدّلها حسب اللي عندك)</b><div>لاعبين: ${esc(d.n)} · مساحة: ${esc(d.area)} · وقت: ${esc(d.time)} · شدة: ${esc(d.int)} · راحة: ${esc(d.rest)}</div></div>
  <div class="lab" style="font-weight:800;margin-top:10px">طريقة التنفيذ</div>${ul(d.how)}<div class="lab" style="font-weight:800">تجنّب</div>${ul(d.err)}<div class="lab" style="font-weight:800">طوّر التمرين (أصعب)</div>${ul(d.up)}<div class="lab" style="font-weight:800">بسّط التمرين (أسهل)</div>${ul(d.down)}<small style="color:var(--mute)">${esc(d.note||'الأرقام تقديرية مني وليست من مصدر، وتتعدل حسب مستوى الأولاد.')}</small></div>`}
 window.ACAD=window.ACAD||{};

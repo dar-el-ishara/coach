@@ -2,9 +2,9 @@
 (function(){
 const S=6.35,OX=18,OY=16,PW=105,PH=68;
 const X=m=>(OX+m*S).toFixed(1),Y=m=>(OY+m*S).toFixed(1),R=m=>(m*S).toFixed(1);
-const HL='#ff5a3c',HLF='rgba(255,90,60,.38)',LN='#f4efe2',GR='#2f7d4a',GR2='#37895a';
+const HL='#ff5a3c',HLF='rgba(255,90,60,.38)',LN='#f4efe2',GR='#3E4C5C',GR2='#4A5A6B';
 function pitchBase(){
-  let s='<rect x="0" y="0" width="'+(OX*2+PW*S).toFixed(0)+'" height="'+(OY*2+PH*S).toFixed(0)+'" fill="#1d5a38"/>';
+  let s='<rect x="0" y="0" width="'+(OX*2+PW*S).toFixed(0)+'" height="'+(OY*2+PH*S).toFixed(0)+'" fill="#33404F"/>';
   for(let i=0;i<7;i++){s+='<rect x="'+X(i*PW/7)+'" y="'+Y(0)+'" width="'+R(PW/7)+'" height="'+R(PH)+'" fill="'+(i%2?GR2:GR)+'"/>'}
   return s;
 }
@@ -91,7 +91,7 @@ function goalSvg(part){
   const hp='stroke="'+HL+'" stroke-width="12" stroke-linecap="round" fill="none"';
   const np=part==='net'?'stroke="'+HL+'"':'stroke="rgba(244,239,226,.55)"';
   const post='stroke="'+(part==='post'||part==='all'&&0?HL:LN)+'"';
-  let s='<svg class="gsv" viewBox="0 0 360 200" role="img" aria-label="المرمى"><rect width="360" height="200" fill="#1d5a38"/><rect y="168" width="360" height="32" fill="#2f7d4a"/>';
+  let s='<svg class="gsv" viewBox="0 0 360 200" role="img" aria-label="المرمى"><rect width="360" height="200" fill="#33404F"/><rect y="168" width="360" height="32" fill="#3E4C5C"/>';
   for(let i=0;i<=12;i++){const x=60+i*20;s+='<line x1="'+x+'" y1="40" x2="'+x+'" y2="170" '+np+' stroke-width="1.6"/>'}
   for(let j=0;j<=6;j++){const y=40+j*21.6;s+='<line x1="60" y1="'+y+'" x2="300" y2="'+y+'" '+np+' stroke-width="1.6"/>'}
   s+='<line x1="60" y1="170" x2="60" y2="40" '+(part==='post'?hp:'stroke="'+LN+'" stroke-width="9" stroke-linecap="round"')+'/>';
