@@ -43,6 +43,8 @@ html[data-theme] .hb .nm small{color:var(--mute)}
 html[data-theme] .hg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 html[data-theme] .hc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;text-align:right;color:var(--ink);font-family:Cairo;min-height:128px;display:flex;flex-direction:column;justify-content:space-between}
 html[data-theme] .hc .e{font-size:38px;line-height:1;margin-bottom:10px}
+html[data-theme] .hc .e svg.il{width:46px;height:46px;display:block}
+html[data-theme] .hc.wide .e svg.il{width:38px;height:38px}
 html[data-theme] .hc b{display:block;font:800 18px Cairo;line-height:1.35}
 html[data-theme] .hc small{display:block;color:var(--mute);font:500 14px 'IBM Plex Sans Arabic',Cairo;margin-top:3px}
 html[data-theme] .hc:active{transform:scale(.97)}
