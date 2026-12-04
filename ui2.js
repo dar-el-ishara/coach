@@ -214,6 +214,6 @@ try{removeEventListener('hashchange',_route)}catch(e){}
 addEventListener('hashchange',window.route);
 window.startCard=()=>'';window.panel=()=>'';
 window.paintCrumb=()=>{};
-try{LS.set('theme','light');document.documentElement.setAttribute('data-theme','light');const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0B2545'}catch(e){}
+/* الثيم بيتحدد في ui4 من اللي المستخدم اختاره */
 setTimeout(()=>{try{window.route()}catch(e){}},0);
 })();

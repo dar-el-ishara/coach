@@ -1,0 +1,49 @@
+/* مظهر زجاجي داكن: كل القواعد تحت الوضع الداكن بس. الفاتح زي ما هو. */
+html:not([data-theme=light]) body{background-image:radial-gradient(70% 38% at 88% -4%,rgba(245,165,36,.20),transparent 70%),radial-gradient(55% 34% at -6% 26%,rgba(220,38,38,.13),transparent 70%),radial-gradient(60% 30% at 50% 108%,rgba(245,165,36,.10),transparent 70%)!important;background-attachment:fixed!important}
+html:not([data-theme=light]) .card,html:not([data-theme=light]) .hc,html:not([data-theme=light]) .bcard,html:not([data-theme=light]) .hb,html:not([data-theme=light]) .qs{background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:22px!important;box-shadow:0 14px 34px -18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html:not([data-theme=light]) .hb{background:linear-gradient(135deg,rgba(245,165,36,.20),rgba(220,38,38,.10) 60%,rgba(255,255,255,.03))!important}
+html:not([data-theme=light]) .hb .nm b{font-size:34px;color:#FFC857}
+html:not([data-theme=light]) .wk,html:not([data-theme=light]) .ps,html:not([data-theme=light]) .mini,html:not([data-theme=light]) .term{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important}
+html:not([data-theme=light]) #tabs{background:rgba(14,21,34,.78)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.12)!important;border-radius:24px 24px 0 0}
+html:not([data-theme=light]) #tabs .on,html:not([data-theme=light]) #tabs button.on{color:#FFB020!important}
+.qsg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.qs{padding:14px 10px;text-align:center;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.qs b{display:block;font-size:30px;line-height:1.1;color:#FFC857;font-family:Cairo}
+.qs small{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.qs i{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.qs i u{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:5px}
+#rolescr{position:fixed;inset:0;z-index:9999;overflow:auto;padding:26px 18px 30px;color:#F2F5FA;font-family:Cairo;background:radial-gradient(80% 40% at 80% 0%,rgba(245,165,36,.28),transparent 70%),radial-gradient(60% 40% at 0% 40%,rgba(220,38,38,.2),transparent 70%),#0A0F1A}
+#rolescr h1{font-size:28px;margin:34px 0 6px;text-align:center}
+#rolescr p{text-align:center;color:#9AA5B8;margin:0 0 22px}
+#rolescr .rl{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:16px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));color:#F2F5FA;font-family:Cairo;text-align:right;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#rolescr .rl .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#f59e0b,#ef4444)}
+#rolescr .rl b{display:block;font-size:18px}
+#rolescr .rl small{display:block;color:#9AA5B8;margin-top:3px;font-size:14px}
+#rolescr .rl.sel{border-color:#F5A524;box-shadow:0 0 0 2px #F5A52444}
+#rolescr .nt{font-size:13px;color:#9AA5B8;text-align:center;margin-top:12px}
+/* الوضع الفاتح: ألوان فاتحة حقيقية (أبيض دافي + كهرمان)، من غير أخضر */
+html[data-theme=light]{--bg:#F7F2E6;--card:#FFFFFF;--ink:#1B2233;--mute:#5E6778;--line:#E4DCC8;--hd:#1B2233;--navbg:#FFFFFF;--soft:#FBF6E8;--soft2:#FBF6E8;--tw:#FFF1CC;--em:#B45309;--em2:#B45309;--gold:#B45309;--num:#B45309;--ac:#B45309;--ab:#FFF1CC;--sky:#FBF6E8;--mint:#FBF6E8;--sun:#FFF1CC;--rose:#FDECEA;--lav:#FBF6E8;--navy:#FFFFFF;--navy2:#FBF6E8;--sh:#1B2233;color-scheme:light}
+html[data-theme=light] body{background-image:radial-gradient(70% 30% at 90% -4%,rgba(245,165,36,.22),transparent 70%)!important}
+html[data-theme=light] a{color:#B45309}
+html[data-theme=light] #tabs,html[data-theme=light] #tb{background:#FFFFFFEE!important;border-color:#E4DCC8!important}
+html[data-theme=light] .hb{background:linear-gradient(135deg,#FFE7B0,#FFF7E0)!important}
+html[data-theme=light] .hb .nm b,html[data-theme=light] .qs b{color:#B45309}
+html[data-theme=light] .card,html[data-theme=light] .hc,html[data-theme=light] .bcard,html[data-theme=light] .qs,html[data-theme=light] .wk{background:#fff!important;border:1px solid #E4DCC8!important;box-shadow:0 8px 20px -14px rgba(120,90,20,.35)!important}
+html[data-theme=light] .anim svg{border-color:#B45309!important}
+html[data-theme=light],html[data-theme=light] body{background-color:#F7F2E6!important}
+html[data-theme=light] body :is(h1,h2,h3,h4){color:#1B2233}
+html[data-theme=light] #tb :is(b,span,div,a,h1){color:#1B2233}
+html[data-theme=light] #tb .srch,html[data-theme=light] #tb input{background:#FBF6E8!important;color:#1B2233!important;border-color:#E4DCC8!important}
+html[data-theme=light] #tb button{background:#FBF6E8!important;color:#B45309!important;border-color:#E4DCC8!important}
+html[data-theme=light] .hb .nm{background:#fff!important}
+html[data-theme=light] .hb .nm small,html[data-theme=light] .hb p{color:#5E6778!important}
+html[data-theme=light] .back,html[data-theme=light] .btn.alt,html[data-theme=light] .chipb{background:#fff!important;color:#B45309!important;border-color:#E0C9A0!important}
+html[data-theme=light] #tabs button{color:#5E6778!important}
+html[data-theme=light] #tabs button.on{color:#B45309!important}
+html[data-theme=light] .hc,html[data-theme=light] .bcard,html[data-theme=light] .wk{color:#1B2233!important}
+html[data-theme=light] .hc b,html[data-theme=light] .bcard b,html[data-theme=light] .wk b{color:#1B2233!important}
+html[data-theme=light] .hc small,html[data-theme=light] .bcard small,html[data-theme=light] .wk small{color:#5E6778!important}
+html[data-theme=light] p,html[data-theme=light] li{color:#1B2233}
+html[data-theme=light] #app h1,html[data-theme=light] #app .hb h1,html[data-theme=light] #app .tx h1{color:#1B2233!important}
+html[data-theme=light] #app details,html[data-theme=light] #app summary{background:#fff!important;color:#1B2233!important;border-color:#E4DCC8!important}
+html[data-theme=light] #app summary b,html[data-theme=light] #app summary small{color:#1B2233!important}

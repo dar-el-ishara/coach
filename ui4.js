@@ -20,6 +20,6 @@ const TABS5=[['','home','الرئيسية'],['spec','grid','الأكاديمية
 const act=()=>{const k=(location.hash||'#/').replace(/^#\/?/,'').split('/')[0];if(k===''||k==='home')return '';if(k==='lib')return 'lib';if(k==='me')return 'me';if(k==='tools'||['plan','sheet','review','board','match','noeq','aid','water','study','field','train','drills','flash','load','portfolio','offline'].includes(k))return 'tools';return 'spec'};
 let busy=false;const fix=()=>{if(busy||!TB.children.length)return;const a=act();if(TB.dataset.k===a&&TB.children.length===TABS5.length)return;busy=true;TB.dataset.k=a;TB.innerHTML=TABS5.map(n=>`<button class="${n[0]===a?'on':''}" onclick="location.hash='#/${n[0]}'" aria-label="${n[2]}">${ico(n[1],23)}<span>${n[2]}</span></button>`).join('');busy=false};
 new MutationObserver(fix).observe(TB,{childList:true});addEventListener('hashchange',()=>setTimeout(fix,0));fix();})();
-try{LS.set('theme','dark');document.documentElement.setAttribute('data-theme','dark');const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0D131F'}catch(e){}
+try{const T=LS.get('theme','dark')==='light'?'light':'dark';LS.set('theme',T);document.documentElement.setAttribute('data-theme',T);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=T==='light'?'#0B2545':'#0D131F'}catch(e){}
 setTimeout(()=>{try{window.route()}catch(e){}},0);
 })();
