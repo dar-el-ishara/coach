@@ -72,15 +72,18 @@ async function start(){
     const chunk=ks.slice(i,i+20);
     let urls={};
     try{urls=await ASSET.signed(chunk)}catch(e){urls={}}
-    let got=0;
-    for(const k of chunk){
-      const u=urls[k];
-      if(!u)continue;
-      try{
-        const r=await fetch(u,{cache:'no-store'});
-        if(r.ok){const b=await r.blob();if(await putBlob(k,b)){got++;bytes+=b.size}}
-      }catch(e){}
-    }
+    let got=0,ci=0;
+    const worker=async()=>{
+      while(ci<chunk.length&&!PAUSE){
+        const k=chunk[ci++],u=urls[k];
+        if(!u)continue;
+        try{
+          const r=await fetch(u,{cache:'no-store'});
+          if(r.ok){const b=await r.blob();if(await putBlob(k,b)){got++;bytes+=b.size}}
+        }catch(e){}
+      }
+    };
+    await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
     if(!got&&!PAUSE){/* السيرفر ماردّش لينكات: نوقف بدل ما نلف على ٤٠٠ صورة من غير فايدة */
       const s=stat();s.total=ks.length;s.at=Date.now();setStat(s);RUNNING=false;ui();
       note('مش قادر أنزّل الصور دلوقتي. اتأكد من النت وادخل الكود تاني، وبعدين جرّب «نزّل الصور».');
