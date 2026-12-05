@@ -46,7 +46,7 @@ const _al=acadLesson;acadLesson=function(S,id,st){_al(S,id,st);const s=AS.get();
 function enhance(){const hs=[...A.querySelectorAll('h2.sec')].slice(0,18);if(!hs.length)return;hs.forEach((h,i)=>h.id='s'+i);
  try{const G=window.GEN||{},F=G.fig||{},mm=location.hash.match(/#\/acad\/([^\/]+)\/l\/([^\/]+)/);if(mm){const key=mm[1]+'/'+mm[2];hs.forEach((h,i)=>{const u=F[key+'#'+i];if(u&&!(h.nextElementSibling&&h.nextElementSibling.className==='lfig')){const f=document.createElement('figure');f.className='lfig';f.innerHTML='<img src="'+u+'" alt="" loading="lazy">';h.after(f)}})}}catch(e){}
  const box=document.createElement('div');box.className='toc';box.innerHTML=hs.map((h,i)=>`<button data-i="${i}">${esc(h.textContent.replace(/^[٠-٩0-9]+\.\s*/,''))}</button>`).join('');box.onclick=e=>{const b=e.target.closest('button');if(b)document.getElementById('s'+b.dataset.i).scrollIntoView({behavior:'smooth',block:'start'})};
- const first=A.querySelector('.card');if(first)first.after(box);
+ const wrap=document.createElement('div');wrap.className='tocwrap';wrap.appendChild(box);const first=A.querySelector('.card');if(first)first.after(wrap);
  if(!window.__rp){const d=document.createElement('div');d.id='rp';d.innerHTML='<i></i>';document.body.appendChild(d);window.__rp=d.firstChild;addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;window.__rp.style.width=(m>0&&/\/l\//.test(location.hash)?Math.min(100,scrollY*100/m):0)+'%'},{passive:true})}}
 
 /* ===== v21b: theme, charts, covers, board ===== */

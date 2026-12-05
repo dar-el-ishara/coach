@@ -255,3 +255,11 @@ html[data-theme] #app details{border-radius:14px!important}
 #app aside.curr,#app .curr,#app .lw{background:transparent!important;background-image:none!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;width:auto!important;max-width:none!important;position:static!important;float:none!important;display:block!important;min-height:0!important;height:auto!important}
 #app .mmxch small{white-space:nowrap;flex:none}
 #app .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* شريط تبويبات الدرس: يلتف بدل ما يتقطع */
+#app .toc{flex-wrap:wrap!important;overflow:visible!important;gap:6px!important;padding:2px 0 10px!important;justify-content:flex-start!important}
+#app .toc button{flex:0 1 auto!important;padding:4px 11px!important;font-size:12.5px!important;max-width:100%}
+/* شريط تبويبات الدرس: سحب أفقي مع إشارة */
+#app .tocwrap{position:sticky!important;top:0;z-index:20;display:flex!important;align-items:center;gap:2px;padding:4px 0 12px;margin:0 0 4px;background:linear-gradient(var(--bg) 76%,rgba(246,241,231,0))}
+#app .tocwrap::after{content:'';flex:none;width:10px;height:10px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(225deg);opacity:.9;margin-left:2px}
+#app .toc{position:static!important;flex:1 1 auto!important;min-width:0;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;padding:0!important;margin:0!important;background:none!important;-webkit-mask-image:linear-gradient(to left,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 88%,transparent 100%)}
+#app .toc button{flex:none!important;padding:4px 11px!important;font-size:12.5px!important;white-space:nowrap}

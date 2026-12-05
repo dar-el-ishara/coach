@@ -100,7 +100,7 @@ function findLesson(S,id){for(const lv of S.levels)for(const c of lv.chapters)fo
 
 function currHtml(S,cur,st){const all=allLessons(S),dn=all.filter(l=>st.done[l.id]).length;
  const chs=S.levels.map(lv=>lv.chapters.map(c=>{const d=c.lessons.filter(l=>st.done[l.id]).length;
-  return `<div class="mmxc"><div class="mmxch"><b>${esc(c.h.replace(/^الباب [^:]*: /,''))}</b><small>${LVL[lv.k][2]} · <span class="num">${AR(d)}/${AR(c.lessons.length)}</span></small></div>`+
+  return `<div class="mmxc"><div class="mmxch"><b>${esc(c.h.replace(/^الباب [^:]*: /,''))}</b><small>${LVL[lv.k][2]}</small></div>`+
    c.lessons.map((l,li)=>{const k=l.id===cur?'cur':st.done[l.id]?'dn':'td';const lk=isLocked(S,l.id);
     return `<a class="mmxi ${k}${lk?' lk':''}" href="#/acad/${S.id}/l/${l.id}"><u>${lk?'قفل':k==='cur'?'الآن':k==='dn'?'تم':AR(li+1)}</u><span>${esc(l.ar)}</span></a>`}).join('')+`</div>`}).join('')).join('');
  return `<div class="card mmx"><div class="mmxh"><b>منهج المادة</b><small>خلصت ${AR(dn)} من ${AR(all.length)} درس</small></div><div class="mmxl">${chs}</div></div>`}
