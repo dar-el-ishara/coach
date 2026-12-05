@@ -54,7 +54,7 @@ function qResults(q,cap){
  const s=String(q||'').trim().toLowerCase();
  if(s.length<2)return '';
  const hits=searchIndex().filter(x=>((x.t||'')+' '+(x.en||'')+' '+(x.s||'')).toLowerCase().indexOf(s)>=0).slice(0,cap||8);
- if(!hits.length)return `<div class="hres" data-ia="1"><div class="card" style="margin:0">مفيش نتيجة لـ«${esc(q)}». جرّب كلمة تانية زي «تمرير» أو «حارس» أو «حر».</div></div>`;
+ if(!hits.length)return `<div class="hres" data-ia="1"><div class="card" style="margin:0">لا توجد نتيجة لـ«${esc(q)}». جرّب كلمة أخرى مثل «تمرير» أو «حارس» أو «حر».</div></div>`;
  return `<div class="hres" data-ia="1">`+hits.map(x=>`<button data-ia="1" onclick="location.hash='${x.h}'"><span class="kt">${x.k}</span><b>${esc(x.t)}</b><em>‹</em></button>`).join('')+`</div>`;
 }
 function drillsPage(){
@@ -67,7 +67,7 @@ function drillsPage(){
   const s=String(q||'').trim().toLowerCase();
   const f=s?rows.filter(r=>((r.t+' '+r.ti+' '+r.en+' '+AR(r.y)+' '+r.y).toLowerCase().indexOf(s)>=0)):rows;
   document.getElementById('dcount').textContent=AR(f.length)+' تمرين';
-  document.getElementById('dl').innerHTML=f.length?f.map(r=>`<button class="drow" onclick="location.hash='#/train/${r.y}/${r.n}'"><img src="${drImg(r.t,r.y+'-'+r.n)}" alt="" loading="lazy"><span class="dtx"><b>${esc(r.t)}</b><small>${esc(r.ti)}</small><em>مواليد ${AR(r.y)} · أسبوع ${AR(r.n)}${r.mins?' · '+esc(r.mins)+' دقيقة':''}</em></span><i>‹</i></button>`).join(''):`<div class="card">مفيش تمرين بالكلمة دي. جرّب كلمة تانية.</div>`;
+  document.getElementById('dl').innerHTML=f.length?f.map(r=>`<button class="drow" onclick="location.hash='#/train/${r.y}/${r.n}'"><img src="${drImg(r.t,r.y+'-'+r.n)}" alt="" loading="lazy"><span class="dtx"><b>${esc(r.t)}</b><small>${esc(r.ti)}</small><em>مواليد ${AR(r.y)} · أسبوع ${AR(r.n)}${r.mins?' · '+esc(r.mins)+' دقيقة':''}</em></span><i>‹</i></button>`).join(''):`<div class="card">لا يوجد تمرين بهذه الكلمة. جرّب كلمة أخرى.</div>`;
  };
  draw('');
  const i=document.getElementById('dq');i.addEventListener('input',()=>draw(i.value));

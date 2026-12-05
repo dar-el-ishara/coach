@@ -74,10 +74,10 @@ function dayCard(s,big){
   const dn=isDone(s);
   const tr=trainFor(s.w);
   return `<div class="card" id="todaycard"><h2 class="sec">${big?'خطوة النهارده':'اليوم '+AR(s.n)}</h2>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><span class="hchip">الأسبوع ${AR(s.w)}</span><span class="hchip">يوم ${AR(s.n)} من ${AR(S().length)}</span>${dn?'<span class="hchip">خلص ✓</span>':''}</div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><span class="hchip">الأسبوع ${AR(s.w)}</span><span class="hchip">يوم ${AR(s.n)} من ${AR(S().length)}</span>${dn?'<span class="hchip">أُتمّ ✓</span>':''}</div>
    <p style="margin:0 0 10px;color:var(--mute);font-size:15px">النهارده ${AR(s.items.length)} بنود. افتحهم واحد واحد بالترتيب.</p>
    ${s.items.map(it=>itemRow(it,s.n)).join('')}
-   ${dn?'':`<button class="btn alt" style="width:100%;margin-top:8px" onclick="STUDY.toggle(${s.n});STUDY.render()">علّم إنك خلصت اليوم ده ✓</button>`}
+   ${dn?'':`<button class="btn alt" style="width:100%;margin-top:8px" onclick="STUDY.toggle(${s.n});STUDY.render()">علّم أنك أتممت هذا اليوم ✓</button>`}
    <div class="grid" style="margin-top:10px"><button class="back" onclick="location.hash='#/study/${Math.max(1,s.n-1)}'">← اليوم اللي فات</button><button class="back" onclick="location.hash='#/study/${Math.min(S().length,s.n+1)}'">اليوم اللي بعده →</button></div>
    <p style="margin:10px 0 0;color:var(--mute);font-size:13px">وحدة التدريب المقترحة للفئة ${tr.y} — لو فريقك فئة تانية افتح «المواد» وغيّرها، الأرقام مش إلزامية.</p>
   </div>`;
@@ -97,7 +97,7 @@ function page(sub){
   h+=`<div class="card"><p style="margin:0 0 10px;color:var(--mute)">الخطة بالترتيب: النمو والتطور الحركي (شهر ١–٢)، بعدها الميكانيكا والفحص (شهر ٣–٤)، بعدها التكتيك (شهر ٥–٦). كل يوم فيه بنود بتفتح على صفحتها جوه التطبيق: درس، إنجليزي، تمرين، وحدة تدريب، ورقة متابعة. ${AR(dn)} من ${AR(all.length)} يوم خلصت.</p><div class="pb"><i style="width:${p}%"></i></div></div>`;
   if(one)h+=dayCard(one,false);
   else if(cur)h+=dayCard(cur,true);
-  else h+=`<div class="card"><h2 class="sec">خلصت الخطة كلها</h2><p style="margin:0;color:var(--mute)">${AR(all.length)} يوم. راجع الأخطاء وامتحانات المستويات، وابدأ تدريب فريق حقيقي.</p></div>`;
+  else h+=`<div class="card"><h2 class="sec">أتممت الخطة كلها</h2><p style="margin:0;color:var(--mute)">${AR(all.length)} يوم. راجع الأخطاء وامتحانات المستويات، وابدأ تدريب فريق حقيقي.</p></div>`;
   const phases=[{from:1,to:6,ar:'الشهر ١–٢ · النمو والتطور الحركي'},{from:7,to:14,ar:'الشهر ٣–٤ · الميكانيكا والفحص'},{from:15,to:26,ar:'الشهر ٥–٦ · التكتيك وخطط اللعب'}];
   h+=phases.map(ph=>{const ws=WEEKS.filter(w=>w.w>=ph.from&&w.w<=ph.to);if(!ws.length)return '';
     const days=ws.reduce((a,w)=>a+w.days.length,0),dd=ws.reduce((a,w)=>a+w.days.filter(d=>{const s=S().find(x=>x.items===d.items);return s&&isDone(s)}).length,0);

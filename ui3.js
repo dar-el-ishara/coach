@@ -25,7 +25,7 @@ function drillsPool(){
    const steps=(window.GEN&&GEN.steps&&GEN.steps[key])||[];
    const thumb=steps.length?`<img class="dthumb" src="${steps[0]}" alt="" onerror="this.style.display='none'">`:`<span class="dthumb-ph">${illo('training')}</span>`;
    return `<button class="drow" onclick="location.hash='#/train/${r.y}/${r.n}'">${thumb}<span class="dtx"><span class="dtag" style="background:${t[2]};color:${t[3]}">${t[1]}</span><b>${esc(r.d.theme_ar)}</b><small>مواليد ${AR(r.y)} · أسبوع ${AR(r.n)} · ${esc(r.d.age_label||'')}</small></span><span class="dfav ${favs[key]?'on':''}" data-k="${key}" onclick="event.stopPropagation();ui3.fav('${key}')">${ico('heart',22)}</span><span class="dchev">‹</span></button>`;
-  }).join('')||'<div class="card" style="text-align:center;color:var(--mute)">مفيش تمارين مطابقة.</div>';
+  }).join('')||'<div class="card" style="text-align:center;color:var(--mute)">لا توجد تمارين مطابقة.</div>';
  };
  A.innerHTML=sh2('training','مسبح التمارين','كل التمارين بالفئة والنوع')+
  `<div class="fl" id="dy">${[['all','الكل']].concat(yrs.map(y=>[y,AR(y)])).map(([k,t])=>`<button data-y="${k}" class="${k===DF.y?'on':''}">${t}</button>`).join('')}</div>
@@ -52,7 +52,7 @@ function flashPage(){
  const T=allTerms(),known=LS.get('flash',{});
  const modeBtns=`<div class="fmodes"><button class="${FM.mode==='cards'?'on':''}" onclick="ui3.fmode('cards')">بطاقات</button><button class="${FM.mode==='quiz'?'on':''}" onclick="ui3.fmode('quiz')">اختبار اختيار</button></div>`;
  let inner='';
- if(!T.length)inner='<div class="card">المصطلحات بتحمّل من السيرفر. جرّب تاني بعد ثانية.</div>';
+ if(!T.length)inner='<div class="card">تُحمَّل المصطلحات من الخادم. أعد المحاولة بعد لحظة.</div>';
  else if(FM.mode==='cards'){
   const t=T[FM.i%T.length],n=Object.keys(known).length;
   inner=`<div class="fstat">${ring3(Math.round(n*100/T.length))}<span>عارف ${NZ(n)} من ${AR(T.length)}</span><span style="margin-inline-start:auto">${AR(FM.i%T.length+1)} / ${AR(T.length)}</span></div>
@@ -69,7 +69,7 @@ function flashPage(){
   ${FM.pick>=0?`<div class="fgood">${FM.pick===q.a?'أحسنت! ✓':'غلط. الصح: '+esc(q.o[q.a])}</div>`:''}
   <div class="fq">${q.o.map((o,j)=>`<button class="qo ${FM.pick===j?(j===q.a?'on-ok':'on-no'):''}" onclick="ui3.pick(${j})" ${FM.pick>=0?'disabled':''}>${AR(j+1)}. ${esc(o)}</button>`).join('')}</div>
   ${FM.pick>=0?`<button class="btn" style="width:100%;margin-top:10px" onclick="ui3.nextq()">${FM.qi+1<FM.qs.length?'السؤال اللي بعده':'النتيجة'}</button>`:''}`;
-  if(FM.qi>=FM.qs.length){inner=`<div class="card" style="text-align:center;padding:26px"><div style="margin-bottom:10px">${ring3(Math.round(FM.score*100/FM.qs.length))}</div><h3 style="font:800 18px Cairo;color:var(--ink)">${AR(FM.score)} من ${AR(FM.qs.length)}</h3><p style="color:var(--mute)">${FM.score>=7?'كويس جدًا. كمّل!':'راجع البطاقات وجرّب تاني.'}</p><button class="btn" onclick="ui3.fmode('quiz')">اختبار جديد</button></div>`}
+  if(FM.qi>=FM.qs.length){inner=`<div class="card" style="text-align:center;padding:26px"><div style="margin-bottom:10px">${ring3(Math.round(FM.score*100/FM.qs.length))}</div><h3 style="font:800 18px Cairo;color:var(--ink)">${AR(FM.score)} من ${AR(FM.qs.length)}</h3><p style="color:var(--mute)">${FM.score>=7?'كويس جدًا. كمّل!':'راجع البطاقات ثم أعد المحاولة.'}</p><button class="btn" onclick="ui3.fmode('quiz')">اختبار جديد</button></div>`}
  }
  A.innerHTML=sh2('flash','مذاكرة المصطلحات',(T.length?AR(T.length)+' مصطلح · ':'')+'بطاقات واختبار')+modeBtns+inner;
  scrollTo(0,0);
@@ -114,7 +114,7 @@ function portfolioPage(){
  A.innerHTML=sh2('trophy','ملف المدرب','إنجازاتك وشهاداتك')+
  `<div class="card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFFBEC,#FFFFFF)"><span class="av" style="width:60px;height:60px;border-radius:18px;display:grid;place-items:center;overflow:hidden">${(window.GEN&&GEN.profile)?`<img src="${GEN.profile}" style="width:100%;height:100%;object-fit:cover" alt="">`:ico('user',28)}</span><span><b style="font:800 17px Cairo;display:block">${esc((window.GEN&&GEN.name)||'محمد علي')}</b><small style="color:var(--mute);font-size:20px">${NZ(done)} من ${AR(tot)} درس · ${NZ(ex.length)} امتحان</small></span><span style="margin-inline-start:auto">${ring3(tot?Math.round(done*100/tot):0)}</span></div>
  <div class="card"><h2 class="sec">تقدّم المواد</h2>${subj}</div>
- <div class="card"><h2 class="sec">الشهادات والامتحانات</h2>${ex.length?ex.map(([k,v])=>`<div class="lrow"><b>${esc(k)}</b><span class="lm" style="background:#FBF5E4;color:#b45309">${AR(v.s)} من ${AR(v.t)}</span></div>`).join(''):'<p style="color:var(--mute)">لسه مفيش امتحانات. خلّص دروس أي مادة وادخل امتحان المستوى عشان تطلعلك شهادة.</p>'}<p style="color:var(--mute);font-size:12.5px;margin:8px 0 0">الشهادات داخلية من التطبيق ومش اعتماد رسمي.</p></div>
+ <div class="card"><h2 class="sec">الشهادات والامتحانات</h2>${ex.length?ex.map(([k,v])=>`<div class="lrow"><b>${esc(k)}</b><span class="lm" style="background:#FBF5E4;color:#b45309">${AR(v.s)} من ${AR(v.t)}</span></div>`).join(''):'<p style="color:var(--mute)">لا توجد اختبارات بعد. أتمم دروس أي مادة ثم أدِّ اختبار المستوى لتظهر لك شهادة.</p>'}<p style="color:var(--mute);font-size:12.5px;margin:8px 0 0">الشهادات داخلية من التطبيق ومش اعتماد رسمي.</p></div>
  <div class="card"><h2 class="sec">الأدوات</h2><div class="dchk" style="border:0;padding:6px 2px">لاعبين: <b>${AR(LS.get('players',[]).length)}</b> · خطط حصص محفوظة: <b>${AR(LS.get('plans',[]).length)}</b> · مراجعات: <b>${AR(LS.get('rev',[]).length)}</b></div></div>`;
  scrollTo(0,0);
 }
@@ -123,8 +123,8 @@ function offlinePage(){
  const s=window.OFF?OFF.stat():{done:0,total:0};
  const p=s.total?Math.round(s.done*100/s.total):0;
  A.innerHTML=sh2('offline','المكتبة الأوفلاين','المذاكرة من غير نت')+
- `<div class="card" style="text-align:center;padding:20px"><div style="margin:6px auto 10px">${ring3(p)}</div><h3 style="font:800 16px Cairo;color:var(--ink);margin:0 0 4px">صور الدروس على الموبايل</h3><p style="color:var(--mute);font-size:13px;margin:0 0 12px">${s.done?('محفوظ '+AR(s.done)+' من '+AR(s.total||0)+' صورة (حوالي '+AR(OFF.mb())+' ميجا).'):'لسه مفيش صور محفوظة. نزّلها مرة واحدة وبعدها الدروس بتفتح من غير نت.'}</p>
- <button class="btn" id="odl" style="width:100%">${(s.done&&s.total&&s.done>=s.total)?'تحديث الصور':'نزّل الصور دلوقتي'}</button>
+ `<div class="card" style="text-align:center;padding:20px"><div style="margin:6px auto 10px">${ring3(p)}</div><h3 style="font:800 16px Cairo;color:var(--ink);margin:0 0 4px">صور الدروس على الموبايل</h3><p style="color:var(--mute);font-size:13px;margin:0 0 12px">${s.done?('محفوظ '+AR(s.done)+' من '+AR(s.total||0)+' صورة (حوالي '+AR(OFF.mb())+' ميجا).'):'لا توجد صور محفوظة بعد. نزّلها مرة واحدة، وبعدها تُفتح الدروس دون إنترنت.'}</p>
+ <button class="btn" id="odl" style="width:100%">${(s.done&&s.total&&s.done>=s.total)?'تحديث الصور':'نزّل الصور الآن'}</button>
  <button class="btn alt" id="oclear" style="width:100%;margin-top:8px">امسح الصور المحفوظة</button></div>
  <div class="note">الأوفلاين محفوظ على موبايلك بس. التطبيق بيفتح على طول من غير كود ولا رقم سري.</div>`;
  document.getElementById('odl').onclick=()=>{try{OFF.start()}catch(e){}location.hash='#/offline'};
@@ -155,8 +155,8 @@ function playerPage2(i){
  `<div class="card"><h2 class="sec">الأرقام</h2><div class="sticons">${icons}</div></div>
  <div class="card"><h2 class="sec">المهارات <small style="color:var(--mute);font-size:11px">(متوسط التقييمات)</small></h2><div class="skls">${skills}</div></div>
  ${ev.length?`<div class="card"><h2 class="sec">الاتجاه</h2><div style="display:flex;align-items:flex-end;gap:6px;min-height:120px">${trend}</div></div>`:''}
- <div class="card"><h2 class="sec">تقييم جديد</h2><p style="color:var(--mute);margin-top:0">من ١ (محتاج شغل) لـ٥ (ممتاز). قارن اللاعب بنفسه مش بغيره.</p>${CRIT.map((c,k)=>`<div class="rate"><b>${c}</b><div class="stars" data-k="${k}">${[1,2,3,4,5].map(n=>`<button data-n="${n}">${AR(n)}</button>`).join('')}</div></div>`).join('')}<textarea id="nt" class="srch" rows="3" placeholder="ملاحظة (اختياري)"></textarea><button class="btn" id="sv" style="width:100%">حفظ التقييم</button></div>
- <div class="card"><h2 class="sec">التقييمات السابقة</h2>${ev.length?[...ev].reverse().map(e=>`<div class="mini m2"><b>${esc(e.d)}</b>${CRIT.map((c,k)=>`${c}: ${AR(e.s[k]||0)}`).join(' · ')}${e.t?`<br>${esc(e.t)}`:''}</div>`).join(''):'<p class="soon">مفيش تقييمات.</p>'}<button class="back" id="del" style="margin-top:10px;color:#c8102e">حذف اللاعب</button></div>`;
+ <div class="card"><h2 class="sec">تقييم جديد</h2><p style="color:var(--mute);margin-top:0">من ١ (يحتاج عملًا) إلى ٥ (ممتاز). قارن اللاعب بنفسه لا بغيره.</p>${CRIT.map((c,k)=>`<div class="rate"><b>${c}</b><div class="stars" data-k="${k}">${[1,2,3,4,5].map(n=>`<button data-n="${n}">${AR(n)}</button>`).join('')}</div></div>`).join('')}<textarea id="nt" class="srch" rows="3" placeholder="ملاحظة (اختياري)"></textarea><button class="btn" id="sv" style="width:100%">حفظ التقييم</button></div>
+ <div class="card"><h2 class="sec">التقييمات السابقة</h2>${ev.length?[...ev].reverse().map(e=>`<div class="mini m2"><b>${esc(e.d)}</b>${CRIT.map((c,k)=>`${c}: ${AR(e.s[k]||0)}`).join(' · ')}${e.t?`<br>${esc(e.t)}`:''}</div>`).join(''):'<p class="soon">لا توجد تقييمات.</p>'}<button class="back" id="del" style="margin-top:10px;color:#c8102e">حذف اللاعب</button></div>`;
  const sc=[0,0,0,0,0];
  document.querySelectorAll('.stars').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+g.dataset.k;sc[k]=+b.dataset.n;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n===sc[k]))}));
  document.getElementById('sv').onclick=()=>{if(sc.some(x=>!x)){alert('اختار تقييم لكل بند');return}p.ev=p.ev||[];p.ev.push({d:today(),s:[...sc],t:document.getElementById('nt').value.trim()});LS.set('players',P);playerPage2(i)};
@@ -174,7 +174,7 @@ const LEVELS=[
  {n:4,t:'تدريب الأطفال والناشئين',sub:'مراحل النمو · تصميم الحصص · تعليم المهارات · التعامل النفسي',links:['growth','training','tactics','psych'],
   proj:'صمم حصة كاملة لفئة واحدة (مثال: ٢٠١٥) تراعي التركيز واللعب، واكتب ملاحظات بعدها: مين اتشتت؟ مين استمتع؟ وإيه اللي هتغيّره المرة الجاية؟'},
  {n:5,t:'الاحتراف',sub:'التخطيط الموسمي · إدارة الفريق · التقييم · القيادة · تحليل المباريات',links:['load','admin','testing','lead','analysis'],
-  proj:'حط خطة شهر كامل: عدد الحصص، موضوع كل حصة، طريقة تقييم اللاعبين، واجتماع قصير مع الأهالي، وسجّلها في ملفك.'}
+  proj:'ضع خطة شهر كامل: عدد الحصص، موضوع كل حصة، طريقة تقييم اللاعبين، واجتماع قصير مع الأهالي، وسجّلها في ملفك.'}
 ];
 function pathSection(){
  const st=AS.get(),subs=Object.values(window.ACAD||{});

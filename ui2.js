@@ -15,7 +15,7 @@ const SPEC=[
  {k:'injury',t:'إصابات الملاعب',s:'أنواع الإصابات والوقاية',il:'injuries',href:'#/acad/s6'},
  {k:'rehab',t:'التأهيل الرياضي',s:'الرجوع للملعب بأمان',il:'rehab',href:'#/acad/s11'},
  {k:'firstaid',t:'الإسعافات الأولية',s:'اللي تعمله لحد ما الإسعاف يوصل',il:'aid',href:'#/acad/s7'},
- {k:'nutrition',t:'التغذية الرياضية',s:'المايه والأكل والحر والنوم',il:'nutrition',href:'#/water'},
+ {k:'nutrition',t:'التغذية الرياضية',s:'الماء والغذاء والحرارة والنوم',il:'nutrition',href:'#/water'},
  {k:'analysis',t:'تحليل الأداء',s:'قراءة المباراة واللاعب',il:'analysis',href:'#/acad/s13'},
  {k:'testing',t:'الاختبارات والقياسات',s:'اختبارات اللياقة والمتابعة',il:'tests',href:'#/acad/s12'},
  {k:'admin',t:'إدارة الأكاديميات',s:'حضور، تقييم، تنظيم',il:'management',href:'#/acad/s14'},
@@ -68,9 +68,9 @@ function home2(){
 function notif(){
  const g=stats2(),st=g.st,ex=Object.entries(st.exam||{});
  const rows=[
-  ['trophy','تقدّمك','خلّصت '+AR(g.done)+' من '+AR(g.tot)+' درس ('+AR(g.p)+'٪)'],
+  ['trophy','تقدّمك','أتممت '+AR(g.done)+' من '+AR(g.tot)+' درس ('+AR(g.p)+'٪)'],
   ['book','المحفوظات',AR(g.saved)+' درس محفوظ'],
-  ['tests','الامتحانات',ex.length?AR(ex.length)+' نتيجة محفوظة':'لسه مفيش امتحان'],
+  ['tests','الامتحانات',ex.length?AR(ex.length)+' نتيجة محفوظة':'لم يُؤدَّ أي اختبار بعد'],
   ['grid','التخصصات',AR(SPEC.filter(x=>x.href).length)+' تخصص فيهم محتوى، والباقي بيتكتب من كتبك']
  ].map(([ic,t,s])=>`<div class="n"><i>${illo(ic)}</i><div><b>${t}</b><small>${s}</small></div></div>`).join('');
  document.body.appendChild(d);
