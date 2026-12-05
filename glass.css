@@ -263,3 +263,7 @@ html[data-theme] #app details{border-radius:14px!important}
 #app .tocwrap::after{content:'';flex:none;width:10px;height:10px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(225deg);opacity:.9;margin-left:2px}
 #app .toc{position:static!important;flex:1 1 auto!important;min-width:0;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;padding:0!important;margin:0!important;background:none!important;-webkit-mask-image:linear-gradient(to left,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 88%,transparent 100%)}
 #app .toc button{flex:none!important;padding:4px 11px!important;font-size:12.5px!important;white-space:nowrap}
+/* أربع تبويبات بس، كاملة على ٣٦٠، بدون سحب */
+#app .tocwrap::after{display:none!important}
+#app .toc{overflow:visible!important;flex-wrap:wrap!important;-webkit-mask-image:none!important;mask-image:none!important;gap:6px!important}
+#app .toc button{flex:0 1 auto!important;max-width:100%!important}
