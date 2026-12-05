@@ -235,3 +235,23 @@ html[data-theme] #app .btn.alt{background:var(--chip)!important;color:var(--ink)
 body.hasoff #app{padding-bottom:190px!important}
 html[data-theme] #app details,html[data-theme] #app summary,.card details{outline:0!important;border:1px solid var(--line)!important;box-shadow:none!important}
 html[data-theme] #app details{border-radius:14px!important}
+/* منهج المادة: بلوك جديد بالكامل، مش details */
+#app .mmx{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:14px!important;margin:10px 0!important;outline:0!important;box-shadow:none!important}
+#app .mmxh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+#app .mmxh b{color:var(--pri)!important;font-size:1.1rem}
+#app .mmxh small{color:var(--mut)!important;font-size:13px}
+#app .mmxl{display:flex;flex-direction:column;gap:10px}
+#app .mmxc{display:flex;flex-direction:column;gap:2px}
+#app .mmxch{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 0 2px}
+#app .mmxch b{color:var(--acc)!important;font-size:15px}
+#app .mmxch small{color:var(--mut)!important;font-size:12.5px}
+#app .mmxi{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;text-decoration:none;color:var(--ink)!important;font-size:14.5px;line-height:1.5}
+#app .mmxi u{text-decoration:none;flex:none;min-width:34px;font-size:11.5px;color:var(--mut)!important;text-align:center;border:1px solid var(--line);border-radius:999px;padding:1px 4px}
+#app .mmxi.cur{background:var(--chip)!important;color:var(--pri)!important;font-weight:700}
+#app .mmxi.cur u{color:var(--pri)!important;border-color:var(--pri)}
+#app .mmxi.dn u{color:var(--ok)!important;border-color:var(--ok)}
+#app .mmxi.lk{opacity:.55}
+/* حاوية المنهج القديمة (aside.curr) */
+#app aside.curr,#app .curr,#app .lw{background:transparent!important;background-image:none!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;width:auto!important;max-width:none!important;position:static!important;float:none!important;display:block!important;min-height:0!important;height:auto!important}
+#app .mmxch small{white-space:nowrap;flex:none}
+#app .num{direction:ltr;unicode-bidi:isolate;display:inline-block}

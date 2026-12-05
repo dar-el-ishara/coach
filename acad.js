@@ -99,7 +99,11 @@ function acadSubject(S,lv,st){
 function findLesson(S,id){for(const lv of S.levels)for(const c of lv.chapters)for(const l of c.lessons)if(l.id===id)return[l,lv,c];return[]}
 
 function currHtml(S,cur,st){const all=allLessons(S),dn=all.filter(l=>st.done[l.id]).length;
- return `<details><summary><b>منهج المادة</b><small>${AR(dn)} من ${AR(all.length)} درس</small></summary>${S.levels.map(lv=>lv.chapters.map(c=>{const d=c.lessons.filter(l=>st.done[l.id]).length;return `<div class="cch"><h4>${esc(c.h.replace(/^الباب [^:]*: /,''))}<small>${LVL[lv.k][2]} · ${AR(d)}/${AR(c.lessons.length)}</small></h4>${c.lessons.map(l=>{const k=l.id===cur?'cur':st.done[l.id]?'dn':'td';const lk=isLocked(S,l.id);return `<a class="cl ${k}${lk?' lk':''}" href="#/acad/${S.id}/l/${l.id}"><u>${lk?'🔒':k==='cur'?'●':k==='dn'?'✓':'○'}</u><span>${esc(l.ar)}</span><em>${lk?'مقفول':k==='cur'?'الحالي':k==='dn'?'خلصت':'لسه'}</em></a>`}).join('')}</div>`}).join('')).join('')}</details>`}
+ const chs=S.levels.map(lv=>lv.chapters.map(c=>{const d=c.lessons.filter(l=>st.done[l.id]).length;
+  return `<div class="mmxc"><div class="mmxch"><b>${esc(c.h.replace(/^الباب [^:]*: /,''))}</b><small>${LVL[lv.k][2]} · <span class="num">${AR(d)}/${AR(c.lessons.length)}</span></small></div>`+
+   c.lessons.map((l,li)=>{const k=l.id===cur?'cur':st.done[l.id]?'dn':'td';const lk=isLocked(S,l.id);
+    return `<a class="mmxi ${k}${lk?' lk':''}" href="#/acad/${S.id}/l/${l.id}"><u>${lk?'قفل':k==='cur'?'الآن':k==='dn'?'تم':AR(li+1)}</u><span>${esc(l.ar)}</span></a>`}).join('')+`</div>`}).join('')).join('');
+ return `<div class="card mmx"><div class="mmxh"><b>منهج المادة</b><small>خلصت ${AR(dn)} من ${AR(all.length)} درس</small></div><div class="mmxl">${chs}</div></div>`}
 function acadLesson(S,id,st){
  const[l,lv,ch]=findLesson(S,id);if(!l)return acadSubject(S,'b',st);
  if(isLocked(S,id)){const o=lockOrder(S),i=o.findIndex(x=>x[1].id===id),pv=o[i-1][1];
