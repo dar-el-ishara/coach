@@ -103,7 +103,7 @@ function page(sub){
     const days=ws.reduce((a,w)=>a+w.days.length,0),dd=ws.reduce((a,w)=>a+w.days.filter(d=>{const s=S().find(x=>x.items===d.items);return s&&isDone(s)}).length,0);
     return `<div class="card"><h2 class="sec">${esc(ph.ar)}</h2><small style="color:var(--mute)">${AR(dd)} من ${AR(days)} يوم · ${AR(ws.length)} أسبوع</small>${ws.map(w=>weekBlock(w,cur)).join('')}</div>`}).join('');
   h+=`<div class="card"><h2 class="sec">إزاي تستخدم الخطة</h2><p style="margin:0;color:var(--mute);font-size:15px">يوم واحد في اليوم كفاية: الدرس ١٥–٢٠ دقيقة، والتمرين بتطبّقه في أول حصة. لو فاتك يوم، كمّل من اللي وقفت عنده — الخطة مش امتحان. علامة الدرس بتتحط لوحدها لما تخلّص اختباره، والباقي بتعلّمه بنفسك.</p></div>`;
-  h+=`<div class="card"><h2 class="sec">الفراغات</h2><p style="margin:0;color:var(--mute);font-size:15px">الخطة دي فيها اللي مبني فعلًا: نمو وتطور حركي، ميكانيكا وفحص، تكتيك. علم النفس الرياضي لسه مش مبني كمادة، فمش موجود في الخطة — هيتضاف هنا لما يتبني بمصادره. باقي المواد الستاشر نفس الكلام.</p></div>`;
+  h+=`<div class="card"><h2 class="sec">الفراغات</h2><p style="margin:0;color:var(--mute);font-size:15px">الخطة دي بتمشي على تلات مواد بالترتيب: نمو وتطور حركي، ميكانيكا وفحص، تكتيك — لأن دي اللي بتتدرّس الأول. باقي الأربعتاشر مادة موجودة كاملة في «المواد» وبتتفتح منها على طول، وهتدخل الخطة بالترتيب بعد ما تخلص التلاتة.</p></div>`;
   A.innerHTML=h;scrollTo(0,0);
   navRender('lib');
 }

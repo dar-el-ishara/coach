@@ -1,12 +1,12 @@
 /* v65: بنية بسيطة — الرئيسية ٧ أقسام كبيرة، شريط سفلي ٤ تابات، رجوع واحد ثابت، من غير مسار ولا قائمة مليانة. */
 window.IA=(function(){
 const SEC7=[
- {k:'train',ic:'train',t:'التدريب',s:'١٢ فئة · ٩٢ أسبوع',h:'#/train',g1:'#b3261e',g2:'#c0392b'},
- {k:'plan',ic:'star',t:'خطة النهارده',s:'٦ شهور · يوم بيوم',h:'#/study',g1:'#2a241f',g2:'#1d4ed8'},
- {k:'acad',ic:'subj',t:'المواد',s:'٣ مواد · ٩١ درس',h:'#/acad',g1:'#8c4a15',g2:'#e8622f'},
- {k:'tools',ic:'tools2',t:'أدوات الحصة',s:'حضور · تحضير · لوحة',h:'#/tools',g1:'#6d28d9',g2:'#8b5cf6'},
- {k:'en',ic:'terms',t:'الإنجليزي',s:'٩٦ عبارة',h:'#/en',g1:'#8a6d0a',g2:'#c9a227'},
- {k:'terms',ic:'lib',t:'المصطلحات',s:'قاموس الكورة',h:'#/terms',g1:'#8c4a15',g2:'#0ea5e9'},
+ {k:'train',ic:'train',t:'التدريب',s:'١٢ فئة · ٩٢ أسبوع',h:'#/train',g1:'#c8102e',g2:'#c8102e'},
+ {k:'plan',ic:'star',t:'خطة النهارده',s:'٦ شهور · يوم بيوم',h:'#/study',g1:'#1f2328',g2:'#1d4ed8'},
+ {k:'acad',ic:'subj',t:'المواد',s:'٣ مواد · ٩١ درس',h:'#/acad',g1:'#b45309',g2:'#c8102e'},
+ {k:'tools',ic:'tools2',t:'أدوات الحصة',s:'حضور · تحضير · لوحة',h:'#/tools',g1:'#6d28d9',g2:'#9a3412'},
+ {k:'en',ic:'terms',t:'الإنجليزي',s:'٩٦ عبارة',h:'#/en',g1:'#b45309',g2:'#d97706'},
+ {k:'terms',ic:'lib',t:'المصطلحات',s:'قاموس الكورة',h:'#/terms',g1:'#b45309',g2:'#0ea5e9'},
  {k:'me',ic:'user',t:'حسابي',s:'بياناتك · القفل · الصور',h:'#/me',g1:'#334155',g2:'#475569'}
 ];
 function secCard(x){
@@ -35,12 +35,12 @@ function bindHome(){
  i.addEventListener('keydown',e=>{if(e.key==='Enter'){const v=i.value.trim();if(v.length>1)location.hash='#/q/'+encodeURIComponent(v)}});
 }
 const HOME6=[
- {ic:'train',t:'التدريب حسب سنة الميلاد',s:'١٢ فئة · حصة أسبوع بأسبوع',h:'#/train',g1:'#b3261e',g2:'#c0392b'},
- {ic:'ball',t:'التمارين',s:'كل التمارين مجمّعة · دوّر ودوس',h:'#/drills',g1:'#8c4a15',g2:'#0ea5e9'},
- {ic:'grow',t:'النمو الحركي',s:'الطفل بيكبر إزاي · تناسق وتوازن',h:'#/grow',g1:'#6d28d9',g2:'#8b5cf6'},
- {ic:'drop',t:'الفسيولوجيا والتعب',s:'الماية والحر · التعب والراحة',h:'#/tired',g1:'#b45309',g2:'#f59e0b'},
+ {ic:'train',t:'التدريب حسب سنة الميلاد',s:'١٢ فئة · حصة أسبوع بأسبوع',h:'#/train',g1:'#c8102e',g2:'#c8102e'},
+ {ic:'ball',t:'التمارين',s:'كل التمارين مجمّعة · دوّر ودوس',h:'#/drills',g1:'#b45309',g2:'#0ea5e9'},
+ {ic:'grow',t:'النمو الحركي',s:'الطفل بيكبر إزاي · تناسق وتوازن',h:'#/grow',g1:'#6d28d9',g2:'#9a3412'},
+ {ic:'drop',t:'الفسيولوجيا والتعب',s:'الماية والحر · التعب والراحة',h:'#/tired',g1:'#b45309',g2:'#d97706'},
  {ic:'psy',t:'علم النفس',s:'الأطفال وأولياء الأمور',h:'#/psy',g1:'#be123c',g2:'#f43f5e'},
- {ic:'terms',t:'المصطلحات',s:'قاموس الكورة عربي وإنجليزي',h:'#/terms',g1:'#8a6d0a',g2:'#c9a227'}
+ {ic:'terms',t:'المصطلحات',s:'قاموس الكورة عربي وإنجليزي',h:'#/terms',g1:'#b45309',g2:'#d97706'}
 ];
 const CHIPS=[{t:'المواد',h:'#/acad'},{t:'خطة النهارده',h:'#/study'},{t:'أدوات الحصة',h:'#/tools'},{t:'الإنجليزي',h:'#/en'},{t:'مكتبتي',h:'#/lib'},{t:'حسابي',h:'#/me'}];
 function searchIndex(){
@@ -167,7 +167,7 @@ function boot(){
  const css=document.createElement('style');
  css.textContent=`
  .secgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}
- .sectile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:122px;padding:15px 14px;border:0;border-radius:22px;background:linear-gradient(150deg,var(--g1),var(--g2));color:#fff;font-family:Cairo;text-align:right;box-shadow:0 12px 26px -16px #1c1a1777;cursor:pointer}
+ .sectile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:122px;padding:15px 14px;border:0;border-radius:22px;background:linear-gradient(150deg,var(--g1),var(--g2));color:#fff;font-family:Cairo;text-align:right;box-shadow:0 12px 26px -16px #1f232877;cursor:pointer}
  .sectile:active{transform:scale(.985)}
  .sectile .ti{width:46px;height:46px;border-radius:15px;background:#ffffff2e;display:grid;place-items:center;color:#fff}
  .sectile b{font:800 19px Cairo;line-height:1.25;margin-top:auto}
@@ -177,16 +177,16 @@ function boot(){
  .sectile:nth-child(7) small{display:none}
  #crumb{display:none!important}
  #app>.hero{margin-top:44px}
- .hero.h2c{display:block;padding:0;margin:0 0 14px;overflow:hidden;border-radius:26px;background:#1c1a17;color:#fff}
+ .hero.h2c{display:block;padding:0;margin:0 0 14px;overflow:hidden;border-radius:26px;background:#1f2328;color:#fff}
  .hero.h2c .himg{display:block;width:100%;height:196px;object-fit:cover;object-position:center 42%}
- .hero.h2c .hinfo{position:relative;margin-top:-52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 16px 16px;background:linear-gradient(180deg,#1c1a1700 0%,#1c1a17e0 38%,#1c1a17 100%)}
+ .hero.h2c .hinfo{position:relative;margin-top:-52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 16px 16px;background:linear-gradient(180deg,#1f232800 0%,#1f2328e0 38%,#1f2328 100%)}
  .hero.h2c .htx{min-width:0}
  .hero.h2c small{display:block;font:600 13px Tajawal;color:#ffffffb8}
  .hero.h2c h1{font:800 26px Cairo;color:#fff;margin:2px 0 6px}
  .hero.h2c .hs{display:flex;gap:8px;flex-wrap:wrap}
  .hero.h2c .hs span{background:#ffffff1f;border-radius:99px;padding:3px 10px;font:600 12.5px Tajawal;color:#ffffffdd}
  .covimg{display:block;width:100%;height:158px;object-fit:cover;border-radius:18px;margin:0 0 12px}
- .ctacard{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:13px 14px;border:0;border-radius:18px;background:linear-gradient(135deg,#c0392b,#b45309);color:#fff;font-family:Cairo;text-align:right;box-shadow:0 10px 24px -14px #c0392b99;cursor:pointer}
+ .ctacard{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:13px 14px;border:0;border-radius:18px;background:linear-gradient(135deg,#c8102e,#b45309);color:#fff;font-family:Cairo;text-align:right;box-shadow:0 10px 24px -14px #c8102e99;cursor:pointer}
  .ctacard .pl{flex:none;width:46px;height:46px;border-radius:14px;background:#ffffff2e;display:grid;place-items:center;color:#fff}
  .ctacard>span{flex:1;min-width:0}
  .ctacard small{display:block;font:600 12.5px Tajawal;opacity:.94}
@@ -198,12 +198,12 @@ function boot(){
  #app .tiles .tile .tx small{font:600 12.5px Tajawal;line-height:1.4}
  .drhero{display:block;width:calc(100% + 36px);height:186px;object-fit:cover;margin:0 -18px 14px;border-radius:0}
  .cap{font:600 11.5px Tajawal;color:var(--mute);margin:0 0 12px}
- .topv{display:block;width:100%;border-radius:16px;margin:6px 0;background:#1c1a17}
+ .topv{display:block;width:100%;border-radius:16px;margin:6px 0;background:#1f2328}
  .step.s-main{padding-top:0;overflow:hidden}
  #app .wk{padding:9px 11px;gap:10px}
  .wkt{width:48px;height:48px;border-radius:14px;object-fit:cover;flex:none;border:1px solid #00000014}
  #app .wk i{min-width:34px;height:34px;font-size:15px;border-radius:11px}
- .secgrid .sectile:first-child{background-image:linear-gradient(160deg,#b3261eb8,#c0392b5c),url(img/dr-cone.jpg);background-size:cover;background-position:center 45%}
+ .secgrid .sectile:first-child{background-image:linear-gradient(160deg,#c8102eb8,#c8102e5c),url(img/dr-cone.jpg);background-size:cover;background-position:center 45%}
  html[data-theme=light] .bigsec .em{background:#f7eee2}
  `;
  document.head.appendChild(css);

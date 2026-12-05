@@ -20,8 +20,8 @@ const TABS=[
 ['plan','plan','تحضير الحصة','ورقة فاضية تملّيها','tools'],
 ['review','star','مراجعة المدرب','٥ أسئلة بعد كل حصة','tools']];
 const GROUPS={main:'',know:'اعرف أكتر',pitch:'في الملعب',tools:'أدواتي'};
-const SEC={acad:['#1c1a17','#e1e9f5'],train:['#b3261e','#fbe7dc'],terms:['#8a6d0a','#f8efcf'],grow:['#b3261e','#fbe7dc'],psy:['#2a241f','#e1e9f5'],tired:['#b3261e','#fbe7dc'],noeq:['#8a6d0a','#f8efcf'],field:['#1c1a17','#e1e9f5'],match:['#2a241f','#e1e9f5'],aid:['#b3261e','#fbe3e1'],water:['#8c4a15','#f7e4d1'],sheet:['#8a6d0a','#f8efcf'],plan:['#b3261e','#fbe7dc'],review:['#2a241f','#e1e9f5'],'':['#b3261e','#fbe7dc']};
-function paint(k){const c=SEC[k]||SEC[''],r=document.documentElement.style;r.setProperty('--a',c[0]);r.setProperty('--ac',c[0]);r.setProperty('--sky',c[1]);r.setProperty('--ab',c[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#1c1a17'}
+const SEC={acad:['#c8102e','#f7e6e2'],train:['#ea580c','#fbe9d9'],terms:['#d97706','#fbeed3'],grow:['#c8102e','#f7e6e2'],psy:['#9a3412','#f6e3d8'],tired:['#b45309','#f9e7d5'],noeq:['#d97706','#fbeed3'],field:['#1f2328','#e7e3da'],match:['#8b0a1e','#f7e0e4'],aid:['#b91c1c','#f9e0e0'],water:['#e11d48','#fbe2e6'],sheet:['#475569','#e8eaed'],plan:['#c8102e','#f7e6e2'],review:['#9a3412','#f6e3d8'],'':['#c8102e','#f7e6e2']};
+function paint(k){const c=SEC[k]||SEC[''],r=document.documentElement.style;r.setProperty('--a',c[0]);r.setProperty('--ac',c[0]);r.setProperty('--sky',c[1]);r.setProperty('--ab',c[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#1f2328'}
 const YEARS=['2024','2023','2022','2020','2017','2015','2013'],CLR={2022:0,2020:1,2017:2,2015:3,2013:4};
 var OPEN_ACCESS=true;/* مفتاح إلغاء شاشتَي الكود والرقم السري: true = يدخل مباشرة. رجّعه false لترجع الشاشتين. */
 const PIN='203208',KEY='coach-pin';
@@ -32,7 +32,7 @@ const go=()=>{if($('#p').value===PIN){PINOK=true;try{localStorage.removeItem(KEY
 const ok=()=>OPEN_ACCESS?true:PINOK;
 const li=a=>a&&a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'';
 function tabs(cur){T.innerHTML=''}
-const hdr=(t,s)=>{const k=(location.hash.replace(/^#\/?/,'').split('/')[0]),T0=TABS.find(x=>x[0]===k);return `<div class="top"><div class="chip">${ico(T0?T0[1]:'ball',30)}</div><div><h1>${t}</h1><small>${s||''}</small></div></div>`}
+const hdr=(t,s)=>{if(window.__setTitle)__setTitle(String(t).replace(/<[^>]*>/g,''));return ''}
 function mainHomeOld(){tabs();const grp=g=>TABS.filter(t=>t[4]===g).map(t=>`<button class="tile ${g==='main'?'wide':''}" style="--ac:${SEC[t[0]][0]};--ab:${SEC[t[0]][1]}" onclick="location.hash='#/${t[0]}'"><span class="ic">${ico(t[1],g==='main'?34:28)}</span><span class="tx"><b>${t[2]}</b><small>${t[3]}</small></span></button>`).join('');
 A.innerHTML=`<div class="cover"><div class="crest"><img src="${logoImg()}" alt=""></div><div class="cv"><small>${BRAND}</small><h1>محمد علي حمزة</h1><div class="ph">01094099234</div></div></div>`+Object.keys(GROUPS).map(g=>`${GROUPS[g]?`<div class="gl">${GROUPS[g]}</div>`:''}<div class="tiles ${g}">${grp(g)}</div>`).join('');scrollTo(0,0)}
 function home(){tabs();const PH=[['البراعم · ٢ إلى ٨ سنين','تأسيس حب الكورة والتناسق',['2024','2023','2022','2020','2019','2018']],['التأسيس · ٩ إلى ١١ سنة','استلام وتسليم وتسديد ومبادئ جماعية',['2017','2016','2015']],['تطوير الشباب · ١٢ إلى ١٦ سنة','فهم تكتيكي واستحواذ وتحولات',['2014','2013','2012']]];

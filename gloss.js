@@ -2,9 +2,9 @@
 (function(){
 const S=6.35,OX=18,OY=16,PW=105,PH=68;
 const X=m=>(OX+m*S).toFixed(1),Y=m=>(OY+m*S).toFixed(1),R=m=>(m*S).toFixed(1);
-const HL='#ff5a3c',HLF='rgba(255,90,60,.38)',LN='#f4efe2',GR='#3E4C5C',GR2='#4A5A6B';
+const HL='#c8102e',HLF='rgba(255,90,60,.38)',LN='#f3ead9',GR='#475569',GR2='#475569';
 function pitchBase(){
-  let s='<rect x="0" y="0" width="'+(OX*2+PW*S).toFixed(0)+'" height="'+(OY*2+PH*S).toFixed(0)+'" fill="#33404F"/>';
+  let s='<rect x="0" y="0" width="'+(OX*2+PW*S).toFixed(0)+'" height="'+(OY*2+PH*S).toFixed(0)+'" fill="#475569"/>';
   for(let i=0;i<7;i++){s+='<rect x="'+X(i*PW/7)+'" y="'+Y(0)+'" width="'+R(PW/7)+'" height="'+R(PH)+'" fill="'+(i%2?GR2:GR)+'"/>'}
   return s;
 }
@@ -75,13 +75,13 @@ function dotsSvg(pts,hi,faint){
   let s='<svg class="gsv" viewBox="0 0 '+(OX*2+PW*S).toFixed(0)+' '+(OY*2+PH*S).toFixed(0)+'" role="img" aria-label="تشكيل">'+pitchBase()+lines();
   pts.forEach((p,i)=>{
     const on=hi.indexOf(i)>=0;
-    if(hi.length&&!on)s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="10" fill="#e9e4d6" fill-opacity=".55" stroke="#1d1d22" stroke-width="2"/>';
+    if(hi.length&&!on)s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="10" fill="#e2d9c6" fill-opacity=".55" stroke="#1f2328" stroke-width="2"/>';
   });
   pts.forEach((p,i)=>{
     const on=hi.indexOf(i)>=0;
     if(!hi.length||on){
       const gk=p[2]==='g';
-      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="'+(on?15:11)+'" fill="'+(on?HL:(gk?'#e7b02f':'#f4efe2'))+'" stroke="#1d1d22" stroke-width="2.5"/>';
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="'+(on?15:11)+'" fill="'+(on?HL:(gk?'#d97706':'#f3ead9'))+'" stroke="#1f2328" stroke-width="2.5"/>';
     }
   });
   return s+'</svg>';
@@ -91,7 +91,7 @@ function goalSvg(part){
   const hp='stroke="'+HL+'" stroke-width="12" stroke-linecap="round" fill="none"';
   const np=part==='net'?'stroke="'+HL+'"':'stroke="rgba(244,239,226,.55)"';
   const post='stroke="'+(part==='post'||part==='all'&&0?HL:LN)+'"';
-  let s='<svg class="gsv" viewBox="0 0 360 200" role="img" aria-label="المرمى"><rect width="360" height="200" fill="#33404F"/><rect y="168" width="360" height="32" fill="#3E4C5C"/>';
+  let s='<svg class="gsv" viewBox="0 0 360 200" role="img" aria-label="المرمى"><rect width="360" height="200" fill="#475569"/><rect y="168" width="360" height="32" fill="#475569"/>';
   for(let i=0;i<=12;i++){const x=60+i*20;s+='<line x1="'+x+'" y1="40" x2="'+x+'" y2="170" '+np+' stroke-width="1.6"/>'}
   for(let j=0;j<=6;j++){const y=40+j*21.6;s+='<line x1="60" y1="'+y+'" x2="300" y2="'+y+'" '+np+' stroke-width="1.6"/>'}
   s+='<line x1="60" y1="170" x2="60" y2="40" '+(part==='post'?hp:'stroke="'+LN+'" stroke-width="9" stroke-linecap="round"')+'/>';

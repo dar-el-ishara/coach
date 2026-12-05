@@ -51,22 +51,22 @@ function build(g){
 function html(g,how){
   const n=++UID,W=g.w||100,H=g.h||70,B=build(g);
   const m=B.segs.filter(s=>!s.par).length;
-  let o=`<div class="anim" id="an${n}"><svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" direction="ltr" style="width:100%;display:block;border-radius:16px;background:linear-gradient(160deg,#0f1b3d,#0a1330);border:2px solid #f59e0b">`;
-  o+=`<defs><marker id="ma${n}" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 z" fill="#f59e0b"/></marker></defs>`;
-  o+=`<rect x="2" y="2" width="${W-4}" height="${H-4}" fill="none" stroke="#f59e0b66" stroke-width=".7" stroke-dasharray="3 2" rx="2"/>`;
-  if(g.mid)o+=`<line x1="${W/2}" y1="2" x2="${W/2}" y2="${H-2}" stroke="#f59e0b33" stroke-width=".6" stroke-dasharray="2 2"/><circle cx="${W/2}" cy="${H/2}" r="${H*0.14}" fill="none" stroke="#f59e0b33" stroke-width=".6"/>`;
+  let o=`<div class="anim" id="an${n}"><svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" direction="ltr" style="width:100%;display:block;border-radius:16px;background:linear-gradient(160deg,#0f1b3d,#0a1330);border:2px solid #d97706">`;
+  o+=`<defs><marker id="ma${n}" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 z" fill="#d97706"/></marker></defs>`;
+  o+=`<rect x="2" y="2" width="${W-4}" height="${H-4}" fill="none" stroke="#d9770666" stroke-width=".7" stroke-dasharray="3 2" rx="2"/>`;
+  if(g.mid)o+=`<line x1="${W/2}" y1="2" x2="${W/2}" y2="${H-2}" stroke="#d9770633" stroke-width=".6" stroke-dasharray="2 2"/><circle cx="${W/2}" cy="${H/2}" r="${H*0.14}" fill="none" stroke="#d9770633" stroke-width=".6"/>`;
   (g.items||[]).forEach(i=>{
-    if(i.t==='cone')o+=`<path d="M${i.x-2},${i.y+2} L${i.x},${i.y-3} L${i.x+2},${i.y+2} z" fill="#f59e0b" stroke="#92400e" stroke-width=".3"/>`;
-    else if(i.t==='goal')o+=`<rect x="${i.x}" y="${i.y}" width="${i.w||14}" height="${i.h||3}" fill="#ffffff22" stroke="#e5e7eb" stroke-width=".8"/>`;
-    else if(i.t==='zone')o+=`<rect x="${i.x}" y="${i.y}" width="${i.w||20}" height="${i.h||20}" fill="#ef444414" stroke="#ef4444" stroke-width=".6" stroke-dasharray="2 2" rx="1"/>`;
-    else if(i.t==='line')o+=`<line x1="${i.x}" y1="${i.y}" x2="${i.x2||i.x}" y2="${i.y2||i.y}" stroke="#ef4444" stroke-width=".7" stroke-dasharray="2 2"/>`;
-    else if(i.t==='arrow')o+=`<line x1="${i.x1}" y1="${i.y1}" x2="${i.x2}" y2="${i.y2}" stroke="#f59e0b88" stroke-width=".7" stroke-dasharray="2 2" marker-end="url(#ma${n})"/>`;
-    else if(i.t==='txt')o+=`<text x="${i.x}" y="${i.y}" font-size="${i.a==='m'?4.8:3.8}" fill="#cbd5e1" font-family="Cairo" text-anchor="${i.a==='m'?'middle':'start'}">${esc2(i.l)}</text>`;
+    if(i.t==='cone')o+=`<path d="M${i.x-2},${i.y+2} L${i.x},${i.y-3} L${i.x+2},${i.y+2} z" fill="#d97706" stroke="#b45309" stroke-width=".3"/>`;
+    else if(i.t==='goal')o+=`<rect x="${i.x}" y="${i.y}" width="${i.w||14}" height="${i.h||3}" fill="#ffffff22" stroke="#e2d9c6" stroke-width=".8"/>`;
+    else if(i.t==='zone')o+=`<rect x="${i.x}" y="${i.y}" width="${i.w||20}" height="${i.h||20}" fill="#c8102e14" stroke="#c8102e" stroke-width=".6" stroke-dasharray="2 2" rx="1"/>`;
+    else if(i.t==='line')o+=`<line x1="${i.x}" y1="${i.y}" x2="${i.x2||i.x}" y2="${i.y2||i.y}" stroke="#c8102e" stroke-width=".7" stroke-dasharray="2 2"/>`;
+    else if(i.t==='arrow')o+=`<line x1="${i.x1}" y1="${i.y1}" x2="${i.x2}" y2="${i.y2}" stroke="#d9770688" stroke-width=".7" stroke-dasharray="2 2" marker-end="url(#ma${n})"/>`;
+    else if(i.t==='txt')o+=`<text x="${i.x}" y="${i.y}" font-size="${i.a==='m'?4.8:3.8}" fill="#d8cdb6" font-family="Cairo" text-anchor="${i.a==='m'?'middle':'start'}">${esc2(i.l)}</text>`;
   });
   B.act.forEach(a=>{
     if(a.t==='ball')o+=`<circle id="an${n}_${a.id}" cx="${a.x}" cy="${a.y}" r="2" fill="#fff" stroke="#0b1226" stroke-width=".6"/>`;
-    else if(a.t==='ghost')o+=`<circle id="an${n}_${a.id}" cx="${a.x}" cy="${a.y}" r="3.2" fill="#f97316" stroke="#fff" stroke-width=".5" opacity=".0"/>`;
-    else{const f=a.t==='p'?'#ef4444':a.t==='q'?'#475ba8':'#f97316';o+=`<g id="an${n}_${a.id}" transform="translate(${a.x},${a.y})"><circle r="3.6" fill="${f}" stroke="#fff" stroke-width=".5"/><text y="1.2" font-size="3.4" fill="#fff" text-anchor="middle" font-family="Cairo">${esc2(a.l)}</text></g>`}
+    else if(a.t==='ghost')o+=`<circle id="an${n}_${a.id}" cx="${a.x}" cy="${a.y}" r="3.2" fill="#ea580c" stroke="#fff" stroke-width=".5" opacity=".0"/>`;
+    else{const f=a.t==='p'?'#c8102e':a.t==='q'?'#475569':'#ea580c';o+=`<g id="an${n}_${a.id}" transform="translate(${a.x},${a.y})"><circle r="3.6" fill="${f}" stroke="#fff" stroke-width=".5"/><text y="1.2" font-size="3.4" fill="#fff" text-anchor="middle" font-family="Cairo">${esc2(a.l)}</text></g>`}
   });
   o+=`</svg><div class="animbar"><button type="button" class="animb" data-an="${n}" data-a="play">⏸ إيقاف</button><button type="button" class="animb" data-an="${n}" data-a="rst">↻ من الأول</button><span class="animc" id="anc${n}"></span></div></div>`;
   R[n]={g,B,how:how||[],m,n};
@@ -96,7 +96,7 @@ function start(n){
     r.B.act.forEach((a,k)=>{setPos(n,a,pos[k].x,pos[k].y);if(a.t==='ghost'){const e=document.getElementById('an'+n+'_'+a.id);if(e)e.setAttribute('opacity',(cur>=0&&r.B.segs[cur].k===k)?'1':'0')}});
     const steps=r.how.length;
     if(steps&&r.B.segs.length){const act=cur>=0?cur:Math.min(r.B.segs.length-1,Math.floor(t/(SEG+GAP)));const si=Math.min(steps-1,Math.floor(act*steps/r.B.segs.length));
-      if(r._si!==si){r._si=si;if(cap)cap.textContent=(si+1)+'/'+steps+': '+r.how[si];const L=lis();L.forEach((li,j)=>{li.style.background=(j===si)?'#f59e0b22':'';li.style.borderRadius='8px'})}}
+      if(r._si!==si){r._si=si;if(cap)cap.textContent=(si+1)+'/'+steps+': '+r.how[si];const L=lis();L.forEach((li,j)=>{li.style.background=(j===si)?'#d9770622':'';li.style.borderRadius='8px'})}}
     r.raf=requestAnimationFrame(frame)
   }
   r.raf=requestAnimationFrame(frame);
