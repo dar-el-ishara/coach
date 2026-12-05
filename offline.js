@@ -47,7 +47,7 @@ function ui(){
   if(typeof OPEN_ACCESS!=='undefined'&&OPEN_ACCESS&&!lsget('code','')&&!RUNNING){const y=document.getElementById('offbar');if(y)y.remove();return}
   if(document.querySelector('.pin')){const x=document.getElementById('offbar');if(x)x.remove();return}
   let b=document.getElementById('offbar');
-  if(!b){b=document.createElement('div');b.id='offbar';b.className='offbar';document.body.appendChild(b);}
+  if(!b){b=document.createElement('div');b.id='offbar';b.className='offbar';document.body.appendChild(b);document.body.classList.add('hasoff');}
   const s=stat();
   const p=s.total?Math.round(s.done*100/s.total):0;
   const label=RUNNING?'بينزّل الصور':(s.total&&s.done>=s.total?'الصور محفوظة على الموبايل':'صور الدروس');

@@ -226,3 +226,12 @@ html[data-theme] #app summary b{color:var(--pri)!important}
 html[data-theme] #app .chips{display:flex!important;flex-wrap:wrap!important;gap:8px!important;overflow:visible!important;padding:2px 0 6px!important}
 html[data-theme] #app .chips .chipb{flex:0 0 auto!important;max-width:100%!important;white-space:normal!important}
 html[data-theme] #app .btn.alt{background:var(--chip)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+/* شريط تنزيل الصور: بلوحة جديدة وفوق الشريط السفلي، ومحتوى مش بيتغطى */
+#offbar{background:var(--card)!important;background-image:none!important;border:1px solid var(--line)!important;border-radius:14px 14px 0 0!important;color:var(--ink)!important;box-shadow:none!important;left:8px!important;right:8px!important;bottom:calc(60px + env(safe-area-inset-bottom))!important;padding:10px 12px!important}
+#offbar *{color:var(--ink)!important}
+#offbar .bar,#offbar i,#offbar u{background:var(--chip)!important}
+#offbar button{background:var(--pri)!important;color:#fff!important;border:0!important;border-radius:12px!important;min-height:38px;padding:6px 14px!important;font:700 14px Cairo!important}
+#offbar .pc,#offbar b{color:var(--pri)!important}
+body.hasoff #app{padding-bottom:190px!important}
+html[data-theme] #app details,html[data-theme] #app summary,.card details{outline:0!important;border:1px solid var(--line)!important;box-shadow:none!important}
+html[data-theme] #app details{border-radius:14px!important}
