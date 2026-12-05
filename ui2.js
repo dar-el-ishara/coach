@@ -1,6 +1,6 @@
 /* v88: Premium Light UI shell — 5 tabs, one-tap specializations, breadcrumbs, library, tools */
 (function(){
-const NAV2=[['','home','الرئيسية'],['spec','grid','الأكاديمية'],['tools','tools2','استوديو المدرب'],['lib','lib','المكتبة'],['me','user','حسابي']];
+const NAV2=[['','home','الرئيسية'],['spec','grid','الأكاديمية'],['tools','tools2','استوديو'],['lib','lib','المكتبة'],['me','user','حسابي']];
 const SPEC=[
  {k:'anatomy',t:'علم التشريح',s:'العظام والمفاصل والعضلات',il:'anatomy',href:'#/acad/s9'},
  {k:'kines',t:'علم الحركة',s:'ميكانيكا الحركة والعضلة',il:'kinesiology',href:'#/acad/s2'},
