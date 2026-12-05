@@ -218,3 +218,11 @@ html[data-theme] .lfig img,html[data-theme] .fig img{border:1px solid var(--line
 #app .ok{color:var(--ok)!important}
 #app .bk{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px!important;color:var(--ink)!important}
 #app .bsrc{background:var(--chip)!important;color:var(--acc)!important;border:1px solid var(--line)!important;border-radius:8px!important}
+/* أولوية أعلى: تفاصيل المنهج والشرائح */
+html[data-theme] #app details,html[data-theme] #app summary{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--ink)!important}
+html[data-theme] #app details{border-radius:14px!important;padding:10px 12px!important}
+html[data-theme] #app summary{border-radius:10px!important;padding:6px 2px!important;background:var(--card)!important}
+html[data-theme] #app summary b{color:var(--pri)!important}
+html[data-theme] #app .chips{display:flex!important;flex-wrap:wrap!important;gap:8px!important;overflow:visible!important;padding:2px 0 6px!important}
+html[data-theme] #app .chips .chipb{flex:0 0 auto!important;max-width:100%!important;white-space:normal!important}
+html[data-theme] #app .btn.alt{background:var(--chip)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
