@@ -40,7 +40,7 @@ function home2(){
  const avatar=(window.GEN&&GEN.profile)?`<img src="${GEN.profile}" alt="">`:`<span>م</span>`;
  const withContent=SPEC.filter(x=>x.href);
  const big=g.subs.map(S=>{const p=subjPct(S,st),n=allLessons(S).length,cov=(window.GEN&&GEN.cov&&GEN.cov[S.id])?`<img src="${GEN.cov[S.id]}" alt="" style="width:66px;height:66px;object-fit:cover;border-radius:18px">`:illo(S.id==='s1'?'growth':S.id==='s2'?'kinesiology':'tactics');
-  return `<button class="bcard" onclick="location.hash='#/acad/${S.id}'"><span class="tagline"></span><span class="art">${cov}</span><span class="tx"><b>${esc(S.ar)}</b><small>${AR(n)} درس · ${AR(S.levels.reduce((a,x)=>a+x.chapters.length,0))} باب</small></span><span class="prog">${ring2(p,46)}</span></button>`}).join('');
+  return `<button class="bcard" onclick="location.hash='#/acad/${S.id}'"><span class="tagline"></span><span class="art">${cov}</span><span class="tx"><b>${esc(S.ar)}</b><small>${(n===0?'صفر':AR(n))} درس · ${AR(S.levels.reduce((a,x)=>a+x.chapters.length,0))} باب</small></span><span class="prog">${ring2(p,58)}</span></button>`}).join('');
  const toolsRow=[['calendar','تصميم الوحدة','#/plan'],['pencil','رسم التمرينات','#/board'],['players','تقييم اللاعبين','#/sheet'],['tactics','الخطط والتشكيلات','#/match'],['training','مسبح التمارين','#/drills'],['load','متابعة الأحمال','#/load'],['trophy','ملف المدرب','#/portfolio'],['offline','الأوفلاين','#/offline']]
   .map(([ic,t,h])=>`<button class="itile" onclick="location.hash='${h}'">${illo(ic)}<span>${t}</span></button>`).join('');
  const libRow=[['book','المكتبة','#/lib'],['video','الفيديوهات','#/acad/vids'],['search','المصطلحات','#/acad/terms'],['doc','المراجع','#/acad/refs']]
@@ -48,7 +48,7 @@ function home2(){
  A.innerHTML=`
  <div class="hdr2"><div class="r1"><span class="av">${avatar}</span><span class="hi"><small>أهلاً بيك يا كابتن</small><b>${esc(name)}</b></span><button class="bell" onclick="ui2.notif()" aria-label="الإشعارات">${ico('bell',22)}<i></i></button></div></div>
  <div class="hsearch"><div class="hrow"><div style="flex:1;min-width:0"><p class="lab">ابدأ التعلّم</p><p class="sub">دوّر على درس أو مصطلح أو تمرين</p><div class="inp">${ico('search',18)}<input id="hq" placeholder="اكتب كلمة..."><button class="go" id="hg">بحث</button></div></div><span class="art">${illo('search')}</span></div></div>
- ${ll?`<div class="card" style="margin-top:14px"><div class="sh" style="margin:0 0 8px"><span class="si">${illo('play')}</span><span><b>كمّل من حيث وقفت</b><small>${esc(ll[0].ar)}</small></span><span style="margin-inline-start:auto">${ring2(g.p,44)}</span></div><button class="wk" onclick="location.hash='#/acad/${ll[0].id}/l/${ll[1].id}'"><i>▶</i><div><b>${esc(ll[1].ar)}</b><br><small style="color:var(--mute)">${esc(ll[3].h)}</small></div></button><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="location.hash='#/acad/${ll[0].id}/l/${ll[1].id}'">افتح الدرس</button><button class="btn alt" onclick="location.hash='#/acad/${ll[0].id}'">كل ${esc(ll[0].ar)}</button></div></div>`:''}
+ ${ll?`<div class="card" style="margin-top:14px"><div class="sh" style="margin:0 0 8px"><span class="si">${illo('play')}</span><span><b>كمّل من حيث وقفت</b><small>${esc(ll[0].ar)}</small></span><span style="margin-inline-start:auto">${ring2(g.p,56)}</span></div><button class="wk" onclick="location.hash='#/acad/${ll[0].id}/l/${ll[1].id}'"><i>▶</i><div><b>${esc(ll[1].ar)}</b><br><small style="color:var(--mute)">${esc(ll[3].h)}</small></div></button><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="location.hash='#/acad/${ll[0].id}/l/${ll[1].id}'">افتح الدرس</button><button class="btn alt" onclick="location.hash='#/acad/${ll[0].id}'">كل ${esc(ll[0].ar)}</button></div></div>`:''}
  ${secHead('grid','الأكاديمية','١٨ تخصص · دوس على أي تخصص','#/spec')}
  <div class="icons">${withContent.slice(0,6).map(x=>`<button class="itile" onclick="location.hash='${x.href}'">${illo(x.il)}<span>${esc(x.t)}</span></button>`).join('')}</div>
  ${secHead('book','مواد الأكاديمية','مواد كاملة بأبواب ودروس واختبارات','#/spec')}
@@ -82,7 +82,7 @@ function specPage(){
   if(!x.href){return `<div class="bcard dim"><span class="art">${illo(x.il)}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="lock">بيتبني</span></div>`}
   const S=x.href.startsWith('#/acad/')?window.ACAD[x.href.split('/').pop()]:null;
   const p=S?subjPct(S,st):0;
-  return `<button class="bcard" onclick="location.hash='${x.href}'"><span class="tagline"></span><span class="art">${illo(x.il)}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}${S?' · '+AR(allLessons(S).length)+' درس':''}</small></span>${S?`<span class="prog">${ring2(p,44)}</span>`:'<span class="lock">مفتوح</span>'}</button>`}).join('');
+  return `<button class="bcard" onclick="location.hash='${x.href}'"><span class="tagline"></span><span class="art">${illo(x.il)}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}${S?' · '+AR(allLessons(S).length)+' درس':''}</small></span>${S?`<span class="prog">${ring2(p,56)}</span>`:'<span class="lock">مفتوح</span>'}</button>`}).join('');
  const nOn=SPEC.filter(x=>x.href).length;
  A.innerHTML=`<div class="sh" style="margin-top:14px"><span class="si">${illo('grid')}</span><span><b>الأكاديمية · التخصصات</b><small>${AR(nOn)} فيهم محتوى · ${AR(18-nOn)} بيتبنوا من كتبك ومصادر موثوقة</small></span></div><div class="cards2">${cards}</div><div class="note" style="margin-top:14px">التخصصات اللي عليها «بيتبني» لسه بتتكتب من كتبك ومصادر علمية موثوقة، وهتتفتح أول ما محتواها يخلص ويتراجع.</div>${window.ui3?ui3.pathSection():''}`;
  scrollTo(0,0);
@@ -147,7 +147,7 @@ function assistInfo(){
  d.onclick=e=>{if(e.target===d||e.target.id==='nx')d.remove()};
 }
 async function me2(){await mePage();const g=stats2();
- A.insertAdjacentHTML('afterbegin',`<div class="card" style="display:flex;align-items:center;gap:12px"><span class="av" style="width:56px;height:56px;border-radius:18px;display:grid;place-items:center;overflow:hidden">${(window.GEN&&GEN.profile)?`<img src="${GEN.profile}" style="width:100%;height:100%;object-fit:cover" alt="">`:ico('user',26)}</span><span><b style="font:800 17px Cairo;display:block">${esc((window.GEN&&GEN.name)||'محمد علي')}</b><small style="color:var(--mute)">${AR(g.done)} من ${AR(g.tot)} درس · ${AR(g.p)}٪</small></span></div>`)}
+ A.insertAdjacentHTML('afterbegin',`<div class="card" style="display:flex;align-items:center;gap:12px"><span class="av" style="width:56px;height:56px;border-radius:18px;display:grid;place-items:center;overflow:hidden">${(window.GEN&&GEN.profile)?`<img src="${GEN.profile}" style="width:100%;height:100%;object-fit:cover" alt="">`:ico('user',26)}</span><span><b style="font:800 17px Cairo;display:block">${esc((window.GEN&&GEN.name)||'محمد علي')}</b><small style="color:var(--mute);font-size:20px">${NZ(g.done)} من ${AR(g.tot)} درس · ${AR(g.p)}٪</small></span></div>`)}
 function crumbFor(h){
  const p=(h||'#/').replace(/^#\/?/,'').split('/').filter(Boolean);
  const home=`<a href="#/">الرئيسية</a>`;

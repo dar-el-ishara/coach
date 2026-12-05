@@ -18,7 +18,7 @@ function inject(){
   if(a.querySelector('.qsg')){return}
   const hb=a.querySelector('.hb');if(!hb)return;
   const S=stats();const g=document.createElement('div');g.className='qsg';
-  g.innerHTML=S.map(s=>`<div class="qs"><b>${s[1]}</b><small>${s[0]}${s[2]?' من '+AR2(s[2]):''}</small>${s[2]?`<i><u style="width:${Math.min(100,Math.round(s[1]*100/s[2]))}%"></u></i>`:''}</div>`).join('');
+  g.innerHTML=S.map(s=>`<div class="qs"><b>${s[1]===0?'صفر':AR2(s[1])}</b><small>${s[0]}${s[2]?' من '+AR2(s[2]):''}</small>${s[2]?`<i><u style="width:${Math.min(100,Math.round(s[1]*100/s[2]))}%"></u></i>`:''}</div>`).join('');
   hb.insertAdjacentElement('afterend',g);
 }
 function meBtn(){
