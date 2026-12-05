@@ -10,7 +10,7 @@ function showRole(force){
   document.body.appendChild(d);
   d.onclick=e=>{const b=e.target.closest('.rl');if(!b)return;const r=ROLES.find(x=>x[0]===b.dataset.r);try{LS.set('role',r[0])}catch(_){}d.remove();location.hash=r[4];if(r[4]==='#/')setTimeout(inject,100)}
 }
-function stats(){const st=AS.get();const done=Object.keys(st.done||{}).filter(k=>st.done[k]).length,save=Object.keys(st.save||{}).filter(k=>st.save[k]).length,qz=Object.keys(st.quiz||{}).length;const TOT=239;return [['دروس مكتملة',done,TOT],['محفوظة',save,0],['اختبارات اتعملت',qz,0]]}
+function stats(){const st=AS.get();const done=Object.keys(st.done||{}).filter(k=>st.done[k]).length,save=Object.keys(st.save||{}).filter(k=>st.save[k]).length,qz=Object.keys(st.quiz||{}).length;const TOT=239;return [['دروس مُنجزة',done,TOT],['محفوظة',save,0],['اختبارات مُنجزة',qz,0]]}
 function inject(){
   const a=document.getElementById('app');if(!a)return;
   const h=(location.hash||'#/').replace(/^#\/?/,'');

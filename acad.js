@@ -103,7 +103,7 @@ function currHtml(S,cur,st){const all=allLessons(S),dn=all.filter(l=>st.done[l.i
   return `<div class="mmxc"><div class="mmxch"><b>${esc(c.h.replace(/^الباب [^:]*: /,''))}</b><small>${LVL[lv.k][2]}</small></div>`+
    c.lessons.map((l,li)=>{const k=l.id===cur?'cur':st.done[l.id]?'dn':'td';const lk=isLocked(S,l.id);
     return `<a class="mmxi ${k}${lk?' lk':''}" href="#/acad/${S.id}/l/${l.id}"><u>${lk?'قفل':k==='cur'?'الآن':k==='dn'?'تم':AR(li+1)}</u><span>${esc(l.ar)}</span></a>`}).join('')+`</div>`}).join('')).join('');
- return `<div class="card mmx"><div class="mmxh"><b>منهج المادة</b><small>خلصت ${dn===0?'صفر':AR(dn)} من ${AR(all.length)} درس</small></div><div class="mmxl">${chs}</div></div>`}
+ return `<div class="card mmx"><div class="mmxh"><b>منهج المادة</b><small>أتممت ${dn===0?'صفر':AR(dn)} من ${AR(all.length)} دروس</small></div><div class="mmxl">${chs}</div></div>`}
 function acadLesson(S,id,st){
  const[l,lv,ch]=findLesson(S,id);if(!l)return acadSubject(S,'b',st);
  if(isLocked(S,id)){const o=lockOrder(S),i=o.findIndex(x=>x[1].id===id),pv=o[i-1][1];

@@ -1,3 +1,12 @@
+const APP_INTRO={
+ title:'مرحبًا بيك في CoachPath',
+ line:'أكاديمية تدريب كرة القدم: تتعلّم، تحضّر حصتك، وتقيّم لاعبينك.',
+ points:[
+  'منهج مرتّب من الأساسيات للتكتيك: كل درس فيه شرح وتمرين واختبار ومراجعه.',
+  'أدوات حصة جاهزة: تصميم الوحدة، متابعة الحمل، تقييم اللاعب، ولوحة التشكيل.',
+  'تقدّمك محفوظ على الموبايل، والدروس تفتح من غير نت بعد ما تنزّلها.'
+ ]};
+window.APP_INTRO=APP_INTRO;
 const BRAND='CoachPath';
 const logoImg=()=>((window.GEN&&GEN.logo)||'icons/logo.png');
 const $=s=>document.querySelector(s),A=$('#app'),T=$('#tabs');

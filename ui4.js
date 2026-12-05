@@ -29,3 +29,27 @@ new MutationObserver(fix).observe(TB,{childList:true});addEventListener('hashcha
 try{const T=LS.get('theme','light')==='dark'?'dark':'light';LS.set('theme',T);document.documentElement.setAttribute('data-theme',T);const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#1f2328'}catch(e){}
 setTimeout(()=>{try{window.route()}catch(e){}},0);
 })();
+
+/* ===== شاشة تعريف أول مرة (APP_INTRO) ===== */
+(function(){
+ const css=document.createElement('style');
+ css.textContent=`#intro{position:fixed;inset:0;z-index:99999;background:linear-gradient(165deg,#0D131F,#1a2334 55%,#0D131F);display:flex;align-items:center;justify-content:center;padding:22px;direction:rtl}
+ #intro .ib{width:100%;max-width:420px;text-align:center;color:#fff}
+ #intro .il{display:inline-block;font:800 13px Cairo;letter-spacing:2px;color:#f59e0b;border:1px solid #f59e0b55;border-radius:999px;padding:5px 14px;margin-bottom:16px}
+ #intro h1{font:800 26px/1.4 Cairo;margin:0 0 10px;color:#fff}
+ #intro p{font:600 18px/1.7 Cairo;color:#cbd5e1;margin:0 0 20px}
+ #intro ul{list-style:none;padding:0;margin:0 0 26px;text-align:right}
+ #intro li{font:600 17px/1.7 Cairo;color:#e2e8f0;background:#ffffff0f;border:1px solid #ffffff1a;border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;gap:10px}
+ #intro li:before{content:'';flex:none;width:10px;height:10px;border-radius:50%;background:#f59e0b;margin-top:9px}
+ #intro .ib button{width:100%;font:800 20px Cairo;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#dc2626,#ea580c);color:#fff}`;
+ document.head.appendChild(css);
+ window.showIntro=function(){
+  if(document.getElementById('intro'))return;
+  const d=document.createElement('div');d.id='intro';
+  const I=window.APP_INTRO||{title:'CoachPath',line:'',points:[]};
+  d.innerHTML=`<div class="ib"><span class="il">CoachPath</span><h1>${I.title}</h1><p>${I.line}</p><ul>${(I.points||[]).map(p=>`<li><span>${p}</span></li>`).join('')}</ul><button id="istart">ابدأ</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector('#istart').onclick=()=>{try{localStorage.setItem('intro1','1')}catch(e){}d.remove()};
+ };
+ try{if(!localStorage.getItem('intro1'))setTimeout(()=>window.showIntro(),700)}catch(e){}
+})();

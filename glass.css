@@ -284,3 +284,7 @@ html[data-theme] #app details{border-radius:14px!important}
 #app .qsg .qs b{font-size:34px!important;line-height:1.3}
 #app .sc b,#app .stat b{font-size:22px!important}
 #app .hc small,#app .ph2{font-size:20px!important}
+/* v118 — أحجام الأرقام داخل النص والعناوين (قاعدة المستخدم) */
+#app .sec{font-size:20px!important}
+#app .btn,#app button.btn{font-size:18px!important}
+#app p,#app li,#app .bk p,#app .sp,#app .callout,#app .exc,#app .cm span,#app .rv{font-size:18px!important}
