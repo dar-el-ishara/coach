@@ -59,6 +59,7 @@ async function acadRoute(p){
  if(sid==='mist')return acadMist(st);
  if(sid==='terms')return acadTerms();
  if(sid==='credits')return acadCredits();
+ if(sid==='about')return acadAbout();
  if(sid==='src')return acadSrc(p[1]);
  const S=window.ACAD[sid];if(!S)return acadHome(st);
  if(p[1]==='l'&&p[2])return acadLesson(S,p[2],st);
@@ -152,6 +153,41 @@ function acadCredits(){
  <div class="sg"><div class="sc"><small>رسومات SVG جوه الدروس</small><b>${AR(svgN)}</b></div><div class="sc"><small>صور الدروس</small><b>${AR(imgN)}</b></div><div class="sc"><small>أغلفة ورسومات الأقسام</small><b>${AR(genN)}</b></div><div class="sc"><small>دروس فيها صور</small><b>${AR(L.filter(l=>((window.GEN||{}).fig||{})[l.id]).length)}</b></div></div></div>`+
  `<div class="card"><h2 class="sec">الرسوم المتحركة</h2><p style="margin:0">الرسوم اللي بتتحرك جوه الدروس والتمارين مرسومة SVG جوه التطبيق نفسه، مش صور ولا فيديو. أي فيديو في التطبيق لينك ليوتيوب، وبيتفتح أونلاين بس.</p></div>`+
  `<div class="card"><h2 class="sec">النصوص والمصادر</h2><p style="margin:0">مصادر كل درس (كتب بصفحاتها ومواقع) مخزنة مع الدرس وبتظهر في صفحة المراجع. الدروس نفسها من غير أسماء مصادر، زي ما اتفقنا.</p><button class="btn alt" style="margin-top:10px" onclick="location.hash='#/acad/refs'">افتح صفحة المراجع</button></div>`;
+ scrollTo(0,0)}
+function acadAbout(){
+ const S=Object.values(window.ACAD);
+ let L=[];S.forEach(s=>allLessons(s).forEach(l=>L.push(l)));
+ const nSub=S.length,nLes=L.length;
+ const nDrill=L.filter(l=>l.drill).length;
+ const nTerms=L.reduce((a,l)=>a+((l.terms||[]).length),0);
+ const nRefs=L.reduce((a,l)=>a+((l.refs||[]).length),0);
+ const nVids=L.reduce((a,l)=>a+((l.vids||[]).length),0);
+ const nSvg=L.reduce((a,l)=>a+((l.figs||[]).filter(f=>String(f[0]).startsWith('<svg')).length),0);
+ const nLvl=S.reduce((a,s)=>a+((s.levels||[]).length),0);
+ const ver=(window.__BUNDLE&&window.__BUNDLE.version)||'';
+ const card=(t,b)=>`<div class="card"><h2 class="sec">${t}</h2>${b}</div>`;
+ const p=t=>`<p style="margin:0">${t}</p>`;
+ A.innerHTML=acadBack('#/','← الرئيسية')+hdr('عن التطبيق','مرجع المدرب: أكاديمية تدريب كرة القدم')+
+ card('١. التطبيق ده إيه',
+  p('مرجع المدرب تطبيق تدريب كرة قدم للمدربين. فيه منهج تعليمي مرتّب على '+AR(nSub)+' مادة، وكل مادة مقسّمة إلى مستويات وفصول ودروس. كل درس فيه شرح علمي، وتطبيق ميداني على الملعب، واختبار قصير، ومصادر مذكورة في صفحة المراجع. وفيه أدوات حصة جاهزة تُستخدم قبل التمرين وأثناءه وبعده.'))+
+ card('٢. الفايدة',
+  p('بدل ما المدرب يجمّع المعلومة من عشر مصادر، ويدوّر على تمرين مناسب لكل فئة سنية، ويكتب خطة الحصة في ورقة منفصلة، بيبقى كل ده في مكان واحد. المحتوى مبني على كتب ومصادر اتقرأت فعلاً، والتمرين مكتوب بالتفصيل اللي يتنفّذ بيه: المساحة، والعدد، والزمن، والقواعد، والتصحيح.')+
+  `<ul style="margin:10px 0 0;padding-inline-start:20px;font:600 17px/1.8 Cairo"><li>تحضير حصة كاملة في دقائق بدل ساعة.</li><li>تقييم اللاعبين ومتابعة الحمل بشكل منظّم.</li><li>رجوع سريع لأي مصطلح أو درس وقت الحاجة.</li></ul>`)+
+ card('٣. هيوصّلك لإيه',
+  p('بعد ما تخلّص مسار مادة كامل: تكون فاهم الأساس العلمي ورا كل تمرين، وقادر تبني حصة أسبوعية متدرّجة لفئتك السنية، وتعرف تقيس تقدم اللاعب بأرقام مش بانطباع. وفي آخر كل مادة شهادة إتمام داخلية تُحفظ في التطبيق.'))+
+ card('٤. لمين',
+  p('التطبيق موجّه للمدرب أولاً: مدرب أكاديمية، أو مدرب فريق صغار، أو مدرب مبتدئ بيبدأ من الصفر. وبيفيد كذلك طالب علوم رياضة، ولاعب عايز يفهم التدريب من جهة المدرب. المستويات مكتوبة من الأساسيات، فاللي لسه بيبدأ يلاقي مكانه، واللي متقدّم يقدر يدخل على المستوى الأعلى مباشرة.'))+
+ card('٥. إيه اللي جواه',
+  `<div class="sg"><div class="sc"><small>مادة</small><b>${AR(nSub)}</b></div><div class="sc"><small>درس</small><b>${AR(nLes)}</b></div><div class="sc"><small>مستوى</small><b>${AR(nLvl)}</b></div><div class="sc"><small>تمرين ميداني</small><b>${AR(nDrill)}</b></div><div class="sc"><small>مصطلح</small><b>${AR(nTerms)}</b></div><div class="sc"><small>مرجع</small><b>${AR(nRefs)}</b></div><div class="sc"><small>فيديو</small><b>${AR(nVids)}</b></div><div class="sc"><small>رسم توضيحي</small><b>${AR(nSvg)}</b></div></div>`+
+  `<p style="margin:10px 0 0;color:var(--mute)">الأرقام دي بتتحسب من بيانات التطبيق نفسها في كل مرة تفتح الصفحة، مش مكتوبة بخط اليد.</p>`)+
+ card('٦. إزاي تستخدمه',
+  `<ol style="margin:0;padding-inline-start:22px;font:600 17px/1.9 Cairo"><li>افتح «الأكاديمية» واختار المادة اللي تخصّك.</li><li>ابدأ من أول مستوى، واقرا الدرس كامل — الشرح ثم التطبيق الميداني ثم الاختبار.</li><li>جرّب التمرين في الحصة، وارجع للدرس بعد التمرين لتقييم اللي حصل.</li><li>استخدم «أدوات الحصة» لتحضير الوحدة، ومتابعة الحمل، وتقييم اللاعب، ولوحة التشكيل.</li><li>تابع نسبة الإنجاز في الرئيسية، وارجع للدروس المحفوظة والاختبارات اللي غلطت فيها من «حسابي».</li></ol>`)+
+ card('٧. حدود التطبيق بصراحة',
+  `<ul style="margin:0;padding-inline-start:22px;font:600 17px/1.9 Cairo"><li>مش بديل عن مدرب معتمد ولا عن طبيب. أي إصابة أو ألم مستمر مكانه العيادة، مش التطبيق.</li><li>مش بيسجّل حضور ولا اشتراكات ولا فلوس فريق؛ هو مرجع تدريب وأدوات تحضير.</li><li>مافيهوش تتبّع GPS ولا قراءة من أجهزة استشعار؛ متابعة الحمل بتتحسب من الأرقام اللي بتدخلها بنفسك.</li><li>الفيديوهات روابط خارجية بتفتح على الإنترنت، ومش مضمون إنها تفضل متاحة.</li><li>الرسومات توضيحية وليست بمقياس رسم هندسي.</li><li>تقدمك محفوظ على جهازك؛ لو مسحت بيانات التطبيق بيروح معاها.</li></ul>`)+
+ card('٨. مصادر المحتوى والإصدار',
+  p('المحتوى مبني على كتب ومواقع اتقرأت فعلاً، وكل مصدر مذكور في صفحة المراجع مع الدرس اللي استُخدم فيه. الدروس نفسها من غير أسماء مصادر جواها؛ الاسم والصفحة في صفحة المراجع بس.')+
+  `<div class="sg" style="margin-top:12px"><div class="sc"><small>مرجع مسجّل</small><b>${AR(nRefs)}</b></div><div class="sc"><small>إصدار المحتوى</small><b>${AR(ver)}</b></div></div>`+
+  `<button class="btn alt" style="margin-top:12px" onclick="location.hash='#/acad/refs'">افتح صفحة المراجع</button> <button class="btn alt" style="margin-top:12px" onclick="location.hash='#/acad/credits'">حقوق الصور</button>`);
  scrollTo(0,0)}
 function acadTerms(){const all=[];Object.values(window.ACAD).forEach(S=>allLessons(S).forEach(l=>(l.terms||[]).forEach(t=>all.push([...t,l.ar,S.id,l.id]))));all.sort((a,b)=>a[1].localeCompare(b[1]));
  A.innerHTML=acadBack('#/acad','← الأكاديمية')+hdr('قاموس الأكاديمية',AR(all.length)+' مصطلح')+`<input id="sq" class="srch" placeholder="دوّر على مصطلح بالعربي أو الإنجليزي"><div id="tl2"></div>`;
