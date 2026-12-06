@@ -20,7 +20,7 @@ function homeHtml(){
  const cta=cur?`<button class="ctacard" data-ia="1" onclick="location.hash='#/study/${cur.n}'"><span class="pl">${ico('play',22)}</span><span><small>${dn?'كمّل من حيث وقفت':'ابدأ من هنا'} · يوم ${AR(cur.n)} من ${AR(all)}</small><b>${esc(cur.items[0].t)}</b></span><em>‹</em></button>`:'';
  const rows=HOME6.map(x=>`<button class="bigrow" data-ia="1" style="--g1:${x.g1};--g2:${x.g2}" onclick="location.hash='${x.h}'"><span class="bico">${ico(x.ic,24)}</span><span class="btx"><b>${x.t}</b><small>${x.s}</small></span><em>‹</em></button>`).join('');
  const chips=CHIPS.map(x=>`<button data-ia="1" onclick="location.hash='${x.h}'">${x.t}</button>`).join('');
- return `<div class="brandbar" data-ia="1"><img class="blogo" src="${logoImg()}" alt=""><b>كوتش باث</b><small>دفترك في الملعب</small></div>`+
+ return `<div class="brandbar" data-ia="1"><img class="blogo" src="${logoImg()}" alt=""><b>مرجع المدرب</b><small>دفترك في الملعب</small></div>`+
   `<div class="hero h2c" data-ia="1"><img class="himg" src="${(window.GEN&&GEN.hero)||'img/hero.jpg'}" alt=""><div class="hinfo"><div class="htx"><small>أهلاً بيك يا كابتن</small><h1>محمد علي حمزة</h1><div class="hs"><span>${NZ(g.done)} من ${AR(g.tot)} درس</span><span>${NZ(g.saved)} محفوظ</span></div></div>${ring(g.p,84)}</div></div>`+
   `<div class="hsearch" data-ia="1"><input id="hq" class="srch" type="search" placeholder="دوّر: تمرين، مصطلح، قسم…" autocomplete="off"><div id="hres"></div></div>`+
   cta+

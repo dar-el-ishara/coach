@@ -1,5 +1,5 @@
 const APP_INTRO={
- brand:'كوتش باث',
+ brand:'مرجع المدرب',
  title:'أكاديمية تدريب كرة القدم',
  line:'تتعلّم، تحضّر حصتك، وتقيّم لاعبيك في مكان واحد.',
  points:[
@@ -8,7 +8,7 @@ const APP_INTRO={
   'يُحفظ تقدمك على هاتفك، وتُفتح الدروس دون إنترنت بعد تنزيلها.'
  ]};
 window.APP_INTRO=APP_INTRO;
-const BRAND='كوتش باث';
+const BRAND='مرجع المدرب';
 const logoImg=()=>((window.GEN&&GEN.logo)||'icons/logo.png');
 const $=s=>document.querySelector(s),A=$('#app'),T=$('#tabs');
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);

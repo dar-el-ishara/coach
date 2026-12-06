@@ -2,7 +2,7 @@
 (function(){
 const A=document.getElementById('app');
 function bar(){if(document.getElementById('tb'))return;const d=document.createElement('div');d.id='tb';
- d.innerHTML='<button class="tbb" id="tbback" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="tbt" id="tbt">كوتش باث</div><button class="tbb" id="tbhome" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="M4 11.5l8-6.5 8 6.5"/><path d="M6.5 10.5V19h11v-8.5"/></svg></button>';
+ d.innerHTML='<button class="tbb" id="tbback" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="tbt" id="tbt">مرجع المدرب</div><button class="tbb" id="tbhome" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="M4 11.5l8-6.5 8 6.5"/><path d="M6.5 10.5V19h11v-8.5"/></svg></button>';
  document.body.insertBefore(d,A);
  d.querySelector('#tbback').onclick=()=>{try{if(history.length>1){history.back();return}}catch(e){}location.hash='#/'};
  d.querySelector('#tbhome').onclick=()=>{location.hash='#/'};
@@ -14,7 +14,7 @@ bar();
 const card=(k,t,s,h)=>`<button class="hc" onclick="location.hash='${h}'"><span class="e">${window.illo?illo(k):''}</span><span><b>${t}</b><small>${s}</small></span></button>`;
 window.__homeBody=function(g,st,ll){
  const subs=A.querySelector('.cards2');const n=g.subs.length;
- const hero=`<div class="hb"><div class="nm"><b>${g.p?PC(g.p):'صفر٪'}</b><small>تقدّمك</small></div><div class="tx"><h1>كوتش باث</h1><p>أكاديمية تدريب كرة القدم: اتعلّم، درّب، قيّم.</p></div></div>`;
+ const hero=`<div class="hb"><div class="nm"><b>${g.p?PC(g.p):'صفر٪'}</b><small>تقدّمك</small></div><div class="tx"><h1>مرجع المدرب</h1><p>أكاديمية تدريب كرة القدم: اتعلّم، درّب، قيّم.</p></div></div>`;
  const cont=ll?`<button class="hc wide" onclick="location.hash='#/acad/${ll[0].id}/l/${ll[1].id}'"><span class="e" style="color:#d97706">${ico('play',30)}</span><span><b>كمّل من حيث وقفت</b><small>${esc(ll[1].ar)}</small></span></button>`:'';
  const grid=`<div class="hg">${cont}`+card('grid','الأكاديمية',AR(n)+' مادة','#/spec')+card('video','الفيديوهات','شروحات الدروس','#/acad/vids')+card('tools','استوديو المدرب','أدوات الحصة','#/tools')+card('book','المكتبة','دوّر وصفّي الدروس','#/lib')+card('doc','المصطلحات','قاموس المدرب','#/acad/terms')+card('refs','المراجع','مصادر الدروس','#/acad/refs')+card('training','مسبح التمارين','تمارين جاهزة','#/drills')+card('load','متابعة الأحمال','حمل التدريب','#/load')+card('calendar','تصميم الوحدة','حضّر حصتك','#/plan')+card('players','تقييم اللاعبين','ورقة التقييم','#/sheet')+card('tactics','لوحة التشكيل','رتّب اللاعبين','#/board')+card('trophy','ملف المدرب','إنجازك','#/portfolio')+`</div>`;
  A.innerHTML=hero+`<div class="gl">الأقسام</div>`+grid+`<div class="gl">مواد الأكاديمية</div>`+(subs?subs.outerHTML:'');
@@ -47,8 +47,8 @@ setTimeout(()=>{try{window.route()}catch(e){}},0);
  window.showIntro=function(){
   if(document.getElementById('intro'))return;
   const d=document.createElement('div');d.id='intro';
-  const I=window.APP_INTRO||{brand:'كوتش باث',title:'',line:'',points:[]};
-  d.innerHTML=`<div class="ib"><span class="il">${I.brand||'كوتش باث'}</span><h1>${I.title}</h1><p>${I.line}</p><ul>${(I.points||[]).map(p=>`<li><span>${p}</span></li>`).join('')}</ul><button id="istart">ابدأ</button></div>`;
+  const I=window.APP_INTRO||{brand:'مرجع المدرب',title:'',line:'',points:[]};
+  d.innerHTML=`<div class="ib"><span class="il">${I.brand||'مرجع المدرب'}</span><h1>${I.title}</h1><p>${I.line}</p><ul>${(I.points||[]).map(p=>`<li><span>${p}</span></li>`).join('')}</ul><button id="istart">ابدأ</button></div>`;
   document.body.appendChild(d);
   d.querySelector('#istart').onclick=()=>{try{localStorage.setItem('intro1','1')}catch(e){}d.remove()};
  };
