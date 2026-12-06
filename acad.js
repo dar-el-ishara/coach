@@ -160,8 +160,10 @@ function acadAbout(){
  const nSub=S.length,nLes=L.length;
  const nDrill=L.filter(l=>l.drill).length;
  const nTerms=L.reduce((a,l)=>a+((l.terms||[]).length),0);
- const nRefs=L.reduce((a,l)=>a+((l.refs||[]).length),0);
- const nVids=L.reduce((a,l)=>a+((l.vids||[]).length),0);
+ const nRefsAll=L.reduce((a,l)=>a+((l.refs||[]).length),0);
+ const nRefs=L.reduce((a,l)=>a+((l.refs||[]).filter(r=>/^https?:\/\//.test(String(r[3]||''))).length),0);
+ const nVidsAll=L.reduce((a,l)=>a+((l.vids||[]).length),0);
+ const nVids=L.reduce((a,l)=>a+((l.vids||[]).filter(v=>/youtube\.com\/watch|youtu\.be\//.test(String(v[1]||''))).length),0);
  const nSvg=L.reduce((a,l)=>a+((l.figs||[]).filter(f=>String(f[0]).startsWith('<svg')).length),0);
  const nLvl=S.reduce((a,s)=>a+((s.levels||[]).length),0);
  const ver=(window.__BUNDLE&&window.__BUNDLE.version)||'';
@@ -179,7 +181,7 @@ function acadAbout(){
  card('٤. لمن',
   p('التطبيق موجّه إلى المدرب أولًا: مدرب أكاديمية، أو مدرب فريق صغار، أو مدرب مبتدئ يبدأ من الصفر. ويفيد كذلك طالب علوم الرياضة، واللاعب الذي يريد فهم التدريب من جهة المدرب. المستويات مكتوبة من الأساسيات، فمن يبدأ يجد مكانه، ومن تقدّم يدخل المستوى الأعلى مباشرة.'))+
  card('٥. ما بداخله',
-  `<div class="sg"><div class="sc"><small>مادة</small><b>${AR(nSub)}</b></div><div class="sc"><small>درس</small><b>${AR(nLes)}</b></div><div class="sc"><small>مستوى</small><b>${AR(nLvl)}</b></div><div class="sc"><small>تمرين ميداني</small><b>${AR(nDrill)}</b></div><div class="sc"><small>مصطلح</small><b>${AR(nTerms)}</b></div><div class="sc"><small>مرجع</small><b>${AR(nRefs)}</b></div><div class="sc"><small>فيديو</small><b>${AR(nVids)}</b></div><div class="sc"><small>رسم توضيحي</small><b>${AR(nSvg)}</b></div></div>`+
+  `<div class="sg"><div class="sc"><small>مادة</small><b>${AR(nSub)}</b></div><div class="sc"><small>درس</small><b>${AR(nLes)}</b></div><div class="sc"><small>مستوى</small><b>${AR(nLvl)}</b></div><div class="sc"><small>تمرين ميداني</small><b>${AR(nDrill)}</b></div><div class="sc"><small>مصطلح</small><b>${AR(nTerms)}</b></div><div class="sc"><small>مرجع برابط</small><b>${AR(nRefs)}</b><em style="font-style:normal;color:var(--mute);font-size:12px">من ${AR(nRefsAll)}</em></div><div class="sc"><small>فيديو متحقق</small><b>${AR(nVids)}</b><em style="font-style:normal;color:var(--mute);font-size:12px">من ${AR(nVidsAll)}</em></div><div class="sc"><small>رسم توضيحي</small><b>${AR(nSvg)}</b></div></div>`+
   `<p style="margin:10px 0 0;color:var(--mute)">هذه الأرقام تُحسب من بيانات التطبيق نفسها في كل مرة تُفتح الصفحة، وليست مكتوبة بخط اليد.</p>`)+
  card('٦. كيف تستخدمه',
   `<ol style="margin:0;padding-inline-start:22px;font:600 17px/1.9 Cairo"><li>افتح «الأكاديمية» واختر المادة التي تخصّك.</li><li>ابدأ من أول مستوى، واقرأ الدرس كاملًا: الشرح، ثم التطبيق الميداني، ثم الاختبار.</li><li>جرّب التمرين في الحصة، وارجع إلى الدرس بعد التمرين لتقييم ما حدث.</li><li>استخدم «أدوات الحصة» لتحضير الوحدة، ومتابعة الحمل، وتقييم اللاعب، ولوحة التشكيل.</li><li>تابع نسبة الإنجاز في الرئيسية، وارجع إلى الدروس المحفوظة والاختبارات التي أخطأت فيها من «حسابي».</li></ol>`)+
@@ -187,7 +189,7 @@ function acadAbout(){
   ul(['ليس بديلًا عن مدرب معتمد ولا عن طبيب. أي إصابة أو ألم مستمر مكانه العيادة، لا التطبيق.','لا يسجّل حضورًا ولا اشتراكات ولا أموال فريق؛ هو مرجع تدريب وأدوات تحضير.','لا يوجد فيه تتبّع GPS ولا قراءة من أجهزة استشعار؛ متابعة الحمل تُحسب من الأرقام التي تُدخلها بنفسك.','الفيديوهات روابط خارجية تُفتح على الإنترنت، وليس مضمونًا أن تبقى متاحة.','الرسومات توضيحية وليست بمقياس رسم هندسي.','تقدمك محفوظ على جهازك؛ ولو مُسحت بيانات التطبيق ضاع معها.']))+
  card('٨. مصادر المحتوى والإصدار',
   p('المحتوى مبني على كتب ومواقع قُرئت فعلًا، وكل مصدر مذكور في صفحة المراجع مع الدرس الذي استُخدم فيه. الدروس نفسها خالية من أسماء المصادر؛ الاسم والصفحة في صفحة المراجع فقط.')+
-  `<div class="sg" style="margin-top:12px"><div class="sc"><small>مرجع مسجّل</small><b>${AR(nRefs)}</b></div><div class="sc"><small>إصدار المحتوى</small><b>${AR(ver)}</b></div></div>`+
+  `<div class="sg" style="margin-top:12px"><div class="sc"><small>مرجع برابط</small><b>${AR(nRefs)}</b><em style="font-style:normal;color:var(--mute);font-size:12px">من ${AR(nRefsAll)}</em></div><div class="sc"><small>إصدار المحتوى</small><b>${AR(ver)}</b></div></div>`+
   `<button class="btn alt" style="margin-top:12px" onclick="location.hash='#/acad/refs'">افتح صفحة المراجع</button> <button class="btn alt" style="margin-top:12px" onclick="location.hash='#/acad/credits'">حقوق الصور</button>`);
  scrollTo(0,0)}
 function acadTerms(){const all=[];Object.values(window.ACAD).forEach(S=>allLessons(S).forEach(l=>(l.terms||[]).forEach(t=>all.push([...t,l.ar,S.id,l.id]))));all.sort((a,b)=>a[1].localeCompare(b[1]));
