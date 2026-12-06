@@ -112,7 +112,7 @@ function acadLesson(S,id,st){
  const ls=lessonsOf(S,lv.k),ix=ls.findIndex(x=>x.id===id),nx=ls[ix+1],pv=ls[ix-1],note=st.notes[id]||'';
  let h=acadBack(`#/acad/${S.id}/${lv.k}`,'← '+esc(S.ar)+' · '+LVL[lv.k][2])+'<h2 class="lh">'+esc(l.ar)+'</h2>';
  h+=`<div class="card"><small style="color:var(--mute)">${esc(ch.h)} · ${LVL[lv.k][2]}</small><div class="row" style="margin-top:8px"><button class="btn alt" id="sv">${st.save[id]?'محفوظ ✓':'احفظ الدرس'}</button>${st.done[id]?'<span class="ok">أتممت الدرس ✓</span>':''}</div></div>`;
- h+=heroH(l,lv,ch,S)+`<div class="card"><h2 class="sec">١. مقدمة</h2><p>${esc(l.intro)}</p></div>`;
+ h+=heroH(l,lv,ch,S)+(window.MIND?MIND.card(l,S.ar):'')+`<div class="card"><h2 class="sec">١. مقدمة</h2><p>${esc(l.intro)}</p></div>`;
  h+=((S.viz&&S.viz[l.id])||[]).length?`<div class="card"><h2 class="sec">٢. الفكرة في رسم</h2><div class="vznote">${showSrc()?'رسومات من عندي بتلخّص كلام المصدر المذكور في الشرح.':'رسومات توضيحية.'}</div>${S.viz[l.id].map(vizH).join('')}</div>`:'';
  h+=`<div class="card"><h2 class="sec">٣. الشرح</h2>${l.body.map((b,i)=>blk(b,i)).join('')}</div>`;
  if(l.terms&&l.terms.length)h+=`<div class="card"><h2 class="sec">٤. المصطلحات</h2>${l.terms.map(t=>`<div class="mini m0"><b>${esc(t[0])} <span style="direction:ltr;unicode-bidi:isolate;color:var(--mute)">${esc(t[1])}</span></b><div>${esc(t[2])}</div></div>`).join('')}</div>`;
