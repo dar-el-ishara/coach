@@ -74,7 +74,7 @@ const dBody=`<span class="tag">${esc(d.setup_tag||'')}</span><span class="tag">$
 h+=step('s-main',SM?'٢ · نشاط من الخطة القديمة':'٢ · تمرين رئيسي',mins('رئيسي'),cleanT(d.title_ar),dBody,'<img class="drhero" src="'+drImg(d.theme_ar,y+'-'+n)+'" alt="" loading="lazy"><div class="cap">'+(isGenDrill(y,n)?'رسم توضيحي مولّد · مش صورة من التمرين نفسه':'صورة تعبيرية · ليست صورة من التمرين نفسه')+'</div>');
 const t=s.tactical_or_scrimmage;
 if(s.scrimmage_rule){h+=step('s-tac','٣ · تكتيكي',mins('تكتيكي'),t.title,esc(t.text));h+=step('s-game',SM?'٤ · لعب حر':'٤ · تقسيمة',mins('تقسيمة'),'قاعدة التقسيمة',esc(s.scrimmage_rule.text))}
-else{const p3=st[2]?st[2].part:'تطبيقي',p4=st[3];h+=step('s-tac','٣ · '+p3,mins(p3),t.title,esc(t.text));if(p4)h+=step('s-cool','٤ · '+p4.part,p4.minutes.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)),'',s.coach_note?esc(s.coach_note.text):'')}
+else{const p3=st[2]?st[2].part:'تطبيقي',p4=st[3];if(s.game_situation){h+=step('s-tac','٣ · موقف لعب',mins('موقف لعب'),s.game_situation.title,esc(s.game_situation.text));if(s.five_v_five)h+=step('s-game','٤ · تقسيمة ٥ ضد ٥',mins('تقسيمة ٥ ضد ٥'),s.five_v_five.title,esc(s.five_v_five.text))}else{h+=step('s-tac','٣ · '+p3,mins(p3),t.title,esc(t.text));if(p4)h+=step('s-cool','٤ · '+p4.part,p4.minutes.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)),'',s.coach_note?esc(s.coach_note.text):'')}}
 const nx=Y.weeks.find(x=>x.n==n+1),pv=Y.weeks.find(x=>x.n==n-1);
 h+=`<div class="grid">${nx?`<button class="back" onclick="location.hash='#/train/${y}/${n+1}'">الأسبوع التالي →</button>`:'<span></span>'}${pv?`<button class="back" onclick="location.hash='#/train/${y}/${n-1}'">← الأسبوع السابق</button>`:'<span></span>'}</div>`;
 A.innerHTML=h;scrollTo(0,0)}
