@@ -1,5 +1,5 @@
 const APP_INTRO={
- brand:'CoachPath',
+ brand:'كوتش باث',
  title:'أكاديمية تدريب كرة القدم',
  line:'تتعلّم، تحضّر حصتك، وتقيّم لاعبيك في مكان واحد.',
  points:[
@@ -8,12 +8,12 @@ const APP_INTRO={
   'يُحفظ تقدمك على هاتفك، وتُفتح الدروس دون إنترنت بعد تنزيلها.'
  ]};
 window.APP_INTRO=APP_INTRO;
-const BRAND='CoachPath';
+const BRAND='كوتش باث';
 const logoImg=()=>((window.GEN&&GEN.logo)||'icons/logo.png');
 const $=s=>document.querySelector(s),A=$('#app'),T=$('#tabs');
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const NZ=n=>(String(n)==='0'||n===0)?'صفر':AR(n);window.NZ=NZ;
-const PC=p=>(String(p)==='0'||p===0)?'صفر٪':AR(p)+'٪';window.PC=PC;
+const PC=p=>(String(p)==='0'||p===0)?AR(0)+'٪':AR(p)+'٪';window.PC=PC;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IC={"train": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"1\" fill=\"currentColor\"/>", "terms": "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h11\"/><path d=\"M9 8h6\"/>", "grow": "<path d=\"M12 21v-9\"/><path d=\"M12 12c0-4 3-6 7-6 0 4-3 6-7 6z\"/><path d=\"M12 15c0-3-2-5-6-5 0 3 2 5 6 5z\"/>", "psy": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 10h8M8 13h5\"/>", "tired": "<rect x=\"3\" y=\"8\" width=\"16\" height=\"9\" rx=\"2.5\"/><path d=\"M21 11v3\"/><path d=\"M6 12h4\"/>", "noeq": "<path d=\"M4 9h16v11H4z\"/><path d=\"M9 9V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3\"/><path d=\"M4 14h16\"/>", "field": "<circle cx=\"12\" cy=\"7\" r=\"3\"/><path d=\"M5 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3\"/>", "match": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M12 5v14\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M3 9.5h3v5H3M21 9.5h-3v5h3\"/>", "aid": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4\"/><path d=\"M12 8v8M8 12h8\"/>", "drop": "<path d=\"M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z\"/>", "sheet": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1\"/><path d=\"M8.5 11l1.5 1.5L13 9.5M8.5 17h7\"/>", "plan": "<path d=\"M4 20l1-4L16 5l3 3L8 19z\"/><path d=\"M14 7l3 3\"/>", "star": "<path d=\"M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.2 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z\"/>", "ball": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z\"/><path d=\"M12 3v5M15.5 10.5l5-1.5M14.2 14.5l3 4M9.8 14.5l-3 4M8.5 10.5L3.5 9\"/>"};const ico=(k,s)=>`<svg class="ico" viewBox="0 0 24 24" width="${s||26}" height="${s||26}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]||IC.ball}</svg>`;
 const TABS=[

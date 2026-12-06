@@ -6,7 +6,7 @@ function role(){try{return LS.get('role','')}catch(e){return ''}}
 function showRole(force){
   if(document.getElementById('rolescr'))return;
   const d=document.createElement('div');d.id='rolescr';
-  d.innerHTML='<h1>أهلاً بيك في CoachPath</h1><p>اختار إنت مين، وهنفتحلك على الصفحة المناسبة. تقدر تغيّره بعدين من حسابي.</p>'+ROLES.map(r=>`<button class="rl" data-r="${r[0]}"><span class="ic">${r[1]}</span><span><b>${r[2]}</b><small>${r[3]}</small></span></button>`).join('')+'<div class="nt">كل الدروس مفتوحة من الأول في كل الأحوال.</div>';
+  d.innerHTML='<h1>أهلاً بيك في كوتش باث</h1><p>اختار إنت مين، وهنفتحلك على الصفحة المناسبة. تقدر تغيّره بعدين من حسابي.</p>'+ROLES.map(r=>`<button class="rl" data-r="${r[0]}"><span class="ic">${r[1]}</span><span><b>${r[2]}</b><small>${r[3]}</small></span></button>`).join('')+'<div class="nt">كل الدروس مفتوحة من الأول في كل الأحوال.</div>';
   document.body.appendChild(d);
   d.onclick=e=>{const b=e.target.closest('.rl');if(!b)return;const r=ROLES.find(x=>x[0]===b.dataset.r);try{LS.set('role',r[0])}catch(_){}d.remove();location.hash=r[4];if(r[4]==='#/')setTimeout(inject,100)}
 }
