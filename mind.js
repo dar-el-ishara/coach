@@ -46,9 +46,9 @@
   return `<div class="card"><h2 class="sec">خريطة الدرس</h2>${svg(les,subjTitle)}<small style="color:var(--mute);display:block;margin-top:8px">الخريطة مولّدة من عناوين الدرس ومصطلحاته وخلاصته، مش رسمة ثابتة.</small></div>`;
  }
  function stageSvg(st){
-  const B=st.items.map(it=>({t:AR(it.week)+' · '+it.name, sub:(it.state==='ok'?'مواليد '+AR(it.year)+' أسبوع '+AR(it.n):'تمرين عام'), ok:it.state==='ok'}));
+  const B=st.items.map(it=>({t:AR(it.week)+' · '+it.name, sub:(it.state==='ok'?AR(it.year)+' · الأسبوع '+AR(it.n):'تمرين عام'), ok:it.state==='ok'}));
   const cols=2, CW=168, GAPX=8, GAPY=8, PAD=8, W=352;
-  const colX=[PAD, PAD+CW+GAPX];
+  const colX=[W-PAD-CW, PAD];
   const rows=Math.ceil(B.length/cols);
   const heights=B.map(b=>{const lines=wrap(b.sub,22);return Math.max(50,34+lines.length*15)});
   const rowH=[];for(let r=0;r<rows;r++){rowH[r]=Math.max(heights[r*cols]||0,heights[r*cols+1]||0)}
