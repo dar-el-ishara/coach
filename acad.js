@@ -107,9 +107,9 @@ function currHtml(S,cur,st){const all=allLessons(S),dn=all.filter(l=>st.done[l.i
 function acadLesson(S,id,st){
  const[l,lv,ch]=findLesson(S,id);if(!l)return acadSubject(S,'b',st);
  if(isLocked(S,id)){const o=lockOrder(S),i=o.findIndex(x=>x[1].id===id),pv=o[i-1][1];
-  A.innerHTML=acadBack('#/acad/'+S.id,'← '+esc(S.ar))+hdr(esc(l.ar),'')+`<div class="card"><h2 class="sec">الدرس مقفول</h2><p style="margin:0 0 10px">قفل الدروس مُفعَّل. يُفتح هذا الدرس بعد إتمام الدرس السابق.</p><p style="color:var(--mute);margin:0 0 12px">الدرس السابق: ${esc(pv.ar)}</p><button class="btn" onclick="location.hash='#/acad/${S.id}/l/${pv.id}'">افتح الدرس السابق</button><button class="btn alt" style="margin-top:8px;width:100%" onclick="location.hash='#/acad'">إعدادات القفل</button></div>`;scrollTo(0,0);return}
+  A.innerHTML=acadBack('#/acad/'+S.id,'← '+esc(S.ar))+'<h2 class="lh">'+esc(l.ar)+'</h2>'+`<div class="card"><h2 class="sec">الدرس مقفول</h2><p style="margin:0 0 10px">قفل الدروس مُفعَّل. يُفتح هذا الدرس بعد إتمام الدرس السابق.</p><p style="color:var(--mute);margin:0 0 12px">الدرس السابق: ${esc(pv.ar)}</p><button class="btn" onclick="location.hash='#/acad/${S.id}/l/${pv.id}'">افتح الدرس السابق</button><button class="btn alt" style="margin-top:8px;width:100%" onclick="location.hash='#/acad'">إعدادات القفل</button></div>`;scrollTo(0,0);return}
  const ls=lessonsOf(S,lv.k),ix=ls.findIndex(x=>x.id===id),nx=ls[ix+1],pv=ls[ix-1],note=st.notes[id]||'';
- let h=acadBack(`#/acad/${S.id}/${lv.k}`,'← '+esc(S.ar)+' · '+LVL[lv.k][2])+hdr(esc(l.ar),'');
+ let h=acadBack(`#/acad/${S.id}/${lv.k}`,'← '+esc(S.ar)+' · '+LVL[lv.k][2])+'<h2 class="lh">'+esc(l.ar)+'</h2>';
  h+=`<div class="card"><small style="color:var(--mute)">${esc(ch.h)} · ${LVL[lv.k][2]}</small><div class="row" style="margin-top:8px"><button class="btn alt" id="sv">${st.save[id]?'محفوظ ✓':'احفظ الدرس'}</button>${st.done[id]?'<span class="ok">أتممت الدرس ✓</span>':''}</div></div>`;
  h+=heroH(l,lv,ch,S)+`<div class="card"><h2 class="sec">١. مقدمة</h2><p>${esc(l.intro)}</p></div>`;
  h+=((S.viz&&S.viz[l.id])||[]).length?`<div class="card"><h2 class="sec">٢. الفكرة في رسم</h2><div class="vznote">${showSrc()?'رسومات من عندي بتلخّص كلام المصدر المذكور في الشرح.':'رسومات توضيحية.'}</div>${S.viz[l.id].map(vizH).join('')}</div>`:'';

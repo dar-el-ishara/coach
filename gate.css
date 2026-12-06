@@ -1,0 +1,16 @@
+/* gate: enforced palette + no gradient/shadow */
+html,body{background:#F6F1E7!important;background-image:none!important}
+#app{background:#F6F1E7!important}
+body,#app,#app *{box-shadow:none!important;text-shadow:none!important}
+*{background-image:none!important}
+#app .card,#app .sbox,#app .mini,#app .rv,#app .term,#app .say,#app .ps,#app .chipb,#app .stat,#app .sc,#app .bigb,#app .tp,#app .cv2,#app .pin,#app .tile,#app .subj,#app .wk,#app .hsearch,#app .tocwrap,#app .hcard,#app .lt,#app .lh,#app .lhead{background:#FFFAF0!important;background-image:none!important}
+body,#app,#app p,#app div,#app li,#app span,#app b,#app small,#app strong,#app td,#app th{color:#1F2328}
+#app h1,#app h2,#app h3,#app h4,#app .sec,#app .sec-title,#app .card-sec,#app .gl{color:#1F2328!important}
+#app .hchip,#app .chip,#app .tag,#app .lv{background:#EFE4CE!important;color:#1F2328!important;border-color:#DCCFB4!important}
+#app .tbb{color:#1F2328!important}
+#app .tbb svg path{stroke:#1F2328!important;fill:none}
+#app .tbt{color:#1F2328!important}
+#app a{color:#1F2328}
+#app .hgoals div{color:#1F2328!important}
+
+#app h2.lh{color:#C8102E!important;font:800 22px Cairo,sans-serif!important;line-height:1.35!important;margin:2px 0 12px!important;text-align:right!important}
