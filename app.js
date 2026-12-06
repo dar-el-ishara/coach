@@ -73,7 +73,7 @@ function curriculumPage(){tabs('train');const P=(window.__BUNDLE&&window.__BUNDL
 if(!P||!P.stages||!P.stages.length){A.innerHTML=`<button class="back" onclick="location.hash='#/train'">← الفئات</button>`+hdr('الخطة الرسمية','١٠ / ١٢ / ١٢ أسبوع')+`<div class="card"><p>الخطة مش موجودة في النسخة دي. اقفل التطبيق وافتحه تاني عشان تسحب المحتوى من السيرفر.</p></div>`;return}
 const cnt=st=>P.stages.reduce((a,s)=>a+s.items.filter(i=>i.state==='ok').length,0);
 const ok=cnt(),miss=P.stages.reduce((a,s)=>a+s.items.filter(i=>i.state!=='ok').length,0);
-let h=`<button class="back" onclick="location.hash='#/train'">← الفئات</button>`+hdr('الخطة الرسمية','أسبوع بالاسم من المنهج الرسمي')+`<div class="card"><b class="h">٣ مراحل · ١٠ / ١٢ / ١٢ أسبوع</b><p style="margin:4px 0">كل أسبوع في المنهج مربوط بوحدة موجودة في المرجع. الأسبوع اللي ملهوش مطابق معلّم «ناقص» ومش بنخترع له تمرين.</p><p style="margin:0;color:var(--mute)">مطابق: ${AR(ok)} · ناقص: ${AR(miss)}</p></div>`;
+let h=`<button class="back" onclick="location.hash='#/train'">← الفئات</button>`+hdr('الخطة الرسمية','أسبوع بالاسم من المنهج الرسمي')+`<div class="card"><b class="h">٣ مراحل · ١٠ / ١٢ / ١٢ أسبوع</b><p style="margin:4px 0">كل أسبوع في المنهج مربوط بوحدة موجودة في المرجع. الأسبوع اللي ملهوش مطابق معلّم «ناقص» ومش بنخترع له تمرين.</p><p style="margin:0;color:var(--mute)">من خططك: ${AR(ok)} · تمرين عام: ${AR(miss)}</p></div>`;
 P.stages.forEach(st=>{
  h+=`<div class="card"><h2 class="sec">${esc(st.ar)} <span class="tag">${AR(st.weeks)} أسبوع</span></h2><p style="margin:0 0 10px;color:var(--mute)">${esc(st.ages)} · ${esc(st.split)}</p>`;
  st.items.forEach(it=>{
