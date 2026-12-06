@@ -46,32 +46,35 @@
   return `<div class="card"><h2 class="sec">خريطة الدرس</h2>${svg(les,subjTitle)}<small style="color:var(--mute);display:block;margin-top:8px">الخريطة مولّدة من عناوين الدرس ومصطلحاته وخلاصته، مش رسمة ثابتة.</small></div>`;
  }
  function stageSvg(st){
-  const B=st.items.map(it=>({t:AR(it.week)+' · '+it.name, sub:(it.state==='ok'?'الأسبوع '+AR(it.n)+' · '+AR(it.year):'تمرين عام'), ok:it.state==='ok'}));
-  const cols=2, CW=168, GAPX=8, GAPY=8, PAD=8, W=352;
+  const CW=160, GAPX=16, GAPY=10, PAD=8, W=352;
   const colX=[W-PAD-CW, PAD];
-  const rows=Math.ceil(B.length/cols);
-  const heights=B.map(b=>{const lines=wrap(b.sub,22);return Math.max(50,34+lines.length*15)});
-  const rowH=[];for(let r=0;r<rows;r++){rowH[r]=Math.max(heights[r*cols]||0,heights[r*cols+1]||0)}
-  const hubH=64, hubY=PAD;
-  let y=hubY+hubH+22; const pos=[];
-  for(let r=0;r<rows;r++){for(let c=0;c<cols;c++){const i=r*cols+c;if(i>=B.length)continue;pos[i]={x:colX[c],y:y,h:rowH[r]}}y+=rowH[r]+GAPY}
-  const H=y+PAD-4;
+  const B=st.items.map(it=>{
+    const sub=['أسبوع '+AR(it.week)+' من '+AR(st.weeks)];
+    if(it.state!=='ok')sub.push('تمرين عام');
+    return {t:wrap(it.name,17).slice(0,2),sub:sub,ok:it.state==='ok'};
+  });
+  const rows=Math.ceil(B.length/2);
+  const hOf=b=>10+b.t.length*18+b.sub.length*15+8;
+  const rowH=[];for(let r=0;r<rows;r++){const a=B[r*2],b=B[r*2+1];rowH[r]=Math.max(a?hOf(a):0,b?hOf(b):0)}
+  const hubH=52,hubY=PAD;
+  let y=hubY+hubH+24;const pos=[];
+  for(let r=0;r<rows;r++){for(let c=0;c<2;c++){const i=r*2+c;if(i>=B.length)continue;pos[i]={x:colX[c],y:y,h:rowH[r]}}y+=rowH[r]+GAPY}
+  const H=y+PAD-2;
   let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة ذهنية للقسم" style="display:block;max-width:100%;height:auto">`;
-  s+=`<defs><style>.sh{font:800 16px Cairo,sans-serif;fill:#fff}.ss{font:700 12px Cairo,sans-serif;fill:#e7ddc9}.sb{font:800 13.5px Cairo,sans-serif;fill:#1f2328}.sp{font:700 11.5px Cairo,sans-serif;fill:#6b7280}.sc{fill:none;stroke:#c8102e;stroke-width:1.6;opacity:.55}</style></defs>`;
+  s+=`<defs><style>.sh{font:800 16px Cairo,sans-serif;fill:#fff}.ss{font:700 12px Cairo,sans-serif;fill:#e7ddc9}.sb{font:800 13px Cairo,sans-serif;fill:#1f2328}.sp{font:700 11.5px Cairo,sans-serif;fill:#6b7280}.sc{fill:none;stroke:#c8102e;stroke-width:1.4;opacity:.5}</style></defs>`;
   s+=`<rect x="0" y="0" width="${W}" height="${H}" rx="16" fill="#f6f1e7"/>`;
   s+=`<rect x="${PAD}" y="${hubY}" width="${W-2*PAD}" height="${hubH}" rx="14" fill="#1f2328"/>`;
-  s+=`<text class="sh" x="${W/2}" y="${hubY+26}" text-anchor="middle" direction="rtl">${esc(st.ar)}</text>`;
-  s+=`<text class="ss" x="${W/2}" y="${hubY+44}" text-anchor="middle" direction="rtl">\u200F${esc(st.ages)} · ${AR(st.weeks)} أسبوع · حصة ٦٠ دقيقة</text>`;
-  s+=`<text class="ss" x="${W/2}" y="${hubY+58}" text-anchor="middle" direction="rtl">${esc(st.split)}</text>`;
+  s+=`<text class="sh" x="${W/2}" y="${hubY+24}" text-anchor="middle" direction="rtl">${esc(st.ar)}</text>`;
+  s+=`<text class="ss" x="${W/2}" y="${hubY+42}" text-anchor="middle" direction="rtl">${esc(st.ages+' · '+AR(st.weeks)+' أسبوع · حصة ٦٠ دقيقة')}</text>`;
   const hy=hubY+hubH;
   B.forEach((b,i)=>{
    const p=pos[i];if(!p)return;
    const cx=p.x+CW/2;
-   s+=`<path class="sc" d="M ${W/2} ${hy} L ${W/2} ${p.y-9} L ${cx} ${p.y-9} L ${cx} ${p.y}" stroke-linejoin="round"/>`;
+   s+=`<path class="sc" d="M ${W/2} ${hy} L ${W/2} ${p.y-10} L ${cx} ${p.y-10} L ${cx} ${p.y}" stroke-linejoin="round"/>`;
    s+=`<rect x="${p.x}" y="${p.y}" width="${CW}" height="${p.h}" rx="12" fill="#fffaf0" stroke="${b.ok?'#e7ddc9':'#d97706'}"/>`;
    s+=`<rect x="${p.x+CW-4}" y="${p.y+8}" width="4" height="${p.h-16}" rx="2" fill="${b.ok?'#c8102e':'#d97706'}"/>`;
-   s+=`<text class="sb" x="${p.x+CW-14}" y="${p.y+19}" text-anchor="start" direction="rtl">${esc(cut(b.t,24))}</text>`;
-   wrap(b.sub,22).forEach((ln,k)=>{s+=`<text class="sp" x="${p.x+CW-14}" y="${p.y+36+k*15}" text-anchor="start" direction="rtl">${esc(ln)}</text>`});
+   b.t.forEach((ln,k)=>{s+=`<text class="sb" x="${p.x+CW-12}" y="${p.y+20+k*18}" text-anchor="start" direction="rtl">${esc(ln)}</text>`});
+   b.sub.forEach((ln,k)=>{s+=`<text class="sp" x="${p.x+CW-12}" y="${p.y+20+b.t.length*18+k*15}" text-anchor="start" direction="rtl">${esc(ln)}</text>`});
   });
   s+='</svg>';
   return s}
