@@ -14,3 +14,22 @@ body,#app,#app p,#app div,#app li,#app span,#app b,#app small,#app strong,#app t
 #app .hgoals div{color:#1F2328!important}
 
 #app h2.lh{color:#C8102E!important;font:800 22px Cairo,sans-serif!important;line-height:1.35!important;margin:2px 0 12px!important;text-align:right!important}
+
+#tb{background:#FFFAF0!important;border-bottom:1px solid #E7DDC9!important;box-shadow:none!important}
+#tb .lg,#tb .tbt,#tb .lg b,#tb .lg small{color:#1F2328!important}
+#tb button{background:#F4EADA!important;color:#1F2328!important;border:1px solid #E7DDC9!important}
+#tb button svg path{stroke:#1F2328!important}
+#tabs{background:#FFFAF0!important;border-top:1px solid #E7DDC9!important}
+#tabs button{color:#5B636B!important;background:transparent!important}
+#tabs button.on{color:#C8102E!important}
+#tabs button svg path{stroke:currentColor!important}
+
+#app .pb i{min-width:0!important;display:block!important;border-radius:99px}
+#app .pb{min-height:7px}
+
+#app .ctacard em,#app .cta em{display:none!important}
+
+#app .ctacard,#app .ctacard *{background:#FFFAF0!important;color:#1F2328!important}
+#app .ctacard{border:1px solid #E7DDC9!important}
+#app .ctacard small{color:#5B636B!important}
+#app .ctacard b{color:#1F2328!important}

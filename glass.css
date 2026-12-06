@@ -2,42 +2,18 @@
    CoachPath — نظام تصميم Testing Pro (المرجع البصري لكل التطبيقات)
    كريمي + أحمر + برتقالي + فحمي. بلا ظلال، بلا أخضر، بلا تدرجات تزيينية.
    ============================================================ */
-html,html[data-theme],html[data-theme=light]{
+html,html[data-theme],html[data-theme=light],html[data-theme=dark]{
   --bg:#f6f1e7; --card:#fffaf0; --ink:#1f2328; --mut:#5b636b;
-  --pri:#c8102e; --acc:#d97706; --line:#e2d9c6; --chip:#efe6d2;
-  --ok:#c2410c; --bad:#b91c1c; --warn:#b45309; --hd:#1f2328; --hdt:#ffffff;
-  /* remap legacy tokens */
-  --mute:var(--mut); --soft:#f3ead9; --soft2:#f3ead9; --tw:#fbeed3;
-  --a:var(--pri); --ac:var(--pri); --ab:#f7e6e2; --sky:#f7e6e2;
-  --mint:#f3ead9; --sun:#fbeed3; --rose:#f9e3e3; --lav:#f1e9dc;
-  --navy:#1f2328; --navy2:#2a2f35; --num:#b45309; --gold:#b45309;
-  --em:#b91c1c; --em2:#c2410c; --sh:#1f2328;
-  --h1:#c8102e; --h2:#d97706; --h3:#1f2328; --h4:#9a3412; --h5:#b45309;
-  --h5bg:#fbeed3; --h5ln:#e2d9c6; --navbg:#fffaf0; --tw2:#f3ead9;
-  font-size:18px;
-}
-html[data-theme=light]{
-  --bg:#f6f1e7; --card:#fffaf0; --ink:#1f2328; --mut:#5b636b;
-  --pri:#c8102e; --acc:#d97706; --line:#e2d9c6; --chip:#efe6d2;
-  --hd:#1f2328; --hdt:#ffffff; --navbg:#fffaf0;
-  --soft:#f3ead9; --soft2:#f3ead9; --tw:#fbeed3; --ab:#f7e6e2; --sky:#f7e6e2;
-  --mint:#f3ead9; --sun:#fbeed3; --rose:#f9e3e3; --lav:#f1e9dc;
-  --navy:#1f2328; --navy2:#2a2f35; --num:#b45309; --gold:#b45309; --sh:#1f2328;
-  --h1:#c8102e; --h2:#d97706; --h3:#1f2328; --h4:#9a3412; --h5:#b45309;
-  color-scheme:light;
-}
-html[data-theme=dark]{
-  --bg:#14171a; --card:#1f2428; --ink:#f1ede4; --mut:#a7afb7;
-  --pri:#ff5a6e; --acc:#fbbf24; --line:#323941; --chip:#2a3038;
-  --hd:#0c0e10; --hdt:#ffffff; --navbg:#1f2428;
-  --mute:var(--mut); --soft:#262c31; --soft2:#262c31; --tw:#332b1c;
-  --a:var(--pri); --ac:var(--pri); --ab:#2a2024; --sky:#2a2024;
-  --mint:#262c31; --sun:#332b1c; --rose:#2b2125; --lav:#262c31;
-  --navy:#1f2428; --navy2:#2a3038; --num:#fbbf24; --gold:#fbbf24;
-  --em:#ff5a6e; --em2:#fbbf24; --sh:#0c0e10;
-  --h1:#ff5a6e; --h2:#fbbf24; --h3:#f1ede4; --h4:#fbbf24; --h5:#fbbf24;
-  --h5bg:#332b1c; --h5ln:#323941;
-  color-scheme:dark;
+  --pri:#c8102e; --acc:#c8102e; --line:#e7ddc9; --chip:#efe6d2;
+  --ok:#1f2328; --bad:#c8102e; --warn:#c8102e; --hd:#1f2328; --hdt:#fffaf0;
+  --mute:var(--mut); --soft:#efe4ce; --soft2:#f4eada; --tw:#f4eada;
+  --a:var(--pri); --ac:var(--pri); --ab:#f4eada; --sky:#f4eada;
+  --mint:#f4eada; --sun:#f4eada; --rose:#f4eada; --lav:#f4eada;
+  --navy:#fffaf0; --navy2:#f4eada; --num:#c8102e; --gold:#c8102e;
+  --em:#c8102e; --em2:#c8102e; --sh:#1f2328;
+  --h1:#c8102e; --h2:#1f2328; --h3:#1f2328; --h4:#1f2328; --h5:#1f2328;
+  --h5bg:#f4eada; --h5ln:#e7ddc9; --navbg:#fffaf0; --tw2:#f4eada;
+  font-size:18px; color-scheme:light;
 }
 *,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
 body,html body,html[data-theme] body,html[data-theme=light] body,html[data-theme=dark] body{background:var(--bg)!important;background-image:none!important;color:var(--ink)!important}
@@ -55,8 +31,8 @@ small,.mut,.hd small{color:var(--mut)}
 #tb{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:6px;min-height:54px;
   padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top));padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right));
   background:var(--hd)!important;background-image:none!important;color:var(--hdt);border:0!important;border-bottom:1px solid rgba(0,0,0,.25)!important;border-radius:0!important;margin:0!important}
-#tb .tbt{flex:1;min-width:0;text-align:center;direction:rtl;font-size:15px;font-weight:800;line-height:1.6;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tb .tbb{flex:none;width:40px;height:40px;display:grid;place-items:center;background:transparent!important;border:0!important;color:#fff;padding:0;cursor:pointer}
+#tb .tbt{flex:1;min-width:0;text-align:center;direction:rtl;font-size:15px;font-weight:800;line-height:1.6;color:#FFFAF0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tb .tbb{flex:none;width:40px;height:40px;display:grid;place-items:center;background:transparent!important;border:0!important;color:#FFFAF0;padding:0;cursor:pointer}
 #tb .tbb svg{width:22px;height:22px;stroke-width:2.3;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #tb input,#tb .lg,#tb #tbq{display:none!important}
 @media (max-width:380px){#tb .tbt{font-size:13.5px}}
@@ -174,9 +150,9 @@ html[data-theme] #tabs,html #tabs,#tabs{background:var(--navbg)!important;backgr
 html[data-theme] #tabs button,#tabs button{color:var(--mut)!important;background:transparent!important;border:0!important;font:700 11.5px/1.35 Cairo!important;padding:4px 0!important}
 html[data-theme] #tabs button.on,#tabs button.on{color:var(--pri)!important}
 #tabs button.on::before,#tabs button.on::after{background:var(--pri)!important;height:3px!important;width:22px!important}
-html[data-theme] #tb,html #tb,#tb{background:var(--hd)!important;background-image:none!important;color:#fff!important;border:0!important;border-bottom:1px solid rgba(0,0,0,.3)!important;box-shadow:none!important;border-radius:0!important;min-height:54px!important;padding:6px 8px!important;padding-top:calc(6px + env(safe-area-inset-top))!important;padding-left:calc(8px + env(safe-area-inset-left))!important;padding-right:calc(8px + env(safe-area-inset-right))!important}
-#tb .tbt{color:#fff!important}
-#tb .tbb svg{stroke:#fff!important;fill:none!important}
+html[data-theme] #tb,html #tb,#tb{background:var(--card)!important;background-image:none!important;color:var(--ink)!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;border-radius:0!important;min-height:54px!important;padding:6px 8px!important;padding-top:calc(6px + env(safe-area-inset-top))!important;padding-left:calc(8px + env(safe-area-inset-left))!important;padding-right:calc(8px + env(safe-area-inset-right))!important}
+#tb .tbt{color:var(--ink)!important}
+#tb .tbb svg{stroke:var(--ink)!important;fill:none!important}
 #tabs button.on::before,#tabs button.on::after{display:none!important}
 /* أولوية قصوى للمكوّنات الأساسية */
 html[data-theme] .back,html .back,.back{background:var(--card)!important;color:var(--pri)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:12px!important;padding:8px 16px!important;font:700 15px Cairo!important;min-height:44px}
@@ -194,7 +170,7 @@ html[data-theme] p,html[data-theme] li,html[data-theme] span,html[data-theme] b,
 html[data-theme] .card small,html[data-theme] .wk small,html[data-theme] .tile small{color:var(--mut)!important}
 html[data-theme] .gl{color:var(--acc)!important}
 html[data-theme] .chipb{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:999px!important}
-html[data-theme] .chipb.on{background:var(--pri)!important;color:#fff!important;border-color:var(--pri)!important}
+html[data-theme] .chipb.on{background:var(--pri)!important;color:#FFFAF0!important;border-color:var(--pri)!important}
 html[data-theme] .lfig img,html[data-theme] .fig img{border:1px solid var(--line)!important;border-radius:12px!important}
 /* مكوّنات صفحة الدرس */
 #app details,#app summary{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:14px!important;color:var(--ink)!important;box-shadow:none!important}
@@ -230,7 +206,7 @@ html[data-theme] #app .btn.alt{background:var(--chip)!important;color:var(--ink)
 #offbar{background:var(--card)!important;background-image:none!important;border:1px solid var(--line)!important;border-radius:14px 14px 0 0!important;color:var(--ink)!important;box-shadow:none!important;left:8px!important;right:8px!important;bottom:calc(60px + env(safe-area-inset-bottom))!important;padding:10px 12px!important}
 #offbar *{color:var(--ink)!important}
 #offbar .bar,#offbar i,#offbar u{background:var(--chip)!important}
-#offbar button{background:var(--pri)!important;color:#fff!important;border:0!important;border-radius:12px!important;min-height:38px;padding:6px 14px!important;font:700 14px Cairo!important}
+#offbar button{background:var(--pri)!important;color:#FFFAF0!important;border:0!important;border-radius:12px!important;min-height:38px;padding:6px 14px!important;font:700 14px Cairo!important}
 #offbar .pc,#offbar b{color:var(--pri)!important}
 body.hasoff #app{padding-bottom:190px!important}
 html[data-theme] #app details,html[data-theme] #app summary,.card details{outline:0!important;border:1px solid var(--line)!important;box-shadow:none!important}

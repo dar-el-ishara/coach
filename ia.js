@@ -144,7 +144,7 @@ function subjectCta(){
  const ls=allLessons(S);if(!ls.length)return;
  const nxt=ls.find(l=>!st.done[l.id])||ls[0];
  const dn=ls.filter(l=>st.done[l.id]).length;
- const html=`<button class="ctacard" id="gocta" style="margin:0 0 14px" onclick="location.hash='#/acad/${S.id}/l/${nxt.id}'"><span class="pl">${ico('play',22)}</span><span><small>${dn?'كمّل':'ابدأ'} · ${AR(dn)} من ${AR(ls.length)} درس خلصت</small><b>${esc(nxt.ar)}</b></span><em>‹</em></button>`;
+ const html=`<button class="ctacard" id="gocta" style="margin:0 0 14px" onclick="location.hash='#/acad/${S.id}/l/${nxt.id}'"><span class="pl">${ico('play',22)}</span><span><small>${dn?'كمّل':'ابدأ'} · خلصت ${AR(dn)} من ${AR(ls.length)} درس</small><b>${esc(nxt.ar)}</b></span></button>`;
  const cards=app.querySelectorAll('.card');
  if(cards.length)cards[0].insertAdjacentHTML('afterend',html);else app.insertAdjacentHTML('afterbegin',html);
 }
