@@ -77,9 +77,9 @@ function splitChips(txt){
  const parts=String(txt||'').split(' / ');
  let h='<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px">';
  parts.forEach(x=>{const m=x.match(/^(.*?)\s+([٠-٩]+)$/);
-  h+='<span style="display:inline-block;border:1px solid #e7ddc9;border-radius:10px;padding:4px 9px;font:700 15px Cairo,sans-serif;color:#1f2328">'+
-     esc(m?m[1]:x)+(m?' <b style="font-size:17px">'+esc(m[2])+'</b> د':'')+'</span>'});
- h+='<span style="color:#6b7280;font:700 15px Cairo,sans-serif">= ٦٠ دقيقة</span></div>';
+  h+='<span style="display:inline-block;border:1px solid #e7ddc9;border-radius:10px;padding:4px 9px;font:700 14px Cairo,sans-serif;color:#1f2328">'+
+     esc(m?m[1]:x)+(m?' <b style="font-size:22px;font-weight:800">'+esc(m[2])+'</b> <span style="font-size:13px;color:#6b7280">د</span>':'')+'</span>'});
+ h+='<span style="color:#6b7280;font:700 15px Cairo,sans-serif">= <b style="font-size:20px;color:#1f2328">٦٠</b> دقيقة</span></div>';
  return h}
 function curriculumPage(){tabs('train');const P=(window.__BUNDLE&&window.__BUNDLE.plan)||null;
 if(!P||!P.stages||!P.stages.length){A.innerHTML=`<button class="back" onclick="location.hash='#/train'">← الفئات</button>`+hdr('الخطة الرسمية','١٠ / ١٢ / ١٢ أسبوع')+`<div class="card"><p>الخطة مش موجودة في النسخة دي. اقفل التطبيق وافتحه تاني عشان تسحب المحتوى من السيرفر.</p></div>`;return}
