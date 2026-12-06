@@ -33,3 +33,6 @@ body,#app,#app p,#app div,#app li,#app span,#app b,#app small,#app strong,#app t
 #app .ctacard{border:1px solid #E7DDC9!important}
 #app .ctacard small{color:#5B636B!important}
 #app .ctacard b{color:#1F2328!important}
+
+#app .mmxh b,#app .mmxch b{color:#1F2328!important}
+#app .mmxh small,#app .mmxch small{color:#5B636B!important}
