@@ -94,7 +94,7 @@ let h=`<button class="back" onclick="location.hash='#/train'">← الفئات</
 P.stages.forEach(st=>{
  h+=`<div class="card"><h2 class="sec">${esc(st.ar)} <span class="tag">${weeksW(st.weeks)}</span></h2><p style="margin:0 0 6px;color:var(--mute)">${esc(agesW(st.ages))}</p>${splitChips(st.split)}`+((window.MIND&&MIND.stage)?'<div class="lab" style="margin:8px 0 4px">الخريطة الذهنية للقسم</div><div style="margin:0 0 12px">'+MIND.stage(st)+'</div>':'');
  st.items.forEach(it=>{
-  if(it.state==='ok'){h+=`<button class="wk" onclick="location.hash='#/train/${it.year}/${it.n}'"><i>${AR(it.week)}</i><div><b>${esc(it.name)}</b> <span class="tag">من خططك</span><br><small style="color:var(--mute)">${esc(it.theme)} · مواليد ${AR(it.year)} أسبوع ${AR(it.n)}</small></div></button>`}
+  if(it.state==='ok'){h+=`<button class="wk" onclick="location.hash='#/train/${it.year}/${it.n}'"><i>${AR(it.week)}</i><div><b>${esc(it.name)}</b> <span class="tag">من خططك</span><br><small style="color:var(--mute)">مواليد ${AR(it.year)} · الأسبوع ${AR(it.n)}</small></div></button>`}
   else if(it.state==='general'){h+=`<button class="wk" onclick="location.hash='#/cdrill/${st.key}/${it.week}'"><i>${AR(it.week)}</i><div><b>${esc(it.name)}</b> <span class="tag">تمرين عام</span><br><small style="color:var(--mute)">${esc(it.drill.title)}</small></div></button>`}
   else{h+=`<div class="wk" style="opacity:.8"><i>${AR(it.week)}</i><div><b>${esc(it.name)}</b><br><small style="color:var(--mute)">ناقص</small></div></div>`}
  });
