@@ -79,7 +79,7 @@ const cnt=st=>P.stages.reduce((a,s)=>a+s.items.filter(i=>i.state==='ok').length,
 const ok=cnt(),miss=P.stages.reduce((a,s)=>a+s.items.filter(i=>i.state!=='ok').length,0);
 let h=`<button class="back" onclick="location.hash='#/train'">← الفئات</button>`+hdr('الخطة الرسمية','أسبوع بالاسم من المنهج الرسمي')+`<div class="card"><b class="h">٣ مراحل · ١٠ / ١٢ / ١٢ أسبوع</b><p style="margin:4px 0">كل أسبوع في المنهج مربوط بوحدة من خططك بنفس الموضوع. الأسبوع اللي ملهوش مطابق في خططك بياخد تمرين عام متعارف عليه بنفس الهدف ومناسب للسن، ومعلّم «تمرين عام».</p><p style="margin:0;color:var(--mute)">من خططك: ${AR(ok)} · تمرين عام: ${AR(miss)}</p></div>`;
 P.stages.forEach(st=>{
- h+=`<div class="card"><h2 class="sec">${esc(st.ar)} <span class="tag">${AR(st.weeks)} أسبوع</span></h2><p style="margin:0 0 10px;color:var(--mute)">${esc(st.ages)} · ${esc(st.split)}</p>`;
+ h+=`<div class="card"><h2 class="sec">${esc(st.ar)} <span class="tag">${AR(st.weeks)} أسبوع</span></h2><p style="margin:0 0 6px;color:var(--mute)">${esc(st.ages)} · ${esc(st.split)}</p>`+((window.MIND&&MIND.stage)?'<div style="margin:6px 0 10px">'+MIND.stage(st)+'</div>':'');
  st.items.forEach(it=>{
   if(it.state==='ok'){h+=`<button class="wk" onclick="location.hash='#/train/${it.year}/${it.n}'"><i>${AR(it.week)}</i><div><b>${esc(it.name)}</b> <span class="tag">من خططك</span><br><small style="color:var(--mute)">${esc(it.theme)} · مواليد ${AR(it.year)} أسبوع ${AR(it.n)}</small></div></button>`}
   else if(it.state==='general'){h+=`<button class="wk" onclick="location.hash='#/cdrill/${st.key}/${it.week}'"><i>${AR(it.week)}</i><div><b>${esc(it.name)}</b> <span class="tag">تمرين عام</span><br><small style="color:var(--mute)">${esc(it.drill.title)}</small></div></button>`}
