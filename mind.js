@@ -36,8 +36,8 @@
    s+=`<path class="mc" d="M ${W/2} ${hy} C ${W/2} ${hy+12}, ${cx} ${p.y-12}, ${cx} ${p.y}"/>`;
    s+=`<rect x="${p.x}" y="${p.y}" width="${CW}" height="${p.h}" rx="12" fill="#fffaf0" stroke="#e7ddc9"/>`;
    s+=`<rect x="${p.x+CW-4}" y="${p.y+8}" width="4" height="${p.h-16}" rx="2" fill="#c8102e"/>`;
-   s+=`<text class="mt" x="${p.x+CW-14}" y="${p.y+19}" text-anchor="end" direction="rtl">${esc(b[0])}</text>`;
-   wrap(b[1],26).forEach((ln,k)=>{s+=`<text class="mb" x="${p.x+CW-14}" y="${p.y+37+k*17}" text-anchor="end" direction="rtl">${esc(ln)}</text>`});
+   s+=`<text class="mt" x="${p.x+CW-14}" y="${p.y+19}" text-anchor="start" direction="rtl">${esc(b[0])}</text>`;
+   wrap(b[1],26).forEach((ln,k)=>{s+=`<text class="mb" x="${p.x+CW-14}" y="${p.y+37+k*17}" text-anchor="start" direction="rtl">${esc(ln)}</text>`});
   });
   s+='</svg>';
   return s;
