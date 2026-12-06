@@ -91,6 +91,15 @@ A.innerHTML=h}
 function year(y){const Y=DATA[y];tabs('train');A.innerHTML=`<button class="back" onclick="location.hash='#/train'">← الفئات</button>`+hdr('مواليد '+AR(y),Y.age)+`<span class="phase">${esc(Y.phase)}</span><div style="height:12px"></div>`+Y.weeks.map(w=>`<button class="wk ${w.n>10?'ex':''}" onclick="location.hash='#/train/${y}/${w.n}'"><img class="wkt" src="${drImg(w.drill.theme_ar,y+'-'+w.n)}" alt="" loading="lazy"><i>${AR(w.n)}</i><div><b>${esc(w.drill.theme_ar)}</b>${w.plan?'<span class="tag" style="margin-inline-start:6px">خطة '+AR(w.plan.week)+'</span>':''}<br><small style="color:var(--mute)">${esc(cleanT(w.drill.title_ar))}</small></div></button>`).join('')}
 function stepGallery(y,n){const G=window.GEN||{};let S=G.steps&&G.steps[y+'-'+n];if(S&&!Array.isArray(S))S=Object.keys(S).sort((a,b)=>a-b).map(k=>S[k]);if(!S||!S.length)return '';return '<div class="lab">الخطوات بالصور</div><div class="sgallery">'+S.map((u,i)=>`<figure><img src="${u}" alt=""><figcaption>${AR(i+1)}</figcaption></figure>`).join('')+'</div><div class="cap">صور مولّدة للخطوات · الترتيب والنص هو المرجع</div>'}
 function step(cls,name,min,title,body,media){return `<div class="card step ${cls}">${media||''}<span class="min">${AR(min)} د</span><span class="lab" style="margin:0">${name}</span><div class="h">${esc(title)}</div><div>${body}</div></div>`}
+function scrimBody(sm){
+ let b=`<p style="margin:4px 0"><b>الهدف:</b> ${esc(sm.goal)}</p>`;
+ b+=`<p style="margin:4px 0"><b>التنظيم:</b> ${esc(sm.organization)}</p>`;
+ b+=`<p style="margin:8px 0 2px"><b>إزاي بتشتغل:</b></p><ol style="margin:0;padding-inline-start:20px">${sm.steps.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ol>`;
+ b+=`<p style="margin:8px 0 2px"><b>نقاط التدريب:</b></p><ul style="margin:0;padding-inline-start:20px">${sm.coaching_points.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ul>`;
+ b+=`<p style="margin:8px 0 2px"><b>أخطاء شائعة:</b></p><ul style="margin:0;padding-inline-start:20px">${sm.mistakes.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ul>`;
+ b+=`<p style="margin:8px 0 0"><b>التقدم:</b> ${esc(sm.progression)}</p>`;
+ if(sm.cooldown)b+=`<div class="warn" style="margin-top:8px"><b>آخر ٥ دقائق:</b> ${esc(sm.cooldown)}</div>`;
+ return b}
 function week(y,n){const Y=DATA[y],w=Y.weeks.find(x=>x.n==n);if(!w)return home();const d=w.drill,s=w.session,st=s.structure;tabs('train');
 const m=i=>st[i]?parseInt(String(st[i].minutes).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c))):0;
 const mins=p=>{const f=st.find(x=>x.part===p);return f?String(f.minutes).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)):'';};
@@ -104,7 +113,8 @@ const SK=(window.STILLS||{})[y+'-'+n];const stepsHtml=SK?`<div class="lab">ال�
 const dBody=`<span class="tag">${esc(d.setup_tag||'')}</span><span class="tag">${esc(d.video_length&&d.youtube_url?'فيديو '+d.video_length:'')}</span><div class="lab">الإعداد</div>${li(d.setup)}${window.ANIM?ANIM.weekly(d):''}${stepsHtml}${d.youtube_url?`<a class="yt" href="${esc(d.youtube_url)}" target="_blank" rel="noopener">▶ شاهد فيديو التمرين</a>`:''}${stepGallery(y,n)}<div class="lab">ركّز على</div>${li(d.coaching_points)}<div class="lab">تجنّب</div>${li(d.mistakes)}<div class="lab">تصعيب التمرين</div>${li(d.progression)}`;
 h+=step('s-main',SM?'٢ · نشاط من الخطة القديمة':'٢ · تمرين رئيسي',mins('رئيسي'),cleanT(d.title_ar),dBody,'<img class="drhero" src="'+drImg(d.theme_ar,y+'-'+n)+'" alt="" loading="lazy"><div class="cap">'+(isGenDrill(y,n)?'رسم توضيحي مولّد · مش صورة من التمرين نفسه':'صورة تعبيرية · ليست صورة من التمرين نفسه')+'</div>');
 const t=s.tactical_or_scrimmage;
-if(s.scrimmage_rule){h+=step('s-tac','٣ · تكتيكي',mins('تكتيكي'),t.title,esc(t.text));h+=step('s-game',SM?'٤ · لعب حر':'٤ · تقسيمة',mins('تقسيمة'),'قاعدة التقسيمة',esc(s.scrimmage_rule.text))}
+if(s.scrimmage){h+=step('s-tac','٣ · تكتيكي',mins('تكتيكي'),t.title,esc(t.text));h+=step('s-game',SM?'٤ · لعب حر':'٤ · تقسيمة',mins('تقسيمة'),s.scrimmage.title,scrimBody(s.scrimmage))}
+else if(s.scrimmage_rule){h+=step('s-tac','٣ · تكتيكي',mins('تكتيكي'),t.title,esc(t.text));h+=step('s-game',SM?'٤ · لعب حر':'٤ · تقسيمة',mins('تقسيمة'),'قاعدة التقسيمة',esc(s.scrimmage_rule.text))}
 else{const p3=st[2]?st[2].part:'تطبيقي',p4=st[3];if(s.game_situation){h+=step('s-tac','٣ · موقف لعب',mins('موقف لعب'),s.game_situation.title,esc(s.game_situation.text));if(s.five_v_five)h+=step('s-game','٤ · تقسيمة ٥ ضد ٥',mins('تقسيمة ٥ ضد ٥'),s.five_v_five.title,esc(s.five_v_five.text))}else{h+=step('s-tac','٣ · '+p3,mins(p3),t.title,esc(t.text));if(p4)h+=step('s-cool','٤ · '+p4.part,p4.minutes.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)),'',s.coach_note?esc(s.coach_note.text):'')}}
 const nx=Y.weeks.find(x=>x.n==n+1),pv=Y.weeks.find(x=>x.n==n-1);
 h+=`<div class="grid">${nx?`<button class="back" onclick="location.hash='#/train/${y}/${n+1}'">الأسبوع التالي →</button>`:'<span></span>'}${pv?`<button class="back" onclick="location.hash='#/train/${y}/${n-1}'">← الأسبوع السابق</button>`:'<span></span>'}</div>`;
