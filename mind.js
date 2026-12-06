@@ -46,7 +46,7 @@
   return `<div class="card"><h2 class="sec">خريطة الدرس</h2>${svg(les,subjTitle)}<small style="color:var(--mute);display:block;margin-top:8px">الخريطة مولّدة من عناوين الدرس ومصطلحاته وخلاصته، مش رسمة ثابتة.</small></div>`;
  }
  function stageSvg(st){
-  const B=st.items.map(it=>({t:AR(it.week)+' · '+it.name, sub:(it.state==='ok'?AR(it.year)+' · الأسبوع '+AR(it.n):'تمرين عام'), ok:it.state==='ok'}));
+  const B=st.items.map(it=>({t:AR(it.week)+' · '+it.name, sub:(it.state==='ok'?'الأسبوع '+AR(it.n)+' · '+AR(it.year):'تمرين عام'), ok:it.state==='ok'}));
   const cols=2, CW=168, GAPX=8, GAPY=8, PAD=8, W=352;
   const colX=[W-PAD-CW, PAD];
   const rows=Math.ceil(B.length/cols);
@@ -61,7 +61,7 @@
   s+=`<rect x="0" y="0" width="${W}" height="${H}" rx="16" fill="#f6f1e7"/>`;
   s+=`<rect x="${PAD}" y="${hubY}" width="${W-2*PAD}" height="${hubH}" rx="14" fill="#1f2328"/>`;
   s+=`<text class="sh" x="${W/2}" y="${hubY+26}" text-anchor="middle" direction="rtl">${esc(st.ar)}</text>`;
-  s+=`<text class="ss" x="${W/2}" y="${hubY+44}" text-anchor="middle" direction="rtl">${esc(st.ages)} · ${AR(st.weeks)} أسبوع · حصة ٦٠ دقيقة</text>`;
+  s+=`<text class="ss" x="${W/2}" y="${hubY+44}" text-anchor="middle" direction="rtl">\u200F${esc(st.ages)} · ${AR(st.weeks)} أسبوع · حصة ٦٠ دقيقة</text>`;
   s+=`<text class="ss" x="${W/2}" y="${hubY+58}" text-anchor="middle" direction="rtl">${esc(st.split)}</text>`;
   const hy=hubY+hubH;
   B.forEach((b,i)=>{
