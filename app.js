@@ -62,7 +62,7 @@ const st=P&&P.stages.find(x=>x.key===sk);const it=st&&st.items.find(x=>x.week===
 if(!st||!it||it.state!=='general'||!it.drill){location.hash='#/curriculum';return}
 const g=it.drill;
 let h=`<button class="back" onclick="location.hash='#/curriculum'">← الخطة الرسمية</button>`+hdr(it.name,st.ar+' · الأسبوع '+AR(it.week));
-h+=`<div class="card"><span class="tag">تمرين عام</span><b class="h" style="display:block;margin-top:8px">${esc(g.title)}</b><p style="margin:4px 0">${esc(g.goal)}</p><p style="margin:0;color:var(--mute)">تمرين عام متعارف عليه، مش من خططك. بيخدم نفس هدف الموضوع.</p></div>`;
+h+=`<div class="card"><span class="tag">تمرين عام</span><b class="h" style="display:block;margin-top:8px">${esc(g.title)}</b><p style="margin:4px 0">${esc(g.goal)}</p><p style="margin:0 0 4px;color:var(--mute)">${esc(g.age||'')}</p><p style="margin:0;color:var(--mute)">تمرين عام متعارف عليه، مش من خططك. بيخدم نفس هدف الموضوع.</p></div>`;
 h+=`<div class="card"><b class="h">التنظيم</b><p style="margin:4px 0">${esc(g.org)}</p></div>`;
 h+=`<div class="card"><b class="h">إزاي يشتغل</b><ol style="margin:6px 0;padding-inline-start:20px">${g.steps.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol></div>`;
 h+=`<div class="card"><b class="h">نقاط التدريب</b><ul style="margin:6px 0;padding-inline-start:20px">${g.points.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ul></div>`;
