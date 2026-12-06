@@ -1,6 +1,6 @@
 /* gate: post-render enforcement of palette rules */
 (function(){
-var RED='rgb(200, 16, 46)',INK='rgb(31, 35, 40)',CARD='rgb(255, 250, 240)',PAGE='rgb(246, 241, 231)';
+var RED='rgb(200, 16, 46)',INK='rgb(31, 35, 40)',CARD='rgb(255, 250, 240)',PAGE='rgb(246, 241, 231)',WHITE='rgb(255, 255, 255)',MUTD='rgb(199, 205, 212)';
 function isAmber(c){var m=/rgb\((\d+), (\d+), (\d+)\)/.exec(c||'');if(!m)return false;var r=+m[1],g=+m[2],b=+m[3];return r>170&&g>60&&g<190&&b<90;}
 function fix(){titleFix();svgNum();palette();
   var app=document.getElementById('app');if(!app)return;
@@ -15,7 +15,6 @@ function fix(){titleFix();svgNum();palette();
       var fs=parseFloat(s.fontSize)||0,t=(el.textContent||'').trim();
       el.style.setProperty('color',INK,'important');
     }
-    if(isAmber(s.backgroundColor)){el.style.setProperty('background',CARD,'important');}
     var ownDigits=false;for(var ci=0;ci<el.childNodes.length;ci++){var cn=el.childNodes[ci];if(cn.nodeType===3&&/[\u0660-\u0669]/.test(cn.nodeValue||'')){ownDigits=true;break;}}
     if(ownDigits&&fs<18){el.style.setProperty('font-size','18px','important');el.style.setProperty('line-height','1.6','important');}
     if(s.boxShadow&&s.boxShadow!=='none')el.style.setProperty('box-shadow','none','important');
@@ -40,7 +39,7 @@ function svgNum(){
   }
 }
 
-var PAL=[PAGE,CARD,RED,INK,'rgb(231, 221, 201)','rgb(239, 228, 206)','rgb(91, 99, 107)'];
+var PAL=[PAGE,CARD,RED,INK,WHITE,MUTD,'rgb(231, 221, 201)','rgb(239, 228, 206)','rgb(91, 99, 107)'];
 function lum(c){var m=/rgb\((\d+), (\d+), (\d+)\)/.exec(c||'');if(!m)return -1;var v=[+m[1],+m[2],+m[3]].map(function(x){x/=255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);});return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];}
 function ratio(a,b){var la=lum(a),lb=lum(b);if(la<0||lb<0)return 99;var hi=Math.max(la,lb),lo=Math.min(la,lb);return (hi+0.05)/(lo+0.05);}
 function effBg(el){var r=el.getBoundingClientRect();var x=Math.min(Math.max(r.left+r.width/2,1),359),y=Math.min(Math.max(r.top+r.height/2,1),779);var st=(document.elementsFromPoint?document.elementsFromPoint(x,y):[]);for(var i=0;i<st.length;i++){var c=getComputedStyle(st[i]).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;}var n=el;while(n&&n!==document.documentElement){var c2=getComputedStyle(n).backgroundColor;if(c2&&c2!=='rgba(0, 0, 0, 0)'&&c2!=='transparent')return c2;n=n.parentElement;}return PAGE;}

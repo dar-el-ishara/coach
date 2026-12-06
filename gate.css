@@ -38,3 +38,32 @@ body,#app,#app p,#app div,#app li,#app span,#app b,#app small,#app strong,#app t
 #app .mmxh small,#app .mmxch small{color:#5B636B!important}
 
 #app .wk>i:empty,#app .tile .ic:empty,#app .hc .e:empty,#app .row>i:empty{display:none!important}
+
+
+
+/* v141: header + bottom nav follow the Testing Pro system (charcoal #1F2328, white text) */
+html[data-theme] body .hdr2{background:#1F2328!important;background-image:none!important;color:#FFFFFF!important;border:0!important;border-radius:0 0 26px 26px!important;box-shadow:0 10px 26px -24px #1F2328!important}
+html[data-theme] body .hdr2 .hi small{color:#C7CDD4!important}
+html[data-theme] body .hdr2 .hi b, html[data-theme] body .hdr2 .av span{color:#FFFFFF!important}
+html[data-theme] body .hdr2 .av{box-shadow:0 0 0 2px #FFFFFF73!important}
+html[data-theme] body .hdr2 .bell{background:#FFFFFF24!important;color:#FFFFFF!important}
+html[data-theme] body .hdr2 .bell svg, html[data-theme] body .hdr2 .bell svg path{stroke:#FFFFFF!important;fill:none!important}
+html[data-theme] body #tb{background:#1F2328!important;border-bottom:1px solid #1F2328!important}
+html[data-theme] body #tb .lg, html[data-theme] body #tb .lg b, html[data-theme] body #tb .lg small, html[data-theme] body #tb .tbt{color:#FFFFFF!important}
+html[data-theme] body #tb button, html[data-theme] body #tb .tbb{background:transparent!important;border:0!important;color:#FFFFFF!important}
+html[data-theme] body #tb button svg path, html[data-theme] body #tb .tbb svg path{stroke:#FFFFFF!important}
+html[data-theme] body #tb .lg i{background:#C8102E!important;color:#FFFFFF!important}
+html[data-theme] body #tabs{background:#1F2328!important;border-top:1px solid #1F2328!important;box-shadow:0 -8px 24px -24px #1F2328!important}
+html[data-theme] body #tabs button{color:#AEB6BF!important;background:transparent!important}
+html[data-theme] body #tabs button span{color:inherit!important}
+html[data-theme] body #tabs button svg path{stroke:currentColor!important}
+html[data-theme] body #tabs button.on, html[data-theme] body #tabs button.on span{color:#FFFFFF!important}
+html[data-theme] body #tabs button.on::before, html[data-theme] body #tabs button.on::after{background:#C8102E!important}
+html[data-theme] body #tabs button.on svg path,html[data-theme] body #tabs button.on svg{stroke:#FFFFFF!important;fill:none!important;color:#FFFFFF!important}
+/* v141: on phones the lesson page starts with the lesson, not the whole curriculum outline */
+@media (max-width:1099px){html[data-theme] body #app .lw .curr,html[data-theme] body #app aside.curr{display:none!important}}
+/* v141: lesson title is a heading, not a card: no cream band, no clipping */
+html[data-theme] body #app h2.lh,html[data-theme] body #app .lh{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0 2px!important;margin:6px 2px 12px!important;overflow:visible!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important}
+html[data-theme] body #tabs button{position:relative!important}
+html[data-theme] body #tabs button.on::before{display:block!important;content:""!important;position:absolute!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;width:26px!important;height:3px!important;border-radius:0 0 4px 4px!important;background:#C8102E!important}
+html[data-theme] body #tabs button.on span{font-weight:800!important}
