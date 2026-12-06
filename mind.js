@@ -65,7 +65,7 @@
   s+=`<rect x="0" y="0" width="${W}" height="${H}" rx="16" fill="#f6f1e7"/>`;
   s+=`<rect x="${PAD}" y="${hubY}" width="${W-2*PAD}" height="${hubH}" rx="14" fill="#1f2328"/>`;
   s+=`<text class="sh" x="${W/2}" y="${hubY+24}" text-anchor="middle" direction="rtl">${esc(st.ar)}</text>`;
-  s+=`<text class="ss" x="${W/2}" y="${hubY+42}" text-anchor="middle" direction="rtl">${esc(st.ages+' · '+AR(st.weeks)+' أسبوع · حصة ٦٠ دقيقة')}</text>`;
+  s+=`<text class="ss" x="${W/2}" y="${hubY+42}" text-anchor="middle" direction="rtl">\u200F${esc(st.ages+' · '+AR(st.weeks)+' أسبوع · حصة ٦٠ دقيقة')}</text>`;
   const hy=hubY+hubH;
   B.forEach((b,i)=>{
    const p=pos[i];if(!p)return;
