@@ -73,13 +73,21 @@ se.parts.forEach(p=>{
  h+=`</div>`;
 });
 A.innerHTML=h}
+function splitChips(txt){
+ const parts=String(txt||'').split(' / ');
+ let h='<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px">';
+ parts.forEach(x=>{const m=x.match(/^(.*?)\s+([٠-٩]+)$/);
+  h+='<span style="display:inline-block;border:1px solid #e7ddc9;border-radius:10px;padding:4px 9px;font:700 15px Cairo,sans-serif;color:#1f2328">'+
+     esc(m?m[1]:x)+(m?' <b style="font-size:17px">'+esc(m[2])+'</b> د':'')+'</span>'});
+ h+='<span style="color:#6b7280;font:700 15px Cairo,sans-serif">= ٦٠ دقيقة</span></div>';
+ return h}
 function curriculumPage(){tabs('train');const P=(window.__BUNDLE&&window.__BUNDLE.plan)||null;
 if(!P||!P.stages||!P.stages.length){A.innerHTML=`<button class="back" onclick="location.hash='#/train'">← الفئات</button>`+hdr('الخطة الرسمية','١٠ / ١٢ / ١٢ أسبوع')+`<div class="card"><p>الخطة مش موجودة في النسخة دي. اقفل التطبيق وافتحه تاني عشان تسحب المحتوى من السيرفر.</p></div>`;return}
 const cnt=st=>P.stages.reduce((a,s)=>a+s.items.filter(i=>i.state==='ok').length,0);
 const ok=cnt(),miss=P.stages.reduce((a,s)=>a+s.items.filter(i=>i.state!=='ok').length,0);
 let h=`<button class="back" onclick="location.hash='#/train'">← الفئات</button>`+hdr('الخطة الرسمية','أسبوع بالاسم من المنهج الرسمي')+`<div class="card"><b class="h">٣ مراحل · ١٠ / ١٢ / ١٢ أسبوع</b><p style="margin:4px 0">كل أسبوع في المنهج مربوط بوحدة من خططك بنفس الموضوع. الأسبوع اللي ملهوش مطابق في خططك بياخد تمرين عام متعارف عليه بنفس الهدف ومناسب للسن، ومعلّم «تمرين عام».</p><p style="margin:0;color:var(--mute)">من خططك: ${AR(ok)} · تمرين عام: ${AR(miss)}</p></div>`;
 P.stages.forEach(st=>{
- h+=`<div class="card"><h2 class="sec">${esc(st.ar)} <span class="tag">${AR(st.weeks)} أسبوع</span></h2><p style="margin:0 0 6px;color:var(--mute)">${esc(st.ages)} · ${esc(String(st.split).replace(/ \/ /g,' دقيقة · ')+' دقيقة = ٦٠ دقيقة')}</p>`+((window.MIND&&MIND.stage)?'<div class="lab" style="margin:8px 0 4px">الخريطة الذهنية للقسم</div><div style="margin:0 0 12px">'+MIND.stage(st)+'</div>':'');
+ h+=`<div class="card"><h2 class="sec">${esc(st.ar)} <span class="tag">${AR(st.weeks)} أسبوع</span></h2><p style="margin:0 0 6px;color:var(--mute)">${esc(st.ages)}</p>${splitChips(st.split)}`+((window.MIND&&MIND.stage)?'<div class="lab" style="margin:8px 0 4px">الخريطة الذهنية للقسم</div><div style="margin:0 0 12px">'+MIND.stage(st)+'</div>':'');
  st.items.forEach(it=>{
   if(it.state==='ok'){h+=`<button class="wk" onclick="location.hash='#/train/${it.year}/${it.n}'"><i>${AR(it.week)}</i><div><b>${esc(it.name)}</b> <span class="tag">من خططك</span><br><small style="color:var(--mute)">${esc(it.theme)} · مواليد ${AR(it.year)} أسبوع ${AR(it.n)}</small></div></button>`}
   else if(it.state==='general'){h+=`<button class="wk" onclick="location.hash='#/cdrill/${st.key}/${it.week}'"><i>${AR(it.week)}</i><div><b>${esc(it.name)}</b> <span class="tag">تمرين عام</span><br><small style="color:var(--mute)">${esc(it.drill.title)}</small></div></button>`}
