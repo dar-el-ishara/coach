@@ -94,7 +94,7 @@ function step(cls,name,min,title,body,media){return `<div class="card step ${cls
 function scrimBody(sm){
  let b=`<p style="margin:4px 0"><b>الهدف:</b> ${esc(sm.goal)}</p>`;
  b+=`<p style="margin:4px 0"><b>التنظيم:</b> ${esc(sm.organization)}</p>`;
- b+=`<p style="margin:8px 0 2px"><b>إزاي بتشتغل:</b></p><ol style="margin:0;padding-inline-start:20px">${sm.steps.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ol>`;
+ b+=`<p style="margin:8px 0 2px"><b>كيف تعمل:</b></p><ol style="margin:0;padding-inline-start:20px">${sm.steps.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ol>`;
  b+=`<p style="margin:8px 0 2px"><b>نقاط التدريب:</b></p><ul style="margin:0;padding-inline-start:20px">${sm.coaching_points.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ul>`;
  b+=`<p style="margin:8px 0 2px"><b>أخطاء شائعة:</b></p><ul style="margin:0;padding-inline-start:20px">${sm.mistakes.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ul>`;
  b+=`<p style="margin:8px 0 0"><b>التقدم:</b> ${esc(sm.progression)}</p>`;
