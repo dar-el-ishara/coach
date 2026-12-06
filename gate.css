@@ -36,3 +36,5 @@ body,#app,#app p,#app div,#app li,#app span,#app b,#app small,#app strong,#app t
 
 #app .mmxh b,#app .mmxch b{color:#1F2328!important}
 #app .mmxh small,#app .mmxch small{color:#5B636B!important}
+
+#app .wk>i:empty,#app .tile .ic:empty,#app .hc .e:empty,#app .row>i:empty{display:none!important}
