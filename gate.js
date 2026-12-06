@@ -38,5 +38,6 @@ function svgNum(){
   }
 }
 function titleFix(){var a=document.querySelectorAll('#app h2.lh');for(var i=0;i<a.length;i++){a[i].style.setProperty('color',RED,'important');a[i].style.setProperty('font-size','22px','important');a[i].style.setProperty('font-weight','800','important');a[i].style.setProperty('line-height','1.35','important');}}
+try{var mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,60);});mo.observe(document.getElementById('app'),{childList:true,subtree:true});}catch(e){}
 window.__gateFix=fix;
 })();
