@@ -60,14 +60,18 @@ for(const mk of MAPK){const low=tx.toLowerCase();if(TB[mk[0]]&&mk[1].some(w=>low
 function cdrillPage(sk,wn){tabs('train');const P=(window.__BUNDLE&&window.__BUNDLE.plan)||null;
 const st=P&&P.stages.find(x=>x.key===sk);const it=st&&st.items.find(x=>x.week===wn);
 if(!st||!it||it.state!=='general'||!it.drill){location.hash='#/curriculum';return}
-const g=it.drill;
+const g=it.drill,se=it.session;
 let h=`<button class="back" onclick="location.hash='#/curriculum'">← الخطة الرسمية</button>`+hdr(it.name,st.ar+' · الأسبوع '+AR(it.week));
-h+=`<div class="card"><span class="tag">تمرين عام</span><b class="h" style="display:block;margin-top:8px">${esc(g.title)}</b><p style="margin:4px 0">${esc(g.goal)}</p><p style="margin:0 0 4px;color:var(--mute)">${esc(g.age||'')}</p><p style="margin:0;color:var(--mute)">تمرين عام متعارف عليه، مش من خططك. بيخدم نفس هدف الموضوع.</p></div>`;
-h+=`<div class="card"><b class="h">التنظيم</b><p style="margin:4px 0">${esc(g.org)}</p></div>`;
-h+=`<div class="card"><b class="h">إزاي يشتغل</b><ol style="margin:6px 0;padding-inline-start:20px">${g.steps.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol></div>`;
-h+=`<div class="card"><b class="h">نقاط التدريب</b><ul style="margin:6px 0;padding-inline-start:20px">${g.points.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ul></div>`;
-h+=`<div class="card"><b class="h">أسهل / أصعب</b><p style="margin:4px 0">أسهل: ${esc(g.easy)}</p><p style="margin:0">أصعب: ${esc(g.hard)}</p></div>`;
-h+=`<div class="card"><b class="h">مكانه في الحصة</b><p style="margin:4px 0">يتحط في الجزء الرئيسي.</p><p style="margin:0;color:var(--mute)">تقسيم ${esc(st.ar)}: ${esc(st.split)}</p></div>`;
+h+=`<div class="card"><span class="tag">تمرين عام</span><b class="h" style="display:block;margin-top:8px">هدف الأسبوع</b><p style="margin:4px 0">${esc(g.goal)}</p><p style="margin:0;color:var(--mute)">${esc(g.age||'')}</p></div>`;
+h+=`<div class="card"><b class="h">أجزاء الوحدة · ${AR(se.total)} دقيقة</b><p style="margin:4px 0;color:var(--mute)">${esc(st.split)}</p><p style="margin:0;color:var(--mute)">الوحدة مش من خططك: التمرين الرئيسي تمرين عام معروف، وباقي الأجزاء على القواعد المتعارف عليها.</p></div>`;
+se.parts.forEach(p=>{
+ h+=`<div class="card"><span class="min">${AR(p.min)} د</span><span class="lab" style="margin:0">${esc(p.part)}</span><b class="h" style="display:block;margin-top:6px">${esc(p.title)}</b>`;
+ if(p.org)h+=`<p style="margin:6px 0"><b>التنظيم:</b> ${esc(p.org)}</p>`;
+ h+=`<ol style="margin:6px 0;padding-inline-start:20px">${p.steps.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol>`;
+ if(p.points)h+=`<p style="margin:6px 0 2px"><b>نقاط التدريب:</b></p><ul style="margin:0;padding-inline-start:20px">${p.points.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ul>`;
+ if(p.easy)h+=`<p style="margin:8px 0 0;color:var(--mute)">أسهل: ${esc(p.easy)}</p><p style="margin:2px 0 0;color:var(--mute)">أصعب: ${esc(p.hard)}</p>`;
+ h+=`</div>`;
+});
 A.innerHTML=h}
 function curriculumPage(){tabs('train');const P=(window.__BUNDLE&&window.__BUNDLE.plan)||null;
 if(!P||!P.stages||!P.stages.length){A.innerHTML=`<button class="back" onclick="location.hash='#/train'">← الفئات</button>`+hdr('الخطة الرسمية','١٠ / ١٢ / ١٢ أسبوع')+`<div class="card"><p>الخطة مش موجودة في النسخة دي. اقفل التطبيق وافتحه تاني عشان تسحب المحتوى من السيرفر.</p></div>`;return}
