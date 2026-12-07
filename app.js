@@ -30,7 +30,7 @@ const TABS=[
 ['water','water','الماية والحر والأكل','قبل وأثناء وبعد الحصة','pitch'],
 ['sheet','sheet','الحضور والتقييم','ورقة لكل لاعب','tools'],
 ['plan','plan','تحضير الحصة','ورقة فاضية تملّيها','tools'],
-['review','star','مراجعة المدرب','٥ أسئلة بعد كل حصة','tools']];
+['review','star','مراجعة المدرب','خمسة أسئلة بعد كل حصة','tools']];
 const GROUPS={main:'',know:'اعرف أكتر',pitch:'في الملعب',tools:'أدواتي'};
 const SEC={acad:['#c8102e','#f7e6e2'],train:['#ea580c','#fbe9d9'],terms:['#d97706','#fbeed3'],grow:['#c8102e','#f7e6e2'],psy:['#9a3412','#f6e3d8'],tired:['#b45309','#f9e7d5'],noeq:['#d97706','#fbeed3'],field:['#1f2328','#e7e3da'],match:['#8b0a1e','#f7e0e4'],aid:['#b91c1c','#f9e0e0'],water:['#e11d48','#fbe2e6'],sheet:['#475569','#e8eaed'],plan:['#c8102e','#f7e6e2'],review:['#9a3412','#f6e3d8'],'':['#c8102e','#f7e6e2']};
 function paint(k){const c=SEC[k]||SEC[''],r=document.documentElement.style;r.setProperty('--a',c[0]);r.setProperty('--ac',c[0]);r.setProperty('--sky',c[1]);r.setProperty('--ab',c[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#1f2328'}
@@ -111,7 +111,7 @@ function scrimBody(sm){
  b+=`<p style="margin:8px 0 2px"><b>نقاط التدريب:</b></p><ul style="margin:0;padding-inline-start:20px">${sm.coaching_points.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ul>`;
  b+=`<p style="margin:8px 0 2px"><b>أخطاء شائعة:</b></p><ul style="margin:0;padding-inline-start:20px">${sm.mistakes.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ul>`;
  b+=`<p style="margin:8px 0 0"><b>التقدم:</b> ${esc(sm.progression)}</p>`;
- if(sm.cooldown)b+=`<div class="warn" style="margin-top:8px"><b>آخر ٥ دقائق:</b> ${esc(sm.cooldown)}</div>`;
+ if(sm.cooldown)b+=`<div class="warn" style="margin-top:8px"><b>آخر خمس دقائق:</b> ${esc(sm.cooldown)}</div>`;
  return b}
 function week(y,n){const Y=DATA[y],w=Y.weeks.find(x=>x.n==n);if(!w)return home();const d=w.drill,s=w.session,st=s.structure;tabs('train');
 const m=i=>st[i]?parseInt(String(st[i].minutes).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c))):0;

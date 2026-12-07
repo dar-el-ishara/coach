@@ -40,7 +40,7 @@ function drillCard(l,key){
   return '<div style="color:var(--mute);font-weight:700">'+lab+'</div><div id="dx-'+f+'">'+esc(v||NA)+(val?'':' <button class="btn alt" style="padding:2px 10px;font-size:14px" onclick="dxEdit(\''+key+'\',\''+f+'\')">'+(dg(f)?'✎ تعديل':'✎ حددها')+'</button>')+'</div>'};
  const row=function(k,v){if(!v)return '';return '<div style="color:var(--mute);font-weight:700">'+k+'</div><div>'+esc(v)+'</div>'};
  const dev=(X.prog||[]).concat(d.up||[]);
- const AGEB={'3':'تحت ٧ سنين (حسب نظام ٣ ضد ٣)','5':'٨-٩ سنين (حسب نظام ٥ ضد ٥)','7':'١٠-١١ سنة (حسب نظام ٧ ضد ٧)','9':'١٢-١٣ سنة (حسب نظام ٩ ضد ٩)','11':'١٤ سنة وأكبر (حسب نظام ١١ ضد ١١)'};
+ const AGEB={'3':'تحت ٧ سنين (حسب نظام ٣ ضد ٣)','5':'٨-٩ سنين (حسب نظام خمسة ضد خمسة)','7':'١٠-١١ سنة (حسب نظام ٧ ضد ٧)','9':'١٢-١٣ سنة (حسب نظام ٩ ضد ٩)','11':'١٤ سنة وأكبر (حسب نظام ١١ ضد ١١)'};
  const ageTxt=X.age||(function(n){const m=String(n||'').match(/([٠-٩\d]+)\s*ضد\s*([٠-٩\d]+)/);if(!m)return '';const f=m[1].replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-0x0660)});return AGEB[f]||''})(d.n);
  const noteTxt=(d.note||'').split(/[؛.]/).filter(function(t){return t.trim()&&!/[A-Za-z]/.test(t)}).join('، ').trim()||'الأرقام تقديرية مني، وتتعدل حسب مستوى الأولاد.';
  const hasEd=!!(ageTxt||X.level||X.sets||pm||dg('age')||dg('level')||dg('sets'));
@@ -239,7 +239,7 @@ function acadAbout(){
   p('بعد إتمام مسار مادة كاملة يصبح المدرب فاهمًا للأساس العلمي وراء كل تمرين، وقادرًا على بناء حصة أسبوعية متدرّجة لفئته السنية، ويعرف أن يقيس تقدم اللاعب بأرقام لا بانطباع. وفي آخر كل مادة شهادة إتمام داخلية تُحفظ في التطبيق.'))+
  card('٤. لمن',
   p('التطبيق موجّه إلى المدرب أولًا: مدرب أكاديمية، أو مدرب فريق صغار، أو مدرب مبتدئ يبدأ من الصفر. ويفيد كذلك طالب علوم الرياضة، واللاعب الذي يريد فهم التدريب من جهة المدرب. المستويات مكتوبة من الأساسيات، فمن يبدأ يجد مكانه، ومن تقدّم يدخل المستوى الأعلى مباشرة.'))+
- card('٥. ما بداخله',
+ card('خامسًا. ما بداخله',
   `<div class="sg"><div class="sc"><small>مادة</small><b>${AR(nSub)}</b></div><div class="sc"><small>درس</small><b>${AR(nLes)}</b></div><div class="sc"><small>مستوى</small><b>${AR(nLvl)}</b></div><div class="sc"><small>تمرين ميداني</small><b>${AR(nDrill)}</b></div><div class="sc"><small>مصطلح</small><b>${AR(nTerms)}</b></div><div class="sc"><small>مرجع برابط</small><b>${AR(nRefs)}</b><em style="font-style:normal;color:var(--mute);font-size:12px">من ${AR(nRefsAll)}</em></div><div class="sc"><small>فيديو متحقق</small><b>${AR(nVids)}</b><em style="font-style:normal;color:var(--mute);font-size:12px">من ${AR(nVidsAll)}</em></div><div class="sc"><small>رسم توضيحي</small><b>${AR(nSvg)}</b></div></div>`+
   `<p style="margin:10px 0 0;color:var(--mute)">هذه الأرقام تُحسب من بيانات التطبيق نفسها في كل مرة تُفتح الصفحة، وليست مكتوبة بخط اليد.</p>`)+
  card('٦. كيف تستخدمه',

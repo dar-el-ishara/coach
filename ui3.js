@@ -155,7 +155,7 @@ function playerPage2(i){
  `<div class="card"><h2 class="sec">الأرقام</h2><div class="sticons">${icons}</div></div>
  <div class="card"><h2 class="sec">المهارات <small style="color:var(--mute);font-size:11px">(متوسط التقييمات)</small></h2><div class="skls">${skills}</div></div>
  ${ev.length?`<div class="card"><h2 class="sec">الاتجاه</h2><div style="display:flex;align-items:flex-end;gap:6px;min-height:120px">${trend}</div></div>`:''}
- <div class="card"><h2 class="sec">تقييم جديد</h2><p style="color:var(--mute);margin-top:0">من ١ (يحتاج عملًا) إلى ٥ (ممتاز). قارن اللاعب بنفسه لا بغيره.</p>${CRIT.map((c,k)=>`<div class="rate"><b>${c}</b><div class="stars" data-k="${k}">${[1,2,3,4,5].map(n=>`<button data-n="${n}">${AR(n)}</button>`).join('')}</div></div>`).join('')}<textarea id="nt" class="srch" rows="3" placeholder="ملاحظة (اختياري)"></textarea><button class="btn" id="sv" style="width:100%">حفظ التقييم</button></div>
+ <div class="card"><h2 class="sec">تقييم جديد</h2><p style="color:var(--mute);margin-top:0">من ١ (يحتاج عملًا) إلى خمسة (ممتاز). قارن اللاعب بنفسه لا بغيره.</p>${CRIT.map((c,k)=>`<div class="rate"><b>${c}</b><div class="stars" data-k="${k}">${[1,2,3,4,5].map(n=>`<button data-n="${n}">${AR(n)}</button>`).join('')}</div></div>`).join('')}<textarea id="nt" class="srch" rows="3" placeholder="ملاحظة (اختياري)"></textarea><button class="btn" id="sv" style="width:100%">حفظ التقييم</button></div>
  <div class="card"><h2 class="sec">التقييمات السابقة</h2>${ev.length?[...ev].reverse().map(e=>`<div class="mini m2"><b>${esc(e.d)}</b>${CRIT.map((c,k)=>`${c}: ${AR(e.s[k]||0)}`).join(' · ')}${e.t?`<br>${esc(e.t)}`:''}</div>`).join(''):'<p class="soon">لا توجد تقييمات.</p>'}<button class="back" id="del" style="margin-top:10px;color:#c8102e">حذف اللاعب</button></div>`;
  const sc=[0,0,0,0,0];
  document.querySelectorAll('.stars').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+g.dataset.k;sc[k]=+b.dataset.n;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n===sc[k]))}));
@@ -190,7 +190,7 @@ function pathSection(){
   <div style="display:flex;align-items:center;gap:10px;margin:6px 0"><div class="pb" style="flex:1"><i style="width:${pct}%"></i></div><small style="font:800 12px Cairo;color:#1f2328">${AR(dn)}/${AR(tot)}</small></div>
   <div class="proj"><b>مشروع عملي على الملعب:</b> ${esc(L.proj)}</div></div>`;
  }).join('');
- return `<div class="sh" style="margin-top:24px"><span class="si">${illo('trophy')}</span><span><b>مسار التعلم · ٥ مستويات</b><small>دروس + تطبيقات + مشروع عملي لكل مستوى</small></span></div>`+items;
+ return `<div class="sh" style="margin-top:24px"><span class="si">${illo('trophy')}</span><span><b>مسار التعلم · خمسة مستويات</b><small>دروس + تطبيقات + مشروع عملي لكل مستوى</small></span></div>`+items;
 }
 window.ui3={drillsPool,flashPage,loadPage,portfolioPage,offlinePage,playerPage2,pathSection,fav,fmode,flip,know,pick,nextq,setDay};
 try{window.playerPage=playerPage2}catch(e){}
