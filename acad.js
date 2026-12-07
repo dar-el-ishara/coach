@@ -33,7 +33,7 @@ function drillCard(l,key){
  const pm=String(d.time||'').match(/\(([^)]+)\)/);
  const sets=X.sets||(pm?pm[1]:NA);
  const fx={};(X.fixes||[]).forEach(function(pr){fx[pr[0]]=pr[1]});
- const errs=(l.mistakes||[]).map(function(e){return '<div style="margin-bottom:9px"><b>الخطأ:</b> '+esc(e)+'<br><b>التصحيح:</b> '+esc(fx[e]||NA)+'</div>'}).join('');
+ const errs=(l.mistakes||[]).filter(function(x,i,a){return a.indexOf(x)===i}).map(function(e){return '<div style="margin-bottom:9px"><b>الخطأ:</b> '+esc(e)+'<br><b>التصحيح:</b> '+esc(fx[e]||NA)+'</div>'}).join('');
  const DXK='drillx',DXD=LS.get(DXK,{}),dg=function(f){return (key&&DXD[key+'/'+f])||''};
  const rowE=function(lab,f,val){const v=val||dg(f);if(!key)return '<div style="color:var(--mute);font-weight:700">'+lab+'</div><div>'+esc(v||NA)+'</div>';
   return '<div style="color:var(--mute);font-weight:700">'+lab+'</div><div id="dx-'+f+'">'+esc(v||NA)+(val?'':' <button class="btn alt" style="padding:2px 10px;font-size:14px" onclick="dxEdit(\''+key+'\',\''+f+'\')">'+(dg(f)?'✎ تعديل':'✎ حددها')+'</button>')+'</div>'};
