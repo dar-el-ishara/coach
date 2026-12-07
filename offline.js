@@ -1,6 +1,6 @@
 /* الصور أوفلاين: بعد أول دخول بالكود، التطبيق يُنزّل صور الدروس ويحفظها على الهاتف
-   لت الدروس تفتح بدون نت. التخزين في Cache API (مش مسار عام ولا اسم متوقّع)،
-   والتينكات بتيجي موقّعة من get-assets بعد التحقق من الكود. */
+   لت الدروس تفتح بدون نت. التخزين في Cache API (ليس مسارًا عامًا ولا اسمًا متوقّعًا)،
+   والروابط تأتي موقّعة من get-assets بعد التحقق من الكود. */
 window.OFF=(function(){
 const CACHE='imgstore-v1', BASE='https://coach.app/imgcache/', STAT='offstat', AVG=window.IMGKEYS_AVG||45056;
 let MAP={},RUNNING=false,PAUSE=false,DONE=0,TOTAL=0,BYTES=0;
