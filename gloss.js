@@ -141,7 +141,7 @@ function build(){
   const seen={};G.forEach(g=>g.items.forEach(i=>{seen[key(i.en)]=1}));
   const add=[];
   try{Object.values(window.ACAD||{}).forEach(S=>{const items=[];
-    (S.levels||[]).forEach(lv=>lv.chapters.forEach(c=>c.lessons.forEach(l=>(l.terms||[]).forEach(t=>{const k=key(t[1]);if(!k||seen[k])return;seen[k]=1;items.push({en:t[1]||'',pr:'',ar:(t[0]||'')+(t[2]?' — '+t[2]:''),ex:'',pic:-1,src:S.ar})}))));
+    (S.levels||[]).forEach(lv=>lv.chapters.forEach(c=>c.lessons.forEach(l=>(l.terms||[]).forEach(t=>{const k=key(t[1]);if(!k||seen[k])return;seen[k]=1;items.push({en:t[1]||'',pr:(t[3]||''),ar:(t[0]||'')+(t[2]?' — '+t[2]:''),ex:'',pic:-1,src:S.ar})}))));
     if(items.length)add.push({ar:'مصطلحات دروس '+S.ar,en:'Academy lessons',items})})}catch(e){}
   try{(window.TERMS||[]).forEach(g=>{});}catch(e){}
   const old=window.OLDTERMS||[];
