@@ -10,9 +10,9 @@ function drillSvg(g){
    +'<rect x="2" y="2" width="'+(W-4)+'" height="'+(H-4)+'" fill="none" stroke="#d97706" stroke-width=".8" stroke-dasharray="3 2" rx="2"/>'+mid;
   (g.items||[]).forEach(i=>{
     if(i.t==='cone')o+='<path d="M'+(i.x-2)+','+(i.y+2)+' L'+i.x+','+(i.y-3)+' L'+(i.x+2)+','+(i.y+2)+' z" fill="#d97706" stroke="#b45309" stroke-width=".3"/>';
-    else if(i.t==='p')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="3.6" fill="#c8102e" stroke="#ffffff" stroke-width=".5"/><text x="'+i.x+'" y="'+(i.y+1.2)+'" font-size="3.4" fill="#ffffff" text-anchor="middle" font-family="Cairo">'+esc(i.l||'')+'</text>';
-    else if(i.t==='q')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="3.6" fill="#1f2328" stroke="#ffffff" stroke-width=".5"/><text x="'+i.x+'" y="'+(i.y+1.2)+'" font-size="3.4" fill="#ffffff" text-anchor="middle" font-family="Cairo">'+esc(i.l||'')+'</text>';
-    else if(i.t==='g')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="3.6" fill="#b45309" stroke="#ffffff" stroke-width=".5"/><text x="'+i.x+'" y="'+(i.y+1.2)+'" font-size="3.4" fill="#ffffff" text-anchor="middle" font-family="Cairo">'+esc(i.l||'')+'</text>';
+    else if(i.t==='p')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="4.2" fill="#c8102e" stroke="#ffffff" stroke-width=".5"/><text x="'+i.x+'" y="'+(i.y+1.2)+'" font-size="4.6" fill="#ffffff" text-anchor="middle" font-family="Cairo">'+esc(i.l||'')+'</text>';
+    else if(i.t==='q')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="4.2" fill="#1f2328" stroke="#ffffff" stroke-width=".5"/><text x="'+i.x+'" y="'+(i.y+1.2)+'" font-size="4.6" fill="#ffffff" text-anchor="middle" font-family="Cairo">'+esc(i.l||'')+'</text>';
+    else if(i.t==='g')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="4.2" fill="#b45309" stroke="#ffffff" stroke-width=".5"/><text x="'+i.x+'" y="'+(i.y+1.2)+'" font-size="4.6" fill="#ffffff" text-anchor="middle" font-family="Cairo">'+esc(i.l||'')+'</text>';
     else if(i.t==='ball')o+='<circle cx="'+i.x+'" cy="'+i.y+'" r="1.9" fill="#ffffff" stroke="#1f2328" stroke-width=".6"/>';
     else if(i.t==='goal')o+='<rect x="'+i.x+'" y="'+i.y+'" width="'+(i.w||14)+'" height="'+(i.h||3)+'" fill="#ffffff88" stroke="#1f2328" stroke-width="1"/>';
     else if(i.t==='zone')o+='<rect x="'+i.x+'" y="'+i.y+'" width="'+(i.w||20)+'" height="'+(i.h||20)+'" fill="#c8102e14" stroke="#c8102e" stroke-width=".6" stroke-dasharray="2 2" rx="1"/>';
