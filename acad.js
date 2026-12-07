@@ -36,6 +36,8 @@ function drillCard(l,key){
  const errs=(l.mistakes||[]).map(function(e){return '<div style="margin-bottom:9px"><b>الخطأ:</b> '+esc(e)+'<br><b>التصحيح:</b> '+esc(fx[e]||NA)+'</div>'}).join('');
  const row=function(k,v){return '<div style="color:var(--mute);font-weight:700">'+k+'</div><div>'+esc(v||NA)+'</div>'};
  const dev=(X.prog||[]).concat(d.up||[]);
+ const AGEB={'3':'تحت ٧ سنين (حسب نظام ٣ ضد ٣)','5':'٨-٩ سنين (حسب نظام ٥ ضد ٥)','7':'١٠-١١ سنة (حسب نظام ٧ ضد ٧)','9':'١٢-١٣ سنة (حسب نظام ٩ ضد ٩)','11':'١٤ سنة وأكبر (حسب نظام ١١ ضد ١١)'};
+ const ageTxt=X.age||(function(n){const m=String(n||'').match(/([٠-٩\d]+)\s*ضد\s*([٠-٩\d]+)/);if(!m)return '';const f=m[1].replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-0x0660)});return AGEB[f]||''})(d.n);
  const noteTxt=(d.note||'').split(/[؛.]/).filter(function(t){return t.trim()&&!/[A-Za-z]/.test(t)}).join('، ').trim()||'الأرقام تقديرية مني، وتتعدل حسب مستوى الأولاد.';
  return '<div class="card"><h2 class="sec">بطاقة التمرين</h2>'+
  '<div style="font-size:22px;font-weight:800;line-height:1.5">'+esc(d.title)+'</div>'+
@@ -45,7 +47,7 @@ function drillCard(l,key){
  ((window.WATCH&&key&&WATCH.has(key))?'<button class="btn" style="margin-top:10px" onclick="location.href=\'#/watch/'+key+'\'">▶ شاهد التمرين (فيديو بتحكم كامل)</button>':'')+
  sm+
  '<div style="display:grid;grid-template-columns:112px 1fr;gap:7px 10px;font-size:16px;line-height:1.6;margin-top:12px">'+
- row('الفئة السنية',X.age)+row('المستوى',X.level)+row('عدد اللاعبين',d.n)+row('المساحة',d.area)+
+ row('الفئة السنية',ageTxt)+row('المستوى',X.level)+row('عدد اللاعبين',d.n)+row('المساحة',d.area)+
  row('المعدات',equip)+row('الزمن',d.time)+row('المجموعات والتكرارات',sets)+row('الراحة',d.rest)+row('الشدة',d.int)+'</div>'+
  '<div class="lab">الهدف</div>'+ul(l.goals)+
  '<div class="lab">نقاط التدريب</div>'+ul(l.field)+
