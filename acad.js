@@ -44,8 +44,13 @@ function drillCard(l,key){
  const noteTxt=(d.note||'').split(/[؛.]/).filter(function(t){return t.trim()&&!/[A-Za-z]/.test(t)}).join('، ').trim()||'الأرقام تقديرية مني، وتتعدل حسب مستوى الأولاد.';
  return '<div class="card"><h2 class="sec">بطاقة التمرين</h2>'+
  '<div style="font-size:22px;font-weight:800;line-height:1.5">'+esc(d.title)+'</div>'+
- '<div style="font-size:15px;color:var(--mute);margin-bottom:10px">'+esc(l.en||'')+'</div>'+
- ((l.eng&&l.eng.length)?'<div style="font-size:14px;color:var(--mute);margin-bottom:10px"><b>المصطلح الإنجليزي:</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+l.eng.map(function(e){return '<span dir="ltr" style="unicode-bidi:isolate;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px">'+esc(e)+'</span>'}).join('')+'</div></div>':'')+
+ (function(){var a=(l.eng||[]).slice();if(!a.length)return '';
+  var pick=[],len=0;
+  for(var i=0;i<a.length&&pick.length<3;i++){var t=a[i];if(t.length>24)t=t.slice(0,22)+'…';var wpx=t.length*6.6+18;if(len+wpx>250&&pick.length)break;pick.push(t);len+=wpx+5}
+  var rest=a.length-pick.length;
+  return '<div style="display:flex;flex-wrap:nowrap;align-items:center;gap:5px;overflow:hidden;margin-bottom:10px"><b style="flex:none;font-size:12.5px;color:var(--mute)">المصطلح:</b>'+
+   pick.map(function(e){return '<span dir="ltr" style="unicode-bidi:isolate;flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:12.5px;color:var(--ink)">'+esc(e)+'</span>'}).join('')+
+   (rest>0?'<span style="flex:none;font-size:12.5px;color:var(--mute)">+'+AR(rest)+'</span>':'')+'</div>'})()+
  (window.ANIM?ANIM.html(d.g,d.how):drillSvg(d.g))+
  '<small style="color:var(--mute)">● أحمر: لاعب · ● أزرق: مدافع أو خصم · ▲ ذهبي: قمع · الأسهم المنقطة: مسار الحركة. رسم توضيحي مش بالمقياس.</small>'+
  ((window.WATCH&&key&&WATCH.has(key))?'<button class="btn" style="margin-top:10px" onclick="location.href=\'#/watch/'+key+'\'">▶ شاهد التمرين (فيديو بتحكم كامل)</button>':'')+
