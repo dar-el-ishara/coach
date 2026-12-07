@@ -34,6 +34,9 @@ function drillCard(l,key){
  const sets=X.sets||(pm?pm[1]:NA);
  const fx={};(X.fixes||[]).forEach(function(pr){fx[pr[0]]=pr[1]});
  const errs=(l.mistakes||[]).map(function(e){return '<div style="margin-bottom:9px"><b>الخطأ:</b> '+esc(e)+'<br><b>التصحيح:</b> '+esc(fx[e]||NA)+'</div>'}).join('');
+ const DXK='drillx',DXD=LS.get(DXK,{}),dg=function(f){return (key&&DXD[key+'/'+f])||''};
+ const rowE=function(lab,f,val){const v=val||dg(f);if(!key)return '<div style="color:var(--mute);font-weight:700">'+lab+'</div><div>'+esc(v||NA)+'</div>';
+  return '<div style="color:var(--mute);font-weight:700">'+lab+'</div><div id="dx-'+f+'">'+esc(v||NA)+(val?'':' <button class="btn alt" style="padding:2px 10px;font-size:14px" onclick="dxEdit(\''+key+'\',\''+f+'\')">'+(dg(f)?'✎ تعديل':'✎ حددها')+'</button>')+'</div>'};
  const row=function(k,v){return '<div style="color:var(--mute);font-weight:700">'+k+'</div><div>'+esc(v||NA)+'</div>'};
  const dev=(X.prog||[]).concat(d.up||[]);
  const AGEB={'3':'تحت ٧ سنين (حسب نظام ٣ ضد ٣)','5':'٨-٩ سنين (حسب نظام ٥ ضد ٥)','7':'١٠-١١ سنة (حسب نظام ٧ ضد ٧)','9':'١٢-١٣ سنة (حسب نظام ٩ ضد ٩)','11':'١٤ سنة وأكبر (حسب نظام ١١ ضد ١١)'};
@@ -47,8 +50,9 @@ function drillCard(l,key){
  ((window.WATCH&&key&&WATCH.has(key))?'<button class="btn" style="margin-top:10px" onclick="location.href=\'#/watch/'+key+'\'">▶ شاهد التمرين (فيديو بتحكم كامل)</button>':'')+
  sm+
  '<div style="display:grid;grid-template-columns:112px 1fr;gap:7px 10px;font-size:16px;line-height:1.6;margin-top:12px">'+
- row('الفئة السنية',ageTxt)+row('المستوى',X.level)+row('عدد اللاعبين',d.n)+row('المساحة',d.area)+
- row('المعدات',equip)+row('الزمن',d.time)+row('المجموعات والتكرارات',sets)+row('الراحة',d.rest)+row('الشدة',d.int)+'</div>'+
+ rowE('الفئة السنية','age',ageTxt)+rowE('المستوى','level',X.level)+row('عدد اللاعبين',d.n)+row('المساحة',d.area)+
+ row('المعدات',equip)+row('الزمن',d.time)+rowE('المجموعات والتكرارات','sets',(X.sets||(pm?pm[1]:'')))+row('الراحة',d.rest)+row('الشدة',d.int)+'</div>'+
+ '<small style="color:var(--mute);display:block;margin-top:6px">دوس ✎ عشان تحدد الفئة السنية أو المستوى أو المجموعات بنفسك. اللي بتكتبه بيتحفظ على موبايلك ويفضل ظاهر كل مرة.</small>'+
  '<div class="lab">الهدف</div>'+ul(l.goals)+
  '<div class="lab">نقاط التدريب</div>'+ul(l.field)+
  '<div class="lab">طريقة التنفيذ</div>'+ul(d.how)+
@@ -56,6 +60,17 @@ function drillCard(l,key){
  '<div class="lab">التطوير والتصعيب (أصعب)</div>'+ul(dev)+
  '<div class="lab">التسهيل (أسهل)</div>'+ul(d.down)+
  '<small style="color:var(--mute);display:block;margin-top:10px">'+esc(noteTxt)+'</small></div>'}
+
+function dxEdit(k,f){const el=document.getElementById('dx-'+f);if(!el)return;
+ const cur=(LS.get('drillx',{})[k+'/'+f])||'';
+ el.innerHTML='<input id="dxi-'+f+'" type="text" placeholder="اكتب هنا" style="width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);box-sizing:border-box" value="'+cur.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+
+  '<div style="display:flex;gap:8px;margin-top:6px"><button class="btn" style="flex:1" onclick="dxSave(\''+k+'\',\''+f+'\')">حفظ</button>'+
+  '<button class="btn alt" style="flex:1" onclick="route0()">إلغاء</button></div>';
+ const i=document.getElementById('dxi-'+f);if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+function dxSave(k,f){const i=document.getElementById('dxi-'+f);if(!i)return;
+ const v=(i.value||'').trim(),o=LS.get('drillx',{});
+ if(v)o[k+'/'+f]=v;else delete o[k+'/'+f];
+ LS.set('drillx',o);route0()}
 
 window.ACAD=window.ACAD||{};
 
