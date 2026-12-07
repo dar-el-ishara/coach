@@ -214,6 +214,6 @@ try{removeEventListener('hashchange',_route)}catch(e){}
 addEventListener('hashchange',window.route);
 window.startCard=()=>'';window.panel=()=>'';
 window.paintCrumb=()=>{};
-/* الثيم بيتحدد في ui4 من اللي المستخدم اختاره */
+/* الثيم يُحدَّد في ui4 من الذي المستخدم اختاره */
 setTimeout(()=>{try{window.route()}catch(e){}},0);
 })();

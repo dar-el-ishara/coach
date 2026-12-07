@@ -1,6 +1,6 @@
-/* الصور أوفلاين: بعد أول دخول بالكود، التطبيق بينزّل صور الدروس ويحفظها على الموبايل
-   عشان الدروس تفتح من غير نت. التخزين في Cache API (مش مسار عام ولا اسم متوقّع)،
-   واللينكات بتيجي موقّعة من get-assets بعد التحقق من الكود. */
+/* الصور أوفلاين: بعد أول دخول بالكود، التطبيق يُنزّل صور الدروس ويحفظها على الهاتف
+   لت الدروس تفتح بدون نت. التخزين في Cache API (مش مسار عام ولا اسم متوقّع)،
+   والتينكات بتيجي موقّعة من get-assets بعد التحقق من الكود. */
 window.OFF=(function(){
 const CACHE='imgstore-v1', BASE='https://coach.app/imgcache/', STAT='offstat', AVG=window.IMGKEYS_AVG||45056;
 let MAP={},RUNNING=false,PAUSE=false,DONE=0,TOTAL=0,BYTES=0;
@@ -84,7 +84,7 @@ async function start(){
       }
     };
     await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
-    if(!got&&!PAUSE){/* السيرفر ماردّش لينكات: نوقف بدل ما نلف على ٤٠٠ صورة من غير فايدة */
+    if(!got&&!PAUSE){/* السيرفر ماردّش روابط: نوقف بدل ما نلف على ٤٠٠ صورة بدون فايدة */
       const s=stat();s.total=ks.length;s.at=Date.now();setStat(s);RUNNING=false;ui();
       note('مش قادر أنزّل الصور دلوقتي. اتأكد من النت وادخل الكود تاني، وبعدين جرّب «نزّل الصور».');
       return;

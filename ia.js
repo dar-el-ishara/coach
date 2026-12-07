@@ -1,4 +1,4 @@
-/* v65: بنية بسيطة — الرئيسية ٧ أقسام كبيرة، شريط سفلي ٤ تابات، رجوع واحد ثابت، من غير مسار ولا قائمة مليانة. */
+/* v65: بنية بسيطة — الرئيسية ٧ أقسام كبيرة، شريط سفلي ٤ تابات، رجوع واحد ثابت، بدون مسار ولا قائمة ممتلئة. */
 window.IA=(function(){
 const SEC7=[
  {k:'train',ic:'train',t:'التدريب',s:'١٢ فئة · ٩٢ أسبوع',h:'#/train',g1:'#c8102e',g2:'#c8102e'},
@@ -114,7 +114,7 @@ function patchNavRender(){
  const _nr=window.navRender;
  window.navRender=function(k){patchNav();return _nr(navMap(k||''))};
 }
-/* رجوع واحد ثابت: أول زرار رجوع في الصفحة بيتوحّد شكله وكلامه، ولو مفيش بنحط واحد */
+/* رجوع واحد ثابت: أول زر رجوع في الصفحة يتوحّد شكله وكلامه، وإن لم يوجد يُضاف واحد */
 function backPass(){
  const h=location.hash.replace(/^#\/?/,'');
  const app=document.getElementById('app');if(!app)return;
@@ -128,7 +128,7 @@ function backPass(){
  top.onclick=()=>{location.hash='#/'};
  app.insertBefore(top,app.firstChild);
 }
-/* زرار كبير «كمّل الدرس» فوق قايمة الأبواب في صفحة المادة (زي المرجع) */
+/* زر كبير «كمّل الدرس» فوق قايمة الأبواب في صفحة المادة (زي المرجع) */
 function subjectCover(){
  const m=location.hash.match(/^#\/acad\/(s[123])$/);if(!m)return;
  const svg=document.querySelector('#app svg.cov');if(!svg||svg.getAttribute('data-ph')==='1')return;

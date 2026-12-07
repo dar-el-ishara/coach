@@ -1,4 +1,4 @@
-/* أنيميشن التمارين: SVG + JS بدون إنترنت. الحركة مبنية من أسهم الرسمة نفسها، والخطوات المكتوبة بتتظلل بالترتيب. */
+/* أنيميشن التمارين: SVG + JS بدون إنترنت. الحركة مبنية من أسهم الرسمة نفسها، والخطوات المكتوبة تُظلَّل بالترتيب. */
 window.ANIM=(function(){
 let UID=0;const R=window.ANIMREG={};
 const esc2=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -17,10 +17,10 @@ function build(g){
     if(best<0||bd>12){act.push({id:id++,t:'ghost',x:s.x,y:s.y,x0:s.x,y0:s.y});pos.push({x:s.x,y:s.y});best=act.length-1}
     segs.push({k:best,from:{x:pos[best].x,y:pos[best].y},to:e,ball:act[best].t==='ball',dash:!!ar.d});
     pos[best]={x:e.x,y:e.y};
-    /* اللاعب اللي مرّر بيتحرك لحد ما يستلم: لو الكورة وصلت قريب من لاعب، اللاعب يمشي لمكان الكورة */
+    /* اللاعب الذي مرّر يتحرك حتى يستلم: لو الكرة وصلت قريب من لاعب، اللاعب يمشي لمكان الكرة */
     if(act[best].t==='ball'){let c=-1,cd=1e9;act.forEach((a,k)=>{if(a.t==='ball'||a.t==='ghost')return;const d=dist(pos[k],e);if(d<cd){cd=d;c=k}});if(c>=0&&cd<14&&cd>0.5){segs.push({k:c,from:{x:pos[c].x,y:pos[c].y},to:{x:e.x-(e.x>pos[c].x?2:-2)*0,y:e.y},ball:false,par:true});pos[c]={x:e.x,y:e.y}}}
   });
-  /* بعد آخر سهم: لو التمرين فيه سهم أو اتنين بس، الكورة بترجع (تمريرة راجعة) عشان الحركة تفضل مستمرة */
+  /* بعد آخر سهم: لو التمرين فيه سهم أو اتنين فقط، الكرة بترجع (تمريرة راجعة) لت الحركة تفضل مستمرة */
   if(arrows.length&&arrows.length<=2){const bs=segs.filter(s=>s.ball&&!s.par);bs.slice().reverse().forEach(s=>{segs.push({k:s.k,from:{x:s.to.x,y:s.to.y},to:{x:s.from.x,y:s.from.y},ball:true})})}
   if(!arrows.length){
     const P=[],C=[];act.forEach((a,k)=>{if(a.t==='p'||a.t==='q'||a.t==='g')P.push(k)});(g.items||[]).forEach(i=>{if(i.t==='cone')C.push({x:i.x,y:i.y})});

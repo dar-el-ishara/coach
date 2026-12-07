@@ -170,7 +170,7 @@ const _r=route;route=function(){_r();[0,150,500,1200].forEach(t=>setTimeout(post
 removeEventListener('hashchange',_r);addEventListener('hashchange',route);
 route();
 })();
-/* قسم المصطلحات: قاموس واحد كامل — مصطلحات الكورة العامة + مصطلحات دروس الأكاديمية، بحث فوري ومجموعات. */
+/* قسم المصطلحات: قاموس واحد كامل — مصطلحات الكرة العامة + مصطلحات دروس الأكاديمية، بحث فوري ومجموعات. */
 termsPage=async function(){
   tabs('terms');
   A.innerHTML='<div class="card">بيحمّل...</div>';

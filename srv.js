@@ -1,4 +1,4 @@
-/* بوابة السيرفر: كود المدرب + سحب المحتوى. fail-closed: مفيش 200 في الفتحة دي = مفيش دروس. */
+/* بوابة السيرفر: كود المدرب + سحب المحتوى. fail-closed: لا يوجد 200 في الفتحة دي = لا يوجد دروس. */
 (function(){
 const URL='https://bkchgimuzcihcrfgkonl.supabase.co/functions/v1/get-content';
 const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJrY2hnaW11emNpaGNyZmdrb25sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5OTIzMzcsImV4cCI6MjExMTU2ODMzN30.tY7slifDDrllphsWorYIsin4FM9_7KcEAXtMDArSlQI';

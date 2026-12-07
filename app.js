@@ -37,7 +37,7 @@ function paint(k){const c=SEC[k]||SEC[''],r=document.documentElement.style;r.set
 const YEARS=['2024','2023','2022','2020','2017','2015','2013'],CLR={2022:0,2020:1,2017:2,2015:3,2013:4};
 var OPEN_ACCESS=true;/* مفتاح إلغاء شاشتَي الكود والرقم السري: true = يدخل مباشرة. رجّعه false لترجع الشاشتين. */
 const PIN='203208',KEY='coach-pin';
-/* الرقم السري بيتسأل في كل فتحة: العلامة في الذاكرة بس، مش متخزنة ولا في localStorage ولا في sessionStorage. */
+/* الرقم السري يُطلب في كل فتحة: العلامة في الذاكرة فقط، غير مخزّنة ولا في localStorage ولا في sessionStorage. */
 let PINOK=false;
 function gate(){A.innerHTML=`<div class="pin"><img src="${logoImg()}" alt=""><h1>${BRAND}</h1><p>اكتب الرقم السري</p><input id="p" type="password" inputmode="numeric" autocomplete="off"><button id="b">دخول</button></div>`;
 const go=()=>{if($('#p').value===PIN){PINOK=true;try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}route()}else{$('#p').value='';$('#p').placeholder='غلط'}};$('#b').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};$('#p').addEventListener('focus',()=>setTimeout(()=>{try{$('#p').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},350))}

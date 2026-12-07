@@ -1,4 +1,4 @@
-/* الصور المحمية: بنطلب من السيرفر لينكات موقّعة قصيرة الأجل بعد التحقق، ومش بنخزّنها على الموبايل. */
+/* الصور المحمية: تُطلب من السيرفر روابط موقّعة قصيرة الأجل بعد التحقق، ولا تُخزَّن على الهاتف. */
 window.ASSET=(function(){
 const URL='https://bkchgimuzcihcrfgkonl.supabase.co/functions/v1/get-assets';
 const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJrY2hnaW11emNpaGNyZmdrb25sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5OTIzMzcsImV4cCI6MjExMTU2ODMzN30.tY7slifDDrllphsWorYIsin4FM9_7KcEAXtMDArSlQI';
