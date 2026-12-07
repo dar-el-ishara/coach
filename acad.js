@@ -24,7 +24,7 @@ function drillSvg(g){
 }
 function drillCard(l,key){
  const d=l.drill||{},X=(window.DRILLX&&DRILLX[key])||{},NA='يحتاج تحديد من المدرب';
- const sm=/[٤-٦] ضد/.test((d.n||'')+(d.title||''))?'<div class="warn" style="margin:8px 0">للأطفال الأصغر من ٧ سنين: اتحاد الكرة الإنجليزي بيحدد ٣ ضد ٣ كحد أقصى (ملعب مُوصى بيه ١٥×١٠ م)، والاتحاد الدولي بيستخدم ٢ ضد ٢ لتنمية المهارة في ٤-٨ سنين. قلّل الأعداد لو الفئة أصغر.</div>':'';
+ const sm=/[٤-٦] ضد/.test((d.n||'')+(d.title||''))?'<div class="warn" style="margin:8px 0">للأطفال الأصغر من ٧ سنين: اتحاد الكرة الإنجليزي بيحدد ٣ ضد ٣ كحد أقصى (ملعب مُوصى بيه خمسة عشر في عشرة متر)، والاتحاد الدولي بيستخدم ٢ ضد ٢ لتنمية المهارة في ٤-٨ سنين. قلّل الأعداد لو الفئة أصغر.</div>':'';
  const it=(d.g&&d.g.items)||[];
  const eq=[];const NU=function(n){return n===5?'خمس':AR(n)};const ng=it.filter(x=>x.t==='goal').length,nc=it.filter(x=>x.t==='cone').length,nb=it.filter(x=>x.t==='ball').length;
  if(ng)eq.push('مرمى ×'+NU(ng));if(nc)eq.push('أقماع ×'+NU(nc));if(nb)eq.push('كرة ×'+NU(nb));
