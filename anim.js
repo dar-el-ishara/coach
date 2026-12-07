@@ -48,6 +48,9 @@ function build(g){
   }
   return {act,segs,arrows};
 }
+const ORD=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة'];
+const CNT=['','واحدة','اتنين','ثلاث','أربع','خمس','ست','سبع','ثمان','تسع','عشر'];
+function capText(i,n,txt){const o=ORD[i]||'الحالية';const c=CNT[n]||'';return 'الخطوة '+o+(c?' من '+c:'')+(txt?' — '+txt:'')}
 function html(g,how){
   const n=++UID,W=g.w||100,H=g.h||70,B=build(g);
   const m=B.segs.filter(s=>!s.par).length;
@@ -68,7 +71,7 @@ function html(g,how){
     else if(a.t==='ghost')o+=`<circle id="an${n}_${a.id}" cx="${a.x}" cy="${a.y}" r="3.2" fill="#ea580c" stroke="#fff" stroke-width=".5" opacity=".0"/>`;
     else{const f=a.t==='p'?'#c8102e':a.t==='q'?'#475569':'#ea580c';o+=`<g id="an${n}_${a.id}" transform="translate(${a.x},${a.y})"><circle r="3.6" fill="${f}" stroke="#fff" stroke-width=".5"/><text y="1.2" font-size="3.4" fill="#fff" text-anchor="middle" font-family="Cairo">${esc2(a.l)}</text></g>`}
   });
-  o+=`</svg><div class="animbar"><button type="button" class="animb" data-an="${n}" data-a="play">⏸ إيقاف</button><button type="button" class="animb" data-an="${n}" data-a="rst">↻ من الأول</button><span class="animc" id="anc${n}"></span></div></div>`;
+  o+=`</svg><div class="animbar"><button type="button" class="animb" data-an="${n}" data-a="play">⏸ إيقاف</button><button type="button" class="animb" data-an="${n}" data-a="rst">↻ من الأول</button><span class="animc" id="anc${n}">${(how&&how.length)?capText(0,how.length,how[0]):''}</span></div></div>`;
   R[n]={g,B,how:how||[],m,n};
   setTimeout(()=>start(n),50);
   return o;
@@ -95,8 +98,8 @@ function start(n){
     });
     r.B.act.forEach((a,k)=>{setPos(n,a,pos[k].x,pos[k].y);if(a.t==='ghost'){const e=document.getElementById('an'+n+'_'+a.id);if(e)e.setAttribute('opacity',(cur>=0&&r.B.segs[cur].k===k)?'1':'0')}});
     const steps=r.how.length;
-    if(steps&&r.B.segs.length){const act=cur>=0?cur:Math.min(r.B.segs.length-1,Math.floor(t/(SEG+GAP)));const si=Math.min(steps-1,Math.floor(act*steps/r.B.segs.length));
-      if(r._si!==si){r._si=si;if(cap)cap.textContent=(si+1)+'/'+steps+': '+r.how[si];const L=lis();L.forEach((li,j)=>{li.style.background=(j===si)?'#d9770622':'';li.style.borderRadius='8px'})}}
+    if(steps&&r.B.segs.length){const act=cur>=0?cur:Math.min(r.B.segs.length-1,Math.floor(t/(SEG+GAP)));const si=Math.max(0,Math.min(steps-1,Math.floor(act*steps/r.B.segs.length)));
+      if(r._si!==si){r._si=si;if(cap)cap.textContent=capText(si,steps,r.how[si]||'');const L=lis();L.forEach((li,j)=>{li.style.background=(j===si)?'#d9770622':'';li.style.borderRadius='8px'})}}
     r.raf=requestAnimationFrame(frame)
   }
   r.raf=requestAnimationFrame(frame);
