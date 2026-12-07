@@ -58,7 +58,7 @@ function drillCard(l,key){
  rowE('الفئة السنية','age',ageTxt)+rowE('المستوى','level',X.level)+row('عدد اللاعبين',d.n)+row('المساحة',d.area)+
  row('المعدات',equip)+row('الزمن',d.time)+rowE('المجموعات والتكرارات','sets',(X.sets||(pm?pm[1]:'')))+row('الراحة',d.rest)+row('الشدة',d.int)+'</div>'+
  (hasEd?'<small style="color:var(--mute);display:block;margin-top:6px">دوس ✎ عشان تحدد الفئة السنية أو المستوى أو المجموعات بنفسك. اللي بتكتبه بيتحفظ على موبايلك ويفضل ظاهر كل مرة.</small>':'')+
- '<div class="lab">الهدف</div>'+ul(l.goals)+
+ (hasEd?'':'<div id="dxall" style="margin-top:8px"><button class="btn alt" style="padding:4px 14px;font-size:15px" onclick="dxEditAll(\''+key+'\')">حدد بنفسك</button></div>')+'<div class="lab">الهدف</div>'+ul(l.goals)+
  '<div class="lab">نقاط التدريب</div>'+ul(l.field)+
  '<div class="lab">طريقة التنفيذ</div>'+ul(d.how)+
  '<div class="lab">الأخطاء الشائعة وتصحيحها</div>'+(errs||'<div>'+NA+'</div>')+
@@ -66,6 +66,12 @@ function drillCard(l,key){
  '<div class="lab">التسهيل (أسهل)</div>'+ul(d.down)+
  '<small style="color:var(--mute);display:block;margin-top:10px">'+esc(noteTxt)+'</small></div>'}
 
+function dxEditAll(k){const box=document.getElementById('dxall');if(!box)return;
+ const D=LS.get('drillx',{}),val=function(f){return D[k+'/'+f]||''},PH={age:'الفئة السنية',level:'المستوى',sets:'المجموعات والتكرارات'};
+ const inp=function(f){return '<input id="dxa-'+f+'" type="text" placeholder="'+PH[f]+'" style="width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);box-sizing:border-box;margin-bottom:6px" value="'+val(f).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'};
+ box.innerHTML=inp('age')+inp('level')+inp('sets')+
+  '<div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="dxSaveAll(\''+k+'\')">حفظ</button><button class="btn alt" style="flex:1" onclick="route0()">إلغاء</button></div>'}
+function dxSaveAll(k){const D=LS.get('drillx',{});['age','level','sets'].forEach(function(f){const i=document.getElementById('dxa-'+f);if(!i)return;const v=(i.value||'').trim();if(v)D[k+'/'+f]=v;else delete D[k+'/'+f]});LS.set('drillx',D);route0()}
 function dxEdit(k,f){const el=document.getElementById('dx-'+f);if(!el)return;
  const cur=(LS.get('drillx',{})[k+'/'+f])||'';
  el.innerHTML='<input id="dxi-'+f+'" type="text" placeholder="اكتب هنا" style="width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);box-sizing:border-box" value="'+cur.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+
