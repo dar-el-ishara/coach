@@ -151,11 +151,13 @@ function build(){
   return G;
 }
 function card(i,ci){
-  const pic=i.pic>=0?'<div class="gpic">'+GLOSSPIC.svg(i.pic,i.en)+(i.pic===1||i.pic===2?'<div class="gdir">الهجوم ناحية اليمين، والدواير الحمرا هي المقصودة</div>':'')+'</div>':'';
+  let pic='';let shownPic=false;
+  if(i.pic>=0){pic='<div class="gpic">'+GLOSSPIC.svg(i.pic,i.en)+(i.pic===1||i.pic===2?'<div class="gdir">الهجوم ناحية اليمين، والدواير الحمرا هي المقصودة</div>':'')+'</div>';}
+  else if(window.TERMSVG){pic='<div class="gpic">'+TERMSVG.svg(i.ex||i.en,i.ar,ci,i.en)+'</div>';shownPic=true;}
   return '<div class="gterm"><div class="ge" dir="ltr">'+esc(i.en)+'</div>'+
    (i.pr?'<div class="gpr"><span>النطق</span> '+esc(i.pr)+'</div>':'')+
    '<div class="gar">'+esc(i.ar)+'</div>'+
-   (i.ex?'<div class="gex" dir="ltr">'+esc(i.ex)+'</div>':'')+
+   (i.ex&&!shownPic?'<div class="gex" dir="ltr">'+esc(i.ex)+'</div>':'')+
    (i.src?'<div class="gsrc">'+esc(i.src)+'</div>':'')+pic+'</div>';
 }
 const MAX=60;
@@ -176,7 +178,7 @@ window.termsPage=async function(){
       '<input id="q" class="srch" placeholder="🔍 دوّر جوه الباب ده..." autocomplete="off"><div id="tl"></div><div id="tc" class="gcount"></div>'+
       (ch+1<G.length?'<button class="gnext" onclick="location.hash=\'#/terms/'+(ch+1)+'\'">الباب الجاي: '+esc(G[ch+1].ar)+' ←</button>':'');
     const draw=()=>{const nq=norm(q);const it=g.items.filter(i=>!nq||norm(i.en+' '+i.pr+' '+i.ar).indexOf(nq)>=0);
-      $('#tl').innerHTML=it.map(i=>card(i)).join('');$('#tc').textContent=it.length?(nq?'ظهر '+AR(it.length)+' مصطلح':''):'مفيش نتائج للبحث ده. جرّب كلمة تانية.'};
+      $('#tl').innerHTML=it.map(i=>card(i,g.ci)).join('');$('#tc').textContent=it.length?(nq?'ظهر '+AR(it.length)+' مصطلح':''):'مفيش نتائج للبحث ده. جرّب كلمة تانية.'};
     draw();$('#q').oninput=e=>{q=e.target.value;draw()};scrollTo(0,0);return;
   }
   A.innerHTML=back+hdr('قاموس المصطلحات','مصطلحات الكورة بالإنجليزي والنطق والمعنى')+
@@ -191,7 +193,7 @@ window.termsPage=async function(){
     const res=[];
     G.forEach(g=>g.items.forEach(i=>{if(norm(i.en+' '+i.pr+' '+i.ar).indexOf(nq)>=0)res.push([g,i])}));
     const shown=res.slice(0,MAX);
-    $('#tl').innerHTML=shown.map(r=>'<div class="gwhere">'+esc(r[0].ar)+'</div>'+card(r[1])).join('');
+    $('#tl').innerHTML=shown.map(r=>'<div class="gwhere">'+esc(r[0].ar)+'</div>'+card(r[1],r[0].ci)).join('');
     $('#tc').textContent=res.length?('ظهر '+AR(res.length)+' مصطلح'+(res.length>MAX?' (أول '+AR(MAX)+' بس، اكتب أكتر للتحديد)':'')):'مفيش نتائج للبحث ده. جرّب كلمة تانية.';
   };
   draw();$('#q').oninput=e=>{q=e.target.value;draw()};scrollTo(0,0);
