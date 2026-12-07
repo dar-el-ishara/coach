@@ -22,9 +22,39 @@ function drillSvg(g){
   });
   return o+'</svg>';
 }
-function drillCard(d,goals,key){const sm=/[٤-٦] ضد/.test((d.n||'')+(d.title||''))?'<div class="warn" style="margin:8px 0">للأطفال الأصغر من ٧ سنين: اتحاد الكرة الإنجليزي بيحدد ٣ ضد ٣ كحد أقصى (ملعب مُوصى بيه ١٥×١٠ م)، وFIFA بيستخدم ٢ ضد ٢ لتنمية المهارة في ٤-٨ سنين. قلّل الأعداد لو الفئة أصغر.</div>':'';return `<div class="card"><h2 class="sec">تطبيق ميداني: ${esc(d.title)}</h2>${window.ANIM?ANIM.html(d.g,d.how):drillSvg(d.g)}<small style="color:var(--mute)">● أحمر: لاعب · ● أزرق: مدافع أو خصم · ▲ ذهبي: قمع · الأسهم المنقطة: مسار الحركة. الحركة مبنية من أسهم الرسمة، والخطوة المظلّلة تحت بتتغيّر مع الحركة. رسم توضيحي مش بالمقياس.</small>${(window.WATCH&&key&&WATCH.has(key))?`<button class="btn" style="margin-top:10px" onclick="location.hash='#/watch/${key}'">▶ شاهد التمرين (فيديو بتحكم كامل)</button>`:''}${(goals&&goals.length)?`<div class="ok" style="margin-top:10px"><b>فوائد التمرين</b><div>${goals.map(g=>'• '+esc(g)).join('<br>')}</div></div>`:''}
- ${sm}<div class="mini m1"><b>الأرقام (عدّلها حسب اللي عندك)</b><div>لاعبين: ${esc(d.n)} · مساحة: ${esc(d.area)} · وقت: ${esc(d.time)} · شدة: ${esc(d.int)} · راحة: ${esc(d.rest)}</div></div>
- <div class="lab" style="font-weight:800;margin-top:10px">طريقة التنفيذ</div>${ul(d.how)}<div class="lab" style="font-weight:800">تجنّب</div>${ul(d.err)}<div class="lab" style="font-weight:800">طوّر التمرين (أصعب)</div>${ul(d.up)}<div class="lab" style="font-weight:800">بسّط التمرين (أسهل)</div>${ul(d.down)}<small style="color:var(--mute)">${esc(d.note||'الأرقام تقديرية مني وليست من مصدر، وتتعدل حسب مستوى الأولاد.')}</small></div>`}
+function drillCard(l,key){
+ const d=l.drill||{},X=(window.DRILLX&&DRILLX[key])||{},NA='يحتاج تحديد من المدرب';
+ const sm=/[٤-٦] ضد/.test((d.n||'')+(d.title||''))?'<div class="warn" style="margin:8px 0">للأطفال الأصغر من ٧ سنين: اتحاد الكرة الإنجليزي بيحدد ٣ ضد ٣ كحد أقصى (ملعب مُوصى بيه ١٥×١٠ م)، وFIFA بيستخدم ٢ ضد ٢ لتنمية المهارة في ٤-٨ سنين. قلّل الأعداد لو الفئة أصغر.</div>':'';
+ const it=(d.g&&d.g.items)||[];
+ const eq=[];const ng=it.filter(x=>x.t==='goal').length,nc=it.filter(x=>x.t==='cone').length;
+ if(ng)eq.push('مرمى ×'+AR(ng));if(nc)eq.push('أقماع ×'+AR(nc));
+ if(it.some(x=>x.t==='zone'))eq.push('مناطق معلّمة (أعلام أو خطوط)');
+ const equip=X.equip||(eq.length?eq.join(' · '):NA);
+ const pm=String(d.time||'').match(/\(([^)]+)\)/);
+ const sets=X.sets||(pm?pm[1]:NA);
+ const fx={};(X.fixes||[]).forEach(function(pr){fx[pr[0]]=pr[1]});
+ const errs=(l.mistakes||[]).map(function(e){return '<div style="margin-bottom:9px"><b>الخطأ:</b> '+esc(e)+'<br><b>التصحيح:</b> '+esc(fx[e]||NA)+'</div>'}).join('');
+ const row=function(k,v){return '<div style="color:var(--mute);font-weight:700">'+k+'</div><div>'+esc(v||NA)+'</div>'};
+ const dev=(X.prog||[]).concat(d.up||[]);
+ const noteTxt=(d.note||'').split(/[؛.]/).filter(function(t){return t.trim()&&!/[A-Za-z]/.test(t)}).join('، ').trim()||'الأرقام تقديرية مني، وتتعدل حسب مستوى الأولاد.';
+ return '<div class="card"><h2 class="sec">بطاقة التمرين</h2>'+
+ '<div style="font-size:22px;font-weight:800;line-height:1.5">'+esc(d.title)+'</div>'+
+ '<div style="font-size:15px;color:var(--mute);margin-bottom:10px">'+esc(l.en||'')+'</div>'+
+ (window.ANIM?ANIM.html(d.g,d.how):drillSvg(d.g))+
+ '<small style="color:var(--mute)">● أحمر: لاعب · ● أزرق: مدافع أو خصم · ▲ ذهبي: قمع · الأسهم المنقطة: مسار الحركة. رسم توضيحي مش بالمقياس.</small>'+
+ ((window.WATCH&&key&&WATCH.has(key))?'<button class="btn" style="margin-top:10px" onclick="location.href=\'#/watch/'+key+'\'">▶ شاهد التمرين (فيديو بتحكم كامل)</button>':'')+
+ sm+
+ '<div style="display:grid;grid-template-columns:112px 1fr;gap:7px 10px;font-size:16px;line-height:1.6;margin-top:12px">'+
+ row('الفئة السنية',X.age)+row('المستوى',X.level)+row('عدد اللاعبين',d.n)+row('المساحة',d.area)+
+ row('المعدات',equip)+row('الزمن',d.time)+row('المجموعات والتكرارات',sets)+row('الراحة',d.rest)+row('الشدة',d.int)+'</div>'+
+ '<div class="lab">الهدف</div>'+ul(l.goals)+
+ '<div class="lab">نقاط التدريب</div>'+ul(l.field)+
+ '<div class="lab">طريقة التنفيذ</div>'+ul(d.how)+
+ '<div class="lab">الأخطاء الشائعة وتصحيحها</div>'+(errs||'<div>'+NA+'</div>')+
+ '<div class="lab">التطوير والتصعيب (أصعب)</div>'+ul(dev)+
+ '<div class="lab">التسهيل (أسهل)</div>'+ul(d.down)+
+ '<small style="color:var(--mute);display:block;margin-top:10px">'+esc(noteTxt)+'</small></div>'}
+
 window.ACAD=window.ACAD||{};
 
 const SUBJ_LIST=[['s1','acad/s1.js'],['s1','acad/s1b.js'],['s2','acad/s2.js'],['s2','acad/s2b.js'],['s2','acad/s2c.js'],['s2','acad/s2d.js'],['s2','acad/s2e.js'],['s2','acad/s2f.js'],['s2','acad/s2g.js'],['s2','acad/s2h.js'],['s3','acad/s3.js'],['s3','acad/s3b.js'],['s3','acad/s3c.js'],['s3','acad/s3d.js'],['s3','acad/s3e.js'],['s3','acad/s3f.js'],['s3','acad/s3g.js'],['s3','acad/s3h.js'],['s3','acad/s3i.js'],['s4','acad/s4.js'],['s5','acad/s5.js'],['s6','acad/s6.js'],['s7','acad/s7.js'],['s8','acad/s8.js'],['s9','acad/s9.js'],['s10','acad/s10.js'],['s11','acad/s11.js'],['s12','acad/s12.js'],['s13','acad/s13.js'],['s14','acad/s14.js']];
@@ -120,7 +150,7 @@ function acadLesson(S,id,st){
  if(l.vids&&l.vids.length)h+=`<div class="card"><h2 class="sec">٦. فيديوهات</h2><div class="lk">${l.vids.map(v=>`<a href="${v[1]}" target="_blank" rel="noopener">▶ ${esc(v[0])}<br><small>${esc(v[2]||'')}</small></a>`).join('')}</div>${(l.terms||[]).filter(t=>t[1]).length?`<div class="vt"><b>كلمات إنجليزي هتسمعها في الفيديو</b>${l.terms.filter(t=>t[1]).slice(0,8).map(t=>`<div class="vtr"><span dir="ltr">${esc(t[1])}</span><em>${esc(t[0])}</em></div>`).join('')}</div>`:''}</div>`;
  const sec=(n,t,k)=>l[k]&&l[k].length?`<h2 class="sec" style="margin-top:14px">${n}. ${t}</h2>${k==='field'?stepsH(l[k]):k==='mistakes'?l[k].map(x=>`<div class="cm"><i>✕</i><span>${esc(x)}</span></div>`).join(''):(k==='use'||k==='sum')?`<div class="callout ${k}"><b>${k==='use'?'💡 للمدرب':'📌 الخلاصة'}</b>${esc(l[k])}</div>`:k==='case'?`<div class="callout cs"><b>📖 حالة (من عندي)</b>${esc(l[k])}</div>`:typeof l[k]==='string'?`<p>${esc(l[k])}</p>`:k==='ex'?l[k].map(x=>`<div class="exc">${esc(x)}</div>`).join(''):ul(l[k])}`:'';
  h+=`<div class="card">${sec('٧','أمثلة من كرة القدم','ex')}${sec('٨','تطبيق في الملعب','field')}${sec('٩','حالة واقعية','case')}${sec('١٠','تجنّب','mistakes')}${sec('١١','إزاي المدرب يستخدم ده؟','use')}${sec('١٢','ملخص','sum')}</div>`;
- if(l.drill)h+=drillCard(l.drill,l.goals,S.id+'/'+l.id);
+ if(l.drill)h+=drillCard(l,S.id+'/'+l.id);
  h+=`<div class="card"><h2 class="sec">١٣. أسئلة مراجعة</h2>${l.review.map((q,i)=>`<details class="rv"><summary>${AR(i+1)}. ${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>`;
  h+=`<div class="card" id="qz"><h2 class="sec">١٤. اختبار قصير</h2>${l.quiz.map((q,i)=>`<div class="rate"><b>${AR(i+1)}. ${qt(q)}${esc(q.q)}</b>${q.o.map((o,j)=>`<label class="chk"><input type="radio" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<div class="why" id="w${i}"></div></div>`).join('')}<button class="btn" id="qs">صحّح</button><div id="qr"></div></div>`;
  h+=`<div class="card"><h2 class="sec">١٥. ملاحظاتي</h2><textarea id="nt" class="srch" rows="4" placeholder="اكتب ملاحظاتك على الدرس">${esc(note)}</textarea><button class="btn alt" id="ns">احفظ الملاحظة</button></div>`;
