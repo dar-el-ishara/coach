@@ -43,6 +43,7 @@ function drillCard(l,key){
  const AGEB={'3':'تحت ٧ سنين (حسب نظام ٣ ضد ٣)','5':'٨-٩ سنين (حسب نظام ٥ ضد ٥)','7':'١٠-١١ سنة (حسب نظام ٧ ضد ٧)','9':'١٢-١٣ سنة (حسب نظام ٩ ضد ٩)','11':'١٤ سنة وأكبر (حسب نظام ١١ ضد ١١)'};
  const ageTxt=X.age||(function(n){const m=String(n||'').match(/([٠-٩\d]+)\s*ضد\s*([٠-٩\d]+)/);if(!m)return '';const f=m[1].replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-0x0660)});return AGEB[f]||''})(d.n);
  const noteTxt=(d.note||'').split(/[؛.]/).filter(function(t){return t.trim()&&!/[A-Za-z]/.test(t)}).join('، ').trim()||'الأرقام تقديرية مني، وتتعدل حسب مستوى الأولاد.';
+ const hasEd=!!(ageTxt||X.level||X.sets||pm);
  return '<div class="card"><h2 class="sec">بطاقة التمرين</h2>'+
  '<div style="font-size:22px;font-weight:800;line-height:1.5">'+esc(d.title)+'</div>'+
  (function(){var a=(l.eng||[]).slice();if(!a.length)return '';
@@ -56,7 +57,7 @@ function drillCard(l,key){
  '<div style="display:grid;grid-template-columns:112px 1fr;gap:7px 10px;font-size:16px;line-height:1.6;margin-top:12px">'+
  rowE('الفئة السنية','age',ageTxt)+rowE('المستوى','level',X.level)+row('عدد اللاعبين',d.n)+row('المساحة',d.area)+
  row('المعدات',equip)+row('الزمن',d.time)+rowE('المجموعات والتكرارات','sets',(X.sets||(pm?pm[1]:'')))+row('الراحة',d.rest)+row('الشدة',d.int)+'</div>'+
- '<small style="color:var(--mute);display:block;margin-top:6px">دوس ✎ عشان تحدد الفئة السنية أو المستوى أو المجموعات بنفسك. اللي بتكتبه بيتحفظ على موبايلك ويفضل ظاهر كل مرة.</small>'+
+ (hasEd?'<small style="color:var(--mute);display:block;margin-top:6px">دوس ✎ عشان تحدد الفئة السنية أو المستوى أو المجموعات بنفسك. اللي بتكتبه بيتحفظ على موبايلك ويفضل ظاهر كل مرة.</small>':'')+
  '<div class="lab">الهدف</div>'+ul(l.goals)+
  '<div class="lab">نقاط التدريب</div>'+ul(l.field)+
  '<div class="lab">طريقة التنفيذ</div>'+ul(d.how)+
