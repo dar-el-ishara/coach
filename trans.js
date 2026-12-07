@@ -25,7 +25,7 @@ window.TRANS={
     <path d="M100 116 Q118 122 128 126" stroke="#1f2328" stroke-width="2.2" fill="none" stroke-dasharray="5 4" marker-end="url(#adw1)" opacity=".75"/>
     <g fill="#c8102e"><circle cx="196" cy="150" r="12"/><circle cx="232" cy="104" r="12"/><circle cx="230" cy="196" r="12"/><circle cx="256" cy="150" r="12"/></g>
     <g fill="#fffaf0" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Tahoma"><text x="196" y="155">١</text><text x="232" y="109">٢</text><text x="230" y="201">٣</text><text x="256" y="155">٤</text></g>
-    <text x="150" y="226" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">إحنا في الكتلة والخصم</tspan><tspan x="150" dy="13">بيلعب</tspan></text>
+    <text x="150" y="218" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">إحنا في الكتلة والخصم</tspan><tspan x="150" dy="13">بيلعب</tspan></text>
    </svg>
   </div>
   <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">بعد</div>
@@ -41,7 +41,7 @@ window.TRANS={
     <path d="M196 80 Q168 74 140 82" stroke="#c8102e" stroke-width="2.4" fill="none" stroke-dasharray="6 4" marker-end="url(#ahw1)"/>
     <path d="M232 196 Q262 202 276 204" stroke="#c8102e" stroke-width="2.4" fill="none" stroke-dasharray="6 4" marker-end="url(#ahw1)"/>
     <path d="M120 200 Q96 194 78 190" stroke="#c8102e" stroke-width="2.4" fill="none" stroke-dasharray="6 4" marker-end="url(#ahw1)"/>
-    <text x="150" y="226" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">استعدنا الكرة: تمريرة أولى</tspan><tspan x="150" dy="13">للأمام وجري في ٣ مساحات</tspan></text>
+    <text x="150" y="218" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">استعدنا الكرة: تمريرة أولى</tspan><tspan x="150" dy="13">للأمام وجري في ٣ مساحات</tspan></text>
    </svg>
   </div>
  </div>
@@ -135,7 +135,7 @@ window.TRANS={
     <g fill="#fffaf0" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Tahoma"><text x="74" y="125">١</text><text x="118" y="87">٢</text><text x="118" y="177">٣</text><text x="228" y="97">٤</text><text x="232" y="181">٦</text></g>
     <g transform="translate(56,116)"><circle r="7" fill="#fffaf0" stroke="#1f2328" stroke-width="2"/><path d="M0 -3.4 L2.8 1 L0 3.4 L-2.8 1 Z" fill="#1f2328"/></g>
     <g fill="#1f2328" opacity=".7"><circle cx="96" cy="52" r="11"/><circle cx="150" cy="150" r="11"/><circle cx="172" cy="66" r="11"/></g>
-    <text x="150" y="224" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">إحنا بنهاجم واتنين ورا</tspan><tspan x="150" dy="13">الكرة</tspan></text>
+    <text x="150" y="216" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">إحنا بنهاجم واتنين ورا</tspan><tspan x="150" dy="13">الكرة</tspan></text>
    </svg>
   </div>
   <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">بعد</div>
@@ -153,7 +153,7 @@ window.TRANS={
     <path d="M132 88 Q160 96 190 110" stroke="#c8102e" stroke-width="2.4" fill="none" stroke-dasharray="6 4" marker-end="url(#ahv5)"/>
     <path d="M90 188 Q124 178 160 166" stroke="#c8102e" stroke-width="2.4" fill="none" stroke-dasharray="6 4" marker-end="url(#ahv5)"/>
     <path d="M228 96 Q214 100 204 106" stroke="#c8102e" stroke-width="2.4" fill="none" stroke-dasharray="6 4" marker-end="url(#ahv5)"/>
-    <text x="150" y="224" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">أقرب لاعب يضغط والباقي</tspan><tspan x="150" dy="13">يرجع ورا الكرة</tspan></text>
+    <text x="150" y="216" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">أقرب لاعب يضغط والباقي</tspan><tspan x="150" dy="13">يرجع ورا الكرة</tspan></text>
    </svg>
   </div>
  </div>
@@ -169,7 +169,7 @@ window.TRANS={
     <path d="M196 106 Q176 100 162 96" stroke="#1f2328" stroke-width="2.2" fill="none" stroke-dasharray="5 4" marker-end="url(#adu5)" opacity=".7"/>
     <g fill="#c8102e"><circle cx="206" cy="112" r="12"/><circle cx="240" cy="70" r="12"/><circle cx="246" cy="160" r="12"/><circle cx="232" cy="206" r="12"/></g>
     <g fill="#fffaf0" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Tahoma"><text x="206" y="117">١</text><text x="240" y="75">٢</text><text x="246" y="165">٣</text><text x="232" y="211">٤</text></g>
-    <text x="150" y="226" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">الخصم طالع بكل لاعبيه</tspan><tspan x="150" dy="13">والكرة قدامهم</tspan></text>
+    <text x="150" y="218" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">الخصم طالع بكل لاعبيه</tspan><tspan x="150" dy="13">والكرة قدامهم</tspan></text>
    </svg>
   </div>
   <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">بعد</div>
@@ -187,7 +187,7 @@ window.TRANS={
     <text x="74" y="40" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">عمق</text>
     <text x="146" y="206" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">عرض</text>
     <text x="252" y="184" font-size="11" fill="#5b636b" font-family="Tahoma">خلف الكرة</text>
-    <text x="150" y="226" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">استعدنا: بصّة أمام، و٣</tspan><tspan x="150" dy="13">لاعبين في ٣ مساحات</tspan></text>
+    <text x="150" y="218" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">استعدنا: بصّة أمام، و٣</tspan><tspan x="150" dy="13">لاعبين في ٣ مساحات</tspan></text>
    </svg>
   </div>
  </div>
@@ -204,7 +204,7 @@ window.TRANS={
 <g transform="translate(216,146)"><circle r="7" fill="#fffaf0" stroke="#1f2328" stroke-width="2"/><path d="M0 -3.4 L2.8 1 L0 3.4 L-2.8 1 Z" fill="#1f2328"/></g>
 <path d="M186 132 Q160 112 132 96" stroke="#c8102e" stroke-width="3.2" fill="none" marker-end="url(#aht6)"/>
 <text x="96" y="150" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">مساحة مفتوحة</text>
-<text x="150" y="226" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">استعدنا الكرة والخصم مش</tspan><tspan x="150" dy="13">منظم</tspan></text></svg>
+<text x="150" y="218" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">استعدنا الكرة والخصم مش</tspan><tspan x="150" dy="13">منظم</tspan></text></svg>
   </div>
   <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">بعد</div>
    <svg viewBox="0 0 300 250">
@@ -215,7 +215,7 @@ window.TRANS={
 <g fill="#fffaf0" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Tahoma"><text x="252" y="135">١</text><text x="236" y="77">٢</text><text x="238" y="201">٣</text></g>
 <g transform="translate(270,124)"><circle r="7" fill="#fffaf0" stroke="#1f2328" stroke-width="2"/><path d="M0 -3.4 L2.8 1 L0 3.4 L-2.8 1 Z" fill="#1f2328"/></g>
 <path d="M244 140 Q262 148 274 152" stroke="#c8102e" stroke-width="3.2" fill="none" stroke-dasharray="6 4" marker-end="url(#aht6)"/>
-<text x="120" y="222" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">الخصم اتظمّم</text>
+<text x="120" y="44" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">الخصم اتظمّم</text>
 <text x="150" y="234" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma">بعد ٣ ثواني المساحة قفلت</text></svg>
   </div>
  </div>
