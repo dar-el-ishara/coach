@@ -71,7 +71,7 @@ function html(g,how){
     else if(a.t==='ghost')o+=`<circle id="an${n}_${a.id}" cx="${a.x}" cy="${a.y}" r="3.2" fill="#ea580c" stroke="#fff" stroke-width=".5" opacity=".0"/>`;
     else{const f=a.t==='p'?'#c8102e':a.t==='q'?'#475569':'#ea580c';o+=`<g id="an${n}_${a.id}" transform="translate(${a.x},${a.y})"><circle r="3.6" fill="${f}" stroke="#fff" stroke-width=".5"/><text y="1.2" font-size="3.4" fill="#fff" text-anchor="middle" font-family="Cairo">${esc2(a.l)}</text></g>`}
   });
-  o+=`</svg><div class="animbar"><button type="button" class="animb" data-an="${n}" data-a="play">⏸ إيقاف</button><button type="button" class="animb" data-an="${n}" data-a="rst">↻ من الأول</button><span class="animc" id="anc${n}">${(how&&how.length)?capText(0,how.length,how[0]):''}</span></div></div>`;
+  o+=`</svg><div class="animbar"><button type="button" class="animb" data-an="${n}" data-a="play">⏸ إيقاف</button><button type="button" class="animb" data-an="${n}" data-a="rst">من الأول</button><span class="animc" id="anc${n}">${(how&&how.length)?capText(0,how.length,how[0]):''}</span></div></div>`;
   R[n]={g,B,how:how||[],m,n};
   setTimeout(()=>start(n),50);
   return o;
