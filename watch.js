@@ -56,34 +56,35 @@ function page(sid,lid){
   const key=sid+'/'+lid,d=D()[key],rec=drillOf(sid,lid);
   if(!d||!rec){location.hash='#/acad/'+sid+'/l/'+lid;return}
   const dr=rec.l.drill||{},ph=d.phases;
-  S={key,d,phase:0,rate:1,zoom:1,tx:0,ty:0,cam:'top',trail:true,sel:null,playing:false,raf:0};
+  const two=!!(d.clips&&d.clips.top&&d.clips.side),src=two?d.clips.top:(d.clips.main||d.clips.top||''),
+   hasPh=!!(ph&&ph.length),hasOv=!!(d.kf&&d.kf.top&&d.players&&d.players.length);
+  S={key,d,phase:0,rate:1,zoom:1,tx:0,ty:0,cam:'top',trail:true,sel:null,playing:false,raf:0,two,hasPh,hasOv};
   document.querySelector('#app').innerHTML=
   `<div class="wpage">
     <div class="wtop"><span class="wback" role="button" tabindex="0" onclick="location.hash='#/acad/${sid}/l/${lid}'">← رجوع للدرس</span>
       <b>مشاهدة التمرين</b><small>${esc(dr.title||rec.l.ar)}</small></div>
     <div class="wstage" id="wst"><div class="wzoom" id="wzw">
-      <video id="wv" playsinline preload="auto" src="${d.clips.top}"></video>
+      <video id="wv" playsinline preload="auto" muted src="${src}"></video>
       <svg id="wov" viewBox="0 0 ${d.canvas.w} ${d.canvas.h}" preserveAspectRatio="none"></svg>
-    </div><div class="wbadge" id="wbd">عرض من أعلى</div></div>
+    </div>${two?'<div class="wbadge" id="wbd">عرض من أعلى</div>':''}</div>
     <input class="wse" id="wse" type="range" min="0" max="${d.dur}" step="0.05" value="0" aria-label="موضع المقطع">
     <div class="wtime"><span id="wcur">٠:٠٠</span><span id="wtot">٠:٠٨</span></div>
-    <div class="wrow"><button class="wb pri" id="wplay">تشغيل</button><button class="wb" id="wrep">إعادة المشهد</button></div>
+    <div class="wrow"><button class="wb pri" id="wplay">تشغيل</button><button class="wb" id="wrep">إعادة المشهد</button><button class="wb" id="wmut">الصوت مكتوم</button></div>
     <div class="wrow"><span class="wlab">السرعة</span>
       <button class="wb wspd" data-r="0.5">٠٫٥</button>
       <button class="wb wspd" data-r="0.75">٠٫٧٥</button>
       <button class="wb wspd on" data-r="1">١</button></div>
-    <div class="wrow"><span class="wlab">المراحل الأربعة</span>
+    ${hasPh?`<div class="wrow"><span class="wlab">المراحل</span>
       <button class="wb wide" id="wprev">اللي قبلها</button>
       <button class="wb wide" id="wnext">المرحلة اللي بعدها</button></div>
-    <div class="wph" id="wph">${ph.map((p,i)=>`<button data-i="${i}" class="${i?'':'on'}">${ARD(i+1)} · ${esc(p.n)}</button>`).join('')}</div>
+    <div class="wph" id="wph">${ph.map((p,i)=>`<button data-i="${i}" class="${i?'':'on'}">${ARD(i+1)} · ${esc(p.n)}</button>`).join('')}</div>`:''}
     <div class="wrow"><span class="wlab">الصورة</span>
       <button class="wb" id="wzin">تكبير +</button>
       <button class="wb" id="wzout">تصغير −</button>
       <button class="wb" id="wzrst">الحجم الأصلي</button>
-      <button class="wb" id="wcam">عرض من الجانب</button>
-      <button class="wb on" id="wtrail">المسارات ظاهرة</button>
-      <button class="wb" id="wone">شاهد لاعب واحد</button></div>
-    <div class="wone" id="wonel" style="display:none">${d.players.map(p=>`<button data-p="${p.id}">${esc(p.lab)}</button>`).join('')}<button data-p="">الكل</button></div>
+      ${two?'<button class="wb" id="wcam">عرض من الجانب</button>':''}
+      ${hasOv?'<button class="wb on" id="wtrail">المسارات ظاهرة</button><button class="wb" id="wone">شاهد لاعب واحد</button>':''}</div>
+    ${hasOv?`<div class="wone" id="wonel" style="display:none">${d.players.map(p=>`<button data-p="${p.id}">${esc(p.lab)}</button>`).join('')}<button data-p="">الكل</button></div>`:''}
     <div class="wcard2">
       <div class="wfld"><span>لاعبين: ${esc(dr.n||'')}</span><span>مساحة: ${esc(dr.area||'')}</span><span>وقت: ${esc(dr.time||'')}</span><span>شدة: ${esc(dr.int||'')}</span><span>راحة: ${esc(dr.rest||'')}</span></div>
       <h3>طريقة التنفيذ</h3><ul>${(dr.how||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
@@ -98,6 +99,7 @@ function page(sid,lid){
 
 function buildOverlay(){
   const ov=document.getElementById('wov');if(!ov)return;
+  if(!S||!S.d||!S.d.players||!S.d.kf||!S.d.kf[S.cam])return;
   const d=S.d,tr=(S.cam==='side'?(d.trailsSide||d.trails):d.trails);
   let g=`<g id="wtr">`;
   d.players.forEach(p=>{
@@ -143,6 +145,7 @@ function tick(){
   const t=v.currentTime||0;
   const cur=document.getElementById('wcur');if(cur)cur.textContent=ARD(Math.floor(t/60))+':'+ARD(String(Math.floor(t%60)).padStart(2,'0'));
   const se=document.getElementById('wse');if(se&&document.activeElement!==se)se.value=t;
+  if(!S.d.kf||!S.d.kf[S.cam])return;
   const f=kfAt(S.d.kf[S.cam],t);if(!f)return;
   S.d.players.forEach((p,i)=>{
     const pt=f.p[i];if(!pt)return;
@@ -171,19 +174,20 @@ function wire(){
   };
   const play=on=>{if(on){v.play().catch(()=>{});S.playing=true;$('wplay').textContent='إيقاف'}else{v.pause();S.playing=false;$('wplay').textContent='تشغيل'}};
   $('wplay').onclick=()=>play(!S.playing);
-  $('wrep').onclick=()=>{v.currentTime=S.d.phases[S.phase].a;play(true)};
+  $('wrep').onclick=()=>{v.currentTime=S.hasPh?S.d.phases[S.phase].a:0;play(true)};
   document.querySelectorAll('.wspd').forEach(b=>b.onclick=()=>{S.rate=+b.dataset.r;v.playbackRate=S.rate;
     document.querySelectorAll('.wspd').forEach(x=>x.classList.toggle('on',x===b))});
-  $('wprev').onclick=()=>setPhase(S.phase-1);
-  $('wnext').onclick=()=>setPhase(S.phase+1);
+  if($('wprev'))$('wprev').onclick=()=>setPhase(S.phase-1);
+  if($('wnext'))$('wnext').onclick=()=>setPhase(S.phase+1);
   document.querySelectorAll('#wph button').forEach(b=>b.onclick=()=>setPhase(+b.dataset.i));
   se.oninput=()=>{v.currentTime=+se.value;tick()};
+  const mut=$('wmut');if(mut)mut.onclick=()=>{v.muted=!v.muted;mut.textContent=v.muted?'الصوت مكتوم':'الصوت شغال';mut.classList.toggle('on',!v.muted)};
 
   const zoomBy=dz=>{S.zoom=Math.max(1,Math.min(2.5,S.zoom+dz));if(S.zoom===1){S.tx=0;S.ty=0}clampPan();applyZoom()};
   $('wzin').onclick=()=>zoomBy(0.25);
   $('wzout').onclick=()=>zoomBy(-0.25);
   $('wzrst').onclick=()=>{S.zoom=1;S.tx=0;S.ty=0;applyZoom()};
-  $('wcam').onclick=()=>{
+  if($('wcam'))$('wcam').onclick=()=>{
     const t=v.currentTime,was=S.playing;
     S.cam=S.cam==='top'?'side':'top';
     v.src=S.d.clips[S.cam];v.load();
@@ -193,9 +197,9 @@ function wire(){
     $('wbd').textContent=S.cam==='top'?'عرض من أعلى':'عرض من الجانب';
     buildOverlay();tick();
   };
-  $('wtrail').onclick=()=>{S.trail=!S.trail;$('wtrail').classList.toggle('on',S.trail);
+  if($('wtrail'))$('wtrail').onclick=()=>{S.trail=!S.trail;$('wtrail').classList.toggle('on',S.trail);
     $('wtrail').textContent=S.trail?'المسارات ظاهرة':'المسارات مخفية';applyTrail()};
-  $('wone').onclick=()=>{
+  if($('wone'))$('wone').onclick=()=>{
     const box=$('wonel'),open=box.style.display==='none';
     box.style.display=open?'grid':'none';$('wone').classList.toggle('on',open);
     if(!open){S.sel=null;applyTrail();tick()}
@@ -230,8 +234,8 @@ function loop(){
   cancelAnimationFrame(S.raf);
   const step=()=>{
     if(!S)return;const v=document.getElementById('wv');if(!v)return;
-    const ph=S.d.phases[S.phase];
-    if(v.currentTime>=ph.b-0.03){
+    const ph=S.hasPh?S.d.phases[S.phase]:null;
+    if(ph&&v.currentTime>=ph.b-0.03){
       if(S.phase===S.d.phases.length-1){v.pause();v.currentTime=ph.b;tick();return}
       S.phase++;const np=S.d.phases[S.phase];v.currentTime=np.a;S.rate=np.r;v.playbackRate=np.r;
       document.querySelectorAll('#wph button').forEach(b=>b.classList.toggle('on',+b.dataset.i===S.phase));
