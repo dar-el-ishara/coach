@@ -119,6 +119,11 @@ const CH=['pitch','positions','formation','target','target','defend','run','setp
 
 function pick(ar,en,ci){
   const a=String(ar||'');
+  const el=String(en||'').toLowerCase();
+  /* الحالة بتغلب الباب: «سليم/جاهز» مش «مصاب» */
+  const OPP=[['fit','run'],['ready','run'],['healthy','run'],['recover','run'],['return to play','run'],
+             ['injur','injury'],['pain','injury'],['strain','injury'],['rehab','injury'],['physio','injury']];
+  for(let i=0;i<OPP.length;i++){ if(el.indexOf(OPP[i][0])>=0) return OPP[i][1]; }
   for(let i=0;i<RULES.length;i++){ if(a.indexOf(RULES[i][0])>=0) return RULES[i][1]; }
   const e=String(en||'').toLowerCase();
   const E=[['pass','pass'],['shoot','shoot'],['dribbl','dribble'],['run','run'],['jump','jump'],['defen','defend'],['tackl','tackle'],['offside','offside'],['goal','target'],['coach','coach'],['injur','injury'],['growth','growth'],['nutrition','food'],['whistle','referee']];
@@ -136,6 +141,7 @@ function wrapLine(t,max){
 }
 window.TERMSVG={
   scene:pick,
+  fig:figure, ball:ball, arrow:arrow, curve:curve, ground:ground, goal:goal, cone:cone, pitch:topPitch, SC:SC,
   svg:function(en,ar,ci,fallback){
     const k=pick(ar,en,ci);
     const body=(SC[k]||SC.pitch)();

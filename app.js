@@ -32,7 +32,7 @@ const TABS=[
 ['plan','plan','تحضير الحصة','ورقة فاضية تملّيها','tools'],
 ['review','star','مراجعة المدرب','خمسة أسئلة بعد كل حصة','tools']];
 const GROUPS={main:'',know:'اعرف أكتر',pitch:'في الملعب',tools:'أدواتي'};
-const SEC={acad:['#c8102e','#f7e6e2'],train:['#ea580c','#fbe9d9'],terms:['#d97706','#fbeed3'],grow:['#c8102e','#f7e6e2'],psy:['#9a3412','#f6e3d8'],tired:['#b45309','#f9e7d5'],noeq:['#d97706','#fbeed3'],field:['#1f2328','#e7e3da'],match:['#8b0a1e','#f7e0e4'],aid:['#b91c1c','#f9e0e0'],water:['#e11d48','#fbe2e6'],sheet:['#475569','#e8eaed'],plan:['#c8102e','#f7e6e2'],review:['#9a3412','#f6e3d8'],'':['#c8102e','#f7e6e2']};
+const SEC={acad:['#c8102e','#f7e6e2'],train:['#ea580c','#fbe9d9'],terms:['#d97706','#fbeed3'],grow:['#c8102e','#f7e6e2'],psy:['#9a3412','#f6e3d8'],tired:['#b45309','#f9e7d5'],noeq:['#d97706','#fbeed3'],field:['#1f2328','#e7e3da'],match:['#8b0a1e','#f7e0e4'],aid:['#b91c1c','#f9e0e0'],water:['#e11d48','#fbe2e6'],sheet:['#262b30','#e8eaed'],plan:['#c8102e','#f7e6e2'],review:['#9a3412','#f6e3d8'],'':['#c8102e','#f7e6e2']};
 function paint(k){const c=SEC[k]||SEC[''],r=document.documentElement.style;r.setProperty('--a',c[0]);r.setProperty('--ac',c[0]);r.setProperty('--sky',c[1]);r.setProperty('--ab',c[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#1f2328'}
 const YEARS=['2024','2023','2022','2020','2017','2015','2013'],CLR={2022:0,2020:1,2017:2,2015:3,2013:4};
 var OPEN_ACCESS=true;/* مفتاح إلغاء شاشتَي الكود والرقم السري: true = يدخل مباشرة. رجّعه false لترجع الشاشتين. */

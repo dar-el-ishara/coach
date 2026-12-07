@@ -7,7 +7,7 @@ const SEC7=[
  {k:'tools',ic:'tools2',t:'أدوات الحصة',s:'حضور · تحضير · لوحة',h:'#/tools',g1:'#6d28d9',g2:'#9a3412'},
  {k:'en',ic:'terms',t:'الإنجليزي',s:'٩٦ عبارة',h:'#/en',g1:'#b45309',g2:'#d97706'},
  {k:'terms',ic:'lib',t:'المصطلحات',s:'قاموس الكورة',h:'#/terms',g1:'#b45309',g2:'#0ea5e9'},
- {k:'me',ic:'user',t:'حسابي',s:'بياناتك · القفل · الصور',h:'#/me',g1:'#334155',g2:'#475569'}
+ {k:'me',ic:'user',t:'حسابي',s:'بياناتك · القفل · الصور',h:'#/me',g1:'#3a4046',g2:'#262b30'}
 ];
 function secCard(x){
  return `<button class="sectile" data-ia="1" style="--g1:${x.g1};--g2:${x.g2}" onclick="location.hash='${x.h}'"><span class="ti">${ico(x.ic,26)}</span><b>${x.t}</b><small>${x.s}</small></button>`;
