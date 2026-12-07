@@ -11,7 +11,7 @@ window.APP_INTRO=APP_INTRO;
 const BRAND='مرجع المدرب';
 const logoImg=()=>((window.GEN&&GEN.logo)||'icons/logo.png');
 const $=s=>document.querySelector(s),A=$('#app'),T=$('#tabs');
-const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const AR=n=>{const s=String(n).trim();if(s==='5'||s==='٥')return 'خمس';return s.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])};
 const NZ=n=>(String(n)==='0'||n===0)?'صفر':AR(n);window.NZ=NZ;
 const PC=p=>(String(p)==='0'||p===0)?AR(0)+'٪':AR(p)+'٪';window.PC=PC;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
