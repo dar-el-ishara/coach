@@ -4,7 +4,7 @@
 .trnh{font-size:16.5px;color:#1f2328;margin:0 0 10px;font-weight:800}
 .trnttl{font-weight:800;font-size:15px;color:#1f2328;padding:9px 10px 2px;text-align:center;line-height:1.45}
 .trnpanels{display:flex;flex-direction:column;gap:9px;padding:6px 6px 2px}
-.trnpanel{position:relative;background:#fdf6e9;border:1px solid #eadfc9;border-radius:10px;padding-top:0}
+.trnpanel{background:#fdf6e9;border:1px solid #eadfc9;border-radius:10px;padding-bottom:2px}
 .trnpanel svg{display:block;width:100%;height:auto;padding-bottom:7px}
 .trncap{padding:8px 10px 11px;font-size:14px;color:#3b4249;line-height:1.75;text-align:center}
 .trncap b{color:#c8102e}
@@ -13,7 +13,7 @@
 `;document.head.appendChild(st);})();
 window.TRANS={
  's3/w1': `<div class="trnpanels">
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">قبل</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">قبل</div>
    <svg viewBox="0 0 300 250">
     <rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
     <line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -28,7 +28,7 @@ window.TRANS={
     <text x="150" y="218" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">إحنا في الكتلة والخصم</tspan><tspan x="150" dy="13">بيلعب</tspan></text>
    </svg>
   </div>
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">بعد</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">بعد</div>
    <svg viewBox="0 0 300 250">
     <rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
     <line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -51,7 +51,7 @@ window.TRANS={
 
  <div class="trncard">
   <div class="trnttl">الاستعادة الفورية</div>
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">قبل</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">قبل</div>
    <svg viewBox="0 0 300 240">
     <rect x="12" y="12" width="276" height="216" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
     <line x1="12" y1="120" x2="288" y2="120" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -62,7 +62,7 @@ window.TRANS={
     <text x="150" y="222" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma">الكرة معنا وثلاثة لاعبين قدّامها</text>
    </svg>
   </div>
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">بعد</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">بعد</div>
    <svg viewBox="0 0 300 240">
     <rect x="12" y="12" width="276" height="216" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
     <line x1="12" y1="120" x2="288" y2="120" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -87,7 +87,7 @@ window.TRANS={
 
  <div class="trncard">
   <div class="trnttl">التراجع</div>
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">قبل</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">قبل</div>
    <svg viewBox="0 0 300 240">
     <rect x="12" y="12" width="276" height="216" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
     <line x1="12" y1="120" x2="288" y2="120" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -98,7 +98,7 @@ window.TRANS={
     <text x="150" y="222" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma">الكرة معنا وثلاثة لاعبين قدّامها</text>
    </svg>
   </div>
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">بعد</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">بعد</div>
    <svg viewBox="0 0 300 240">
     <rect x="12" y="12" width="276" height="216" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
     <line x1="12" y1="120" x2="288" y2="120" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -125,7 +125,7 @@ window.TRANS={
 
 `,
  's3/v5': `<div class="trnpanels">
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">قبل</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">قبل</div>
    <svg viewBox="0 0 300 250">
     <rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
     <line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -138,7 +138,7 @@ window.TRANS={
     <text x="150" y="216" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">إحنا بنهاجم واتنين ورا</tspan><tspan x="150" dy="13">الكرة</tspan></text>
    </svg>
   </div>
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">بعد</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">بعد</div>
    <svg viewBox="0 0 300 250">
     <rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
     <line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -160,7 +160,7 @@ window.TRANS={
  <div class="trncap"><b>قبل:</b> إحنا بنهاجم واتنين على الأقل ورا الكرة. <b>بعد:</b> الكرة اتخسرت: أقرب لاعب يضغط فورًا لتأخير الهجمة، والباقي يرجع بسرعة يقفل العمق، والاتنين اللي ورا الكرة يفضلوا مكانهم.</div>
 `,
  's3/u5': `<div class="trnpanels">
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">قبل</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">قبل</div>
    <svg viewBox="0 0 300 250">
     <rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
     <line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -172,7 +172,7 @@ window.TRANS={
     <text x="150" y="218" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">الخصم طالع بكل لاعبيه</tspan><tspan x="150" dy="13">والكرة قدامهم</tspan></text>
    </svg>
   </div>
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">بعد</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">بعد</div>
    <svg viewBox="0 0 300 250">
     <rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
     <line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -181,12 +181,12 @@ window.TRANS={
     <g fill="#fffaf0" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Tahoma"><text x="206" y="125">١</text><text x="120" y="63">٢</text><text x="96" y="201">٣</text><text x="232" y="125">٤</text></g>
     <g transform="translate(186,124)"><circle r="7" fill="#fffaf0" stroke="#1f2328" stroke-width="2"/><path d="M0 -3.4 L2.8 1 L0 3.4 L-2.8 1 Z" fill="#1f2328"/></g>
     <path d="M198 112 Q170 88 140 70" stroke="#c8102e" stroke-width="3.2" fill="none" marker-end="url(#ahu5)"/>
-    <text x="150" y="150" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">التمريرة الأولى للأمام</text>
+    <text text-anchor="middle" x="150" y="150" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">التمريرة الأولى للأمام</text>
     <path d="M206 134 Q170 160 126 184" stroke="#c8102e" stroke-width="2.4" fill="none" stroke-dasharray="6 4" marker-end="url(#ahu5)"/>
     <path d="M118 62 Q92 66 74 78" stroke="#c8102e" stroke-width="2.4" fill="none" stroke-dasharray="6 4" marker-end="url(#ahu5)"/>
-    <text x="74" y="40" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">عمق</text>
-    <text x="146" y="206" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">عرض</text>
-    <text x="252" y="184" font-size="11" fill="#5b636b" font-family="Tahoma">خلف الكرة</text>
+    <text text-anchor="middle" x="78" y="40" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">عمق</text>
+    <text text-anchor="middle" x="146" y="206" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">عرض</text>
+    <text text-anchor="middle" x="222" y="184" font-size="11" fill="#5b636b" font-family="Tahoma">خلف الكرة</text>
     <text x="150" y="218" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">استعدنا: بصّة أمام، و٣</tspan><tspan x="150" dy="13">لاعبين في ٣ مساحات</tspan></text>
    </svg>
   </div>
@@ -194,7 +194,7 @@ window.TRANS={
  <div class="trncap"><b>قبل:</b> الخصم طالع بكل لاعبيه والكرة قدامهم. <b>بعد:</b> أول ما نستعيدها، البصّة الأولى للأمام وتمريرة تكسر الخط، ولاعب في العمق ولاعب في العرض وواحد خلف الكرة — القرار في ٣ ثواني قبل ما الخصم ينظم.</div>
 `,
  's3/t6': `<div class="trnpanels">
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">قبل</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">قبل</div>
    <svg viewBox="0 0 300 250">
 <rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
 <line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -202,11 +202,11 @@ window.TRANS={
 <g fill="#c8102e"><circle cx="196" cy="140" r="12"/><circle cx="150" cy="66" r="12"/><circle cx="160" cy="200" r="12"/></g>
 <g fill="#fffaf0" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Tahoma"><text x="196" y="145">١</text><text x="150" y="71">٢</text><text x="160" y="205">٣</text></g>
 <g transform="translate(216,146)"><circle r="7" fill="#fffaf0" stroke="#1f2328" stroke-width="2"/><path d="M0 -3.4 L2.8 1 L0 3.4 L-2.8 1 Z" fill="#1f2328"/></g>
-<path d="M186 132 Q160 112 132 96" stroke="#c8102e" stroke-width="3.2" fill="none" marker-end="url(#aht6)"/>
-<text x="96" y="150" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">مساحة مفتوحة</text>
+<path d="M184 128 Q158 148 136 162" stroke="#c8102e" stroke-width="3.2" fill="none" marker-end="url(#aht6)"/>
+<text x="88" y="150" text-anchor="middle" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">مساحة مفتوحة</text>
 <text x="150" y="218" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma"><tspan x="150" dy="0">استعدنا الكرة والخصم مش</tspan><tspan x="150" dy="13">منظم</tspan></text></svg>
   </div>
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">بعد</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">بعد</div>
    <svg viewBox="0 0 300 250">
 <rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
 <line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -215,14 +215,14 @@ window.TRANS={
 <g fill="#fffaf0" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Tahoma"><text x="252" y="135">١</text><text x="236" y="77">٢</text><text x="238" y="201">٣</text></g>
 <g transform="translate(270,124)"><circle r="7" fill="#fffaf0" stroke="#1f2328" stroke-width="2"/><path d="M0 -3.4 L2.8 1 L0 3.4 L-2.8 1 Z" fill="#1f2328"/></g>
 <path d="M244 140 Q262 148 274 152" stroke="#c8102e" stroke-width="3.2" fill="none" stroke-dasharray="6 4" marker-end="url(#aht6)"/>
-<text x="120" y="44" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">الخصم اتظمّم</text>
+<text text-anchor="middle" x="150" y="196" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">الخصم اتظمّم</text>
 <text x="150" y="234" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma">بعد ٣ ثواني المساحة قفلت</text></svg>
   </div>
  </div>
  <div class="trncap"><b>قبل:</b> أول ٣ ثواني بعد استعادة الكرة الخصم لسه مش منظم، والمساحة مفتوحة قدامنا. <b>بعد:</b> بعد ٣ ثواني بيكون رجع واتظمّم، والمساحة بتقفل — فالفرصة في النافذة دي مش بعدها.</div>
 `,
  's3/v4': `<div class="trnpanels">
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">قبل</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">قبل</div>
    <svg viewBox="0 0 300 250">
 <rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
 <line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -237,7 +237,7 @@ window.TRANS={
 <text x="230" y="110" text-anchor="middle" font-size="11" fill="#5b636b" font-family="Tahoma">مساحة كبيرة ورانا</text>
 <text x="150" y="234" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma">بنضغط عند دفاعهم</text></svg>
   </div>
-  <div class="trnpanel"><div class="trntag hchip" style="position:absolute;top:6px;left:7px;right:auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 9px;z-index:2;line-height:1.7">بعد</div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">بعد</div>
    <svg viewBox="0 0 300 250">
 <rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
 <line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
@@ -254,5 +254,64 @@ window.TRANS={
   </div>
  </div>
  <div class="trncap"><b>قبل:</b> ضغط عالي عند دفاعهم: أقرب فرصة للتسجيل، لكن مساحة كبيرة ورا خطنا لو اتكسر. <b>بعد:</b> تراجع لكتلة متوسطة: العمق محمي والخصم هو اللي بيطلع، والمرتدة بتبقى متاحة.</div>
+`,
+ 's3/w3': `<div class="trnpanels">
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">قبل</div>
+   <svg viewBox="0 0 300 250">
+<rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
+<line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
+<g fill="#1f2328" opacity=".7"><circle cx="120" cy="66" r="11"/><circle cx="150" cy="186" r="11"/></g>
+<g fill="#c8102e"><circle cx="212" cy="130" r="12"/><circle cx="152" cy="72" r="12"/><circle cx="176" cy="200" r="12"/></g>
+<g fill="#fffaf0" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Tahoma"><text x="212" y="135">١</text><text x="152" y="77">٢</text><text x="176" y="205">٣</text></g>
+<g transform="translate(232,124)"><circle r="7" fill="#fffaf0" stroke="#1f2328" stroke-width="2"/><path d="M0 -3.4 L2.8 1 L0 3.4 L-2.8 1 Z" fill="#1f2328"/></g>
+<path d="M200 124 Q168 108 140 98" stroke="#c8102e" stroke-width="3.2" fill="none" marker-end="url(#ahw3)"/>
+<text text-anchor="middle" x="86" y="120" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">مساحة؟ أعداد؟ مسافة؟</text>
+<text x="150" y="234" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma">التلاتة في صالحنا</text></svg>
+  </div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">بعد</div>
+   <svg viewBox="0 0 300 250">
+<rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
+<line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
+<g fill="#1f2328" opacity=".7"><circle cx="150" cy="72" r="11"/><circle cx="150" cy="130" r="11"/><circle cx="150" cy="188" r="11"/><circle cx="196" cy="104" r="11"/></g>
+<g fill="#c8102e"><circle cx="238" cy="146" r="12"/><circle cx="252" cy="84" r="12"/><circle cx="248" cy="206" r="12"/></g>
+<g fill="#fffaf0" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Tahoma"><text x="238" y="151">١</text><text x="252" y="89">٢</text><text x="248" y="211">٣</text></g>
+<g transform="translate(220,140)"><circle r="7" fill="#fffaf0" stroke="#1f2328" stroke-width="2"/><path d="M0 -3.4 L2.8 1 L0 3.4 L-2.8 1 Z" fill="#1f2328"/></g>
+<path d="M248 152 Q264 158 272 164" stroke="#c8102e" stroke-width="3.2" fill="none" stroke-dasharray="6 4" marker-end="url(#ahw3)"/>
+<text text-anchor="middle" x="120" y="120" font-size="11" fill="#c8102e" font-family="Tahoma" font-weight="700">مفيش مساحة والخصم أكتر</text>
+<text x="150" y="234" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma">نحتفظ بالكرة</text></svg>
+  </div>
+ </div>
+ <div class="trncap"><b>قبل:</b> أول سؤال: فيه مساحة؟ وبعده: أنا كام ضد كام؟ وقد إيه قريب من مرماهم؟ لو التلاتة في صالحنا، الكرة بتروح للأمام. <b>بعد:</b> لو أول سؤال جوابه لأ، مفيش داعي تقرا الباقي — القرار الاحتفاظ بالكرة.</div>
+`,
+ 's3/x4': `<div class="trnpanels">
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">قبل</div>
+   <svg viewBox="0 0 300 250">
+<rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
+<line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
+<line x1="24" y1="60" x2="276" y2="60" stroke="#c8102e" stroke-width="1.4" stroke-dasharray="7 6" opacity=".45"/>
+<line x1="24" y1="196" x2="276" y2="196" stroke="#c8102e" stroke-width="1.4" stroke-dasharray="7 6" opacity=".45"/>
+<g fill="#c8102e"><circle cx="196" cy="126" r="12"/><circle cx="120" cy="60" r="12"/><circle cx="120" cy="196" r="12"/><circle cx="76" cy="126" r="12"/></g>
+<g fill="#fffaf0" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Tahoma"><text x="196" y="131">١</text><text x="120" y="65">٢</text><text x="120" y="201">٣</text><text x="76" y="131">٤</text></g>
+<g transform="translate(216,120)"><circle r="7" fill="#fffaf0" stroke="#1f2328" stroke-width="2"/><path d="M0 -3.4 L2.8 1 L0 3.4 L-2.8 1 Z" fill="#1f2328"/></g>
+<g fill="#1f2328" opacity=".7"><circle cx="160" cy="80" r="11"/><circle cx="160" cy="172" r="11"/><circle cx="44" cy="86" r="11"/><circle cx="44" cy="166" r="11"/></g>
+<text text-anchor="middle" x="78" y="46" font-size="11" fill="#5b636b" font-family="Tahoma">جناحين على الجناب</text>
+<text x="150" y="234" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma">سبعة ضد سبعة: عرض بلاعبين</text></svg>
+  </div>
+  <div class="trnpanel"><div class="trntag hchip" style="display:block;margin:7px auto 0;width:max-content;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 10px;line-height:1.8">بعد</div>
+   <svg viewBox="0 0 300 250">
+<rect x="12" y="12" width="276" height="226" fill="none" stroke="#1f2328" stroke-width="1" opacity=".14"/>
+<line x1="12" y1="125" x2="288" y2="125" stroke="#1f2328" stroke-width="1" opacity=".10" stroke-dasharray="5 6"/>
+<line x1="24" y1="60" x2="276" y2="60" stroke="#c8102e" stroke-width="1.4" stroke-dasharray="7 6" opacity=".45"/>
+<line x1="24" y1="196" x2="276" y2="196" stroke="#c8102e" stroke-width="1.4" stroke-dasharray="7 6" opacity=".45"/>
+<g fill="#c8102e"><circle cx="196" cy="126" r="12"/><circle cx="120" cy="60" r="12"/><circle cx="76" cy="126" r="12"/><circle cx="140" cy="196" r="12"/></g>
+<g fill="#fffaf0" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Tahoma"><text x="196" y="131">١</text><text x="120" y="65">٢</text><text x="76" y="131">٤</text><text x="140" y="201">٣</text></g>
+<g transform="translate(216,120)"><circle r="7" fill="#fffaf0" stroke="#1f2328" stroke-width="2"/><path d="M0 -3.4 L2.8 1 L0 3.4 L-2.8 1 Z" fill="#1f2328"/></g>
+<g fill="#1f2328" opacity=".7"><circle cx="160" cy="84" r="11"/><circle cx="164" cy="168" r="11"/></g>
+<path d="M186 116 Q150 96 128 74" stroke="#c8102e" stroke-width="3.2" fill="none" marker-end="url(#ahx4)"/>
+<text text-anchor="middle" x="78" y="46" font-size="11" fill="#5b636b" font-family="Tahoma">جناح واحد كل جنب</text>
+<text x="150" y="234" text-anchor="middle" font-size="12" fill="#5b636b" font-family="Tahoma">خمسة ضد خمسة: مسافات أقصر</text></svg>
+  </div>
+ </div>
+ <div class="trncap"><b>قبل:</b> سبعة ضد سبعة: عرض بلاعبين على الجناب وعمق برأس حربة، والتحول في ٣ ثواني. <b>بعد:</b> خمسة ضد خمسة: نفس المبادئ بمساحة أقل — لاعب واحد على كل جنب، مسافات أقصر، والتحول أسرع لأن المرمى أقرب.</div>
 `,
 };
